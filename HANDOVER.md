@@ -36,6 +36,14 @@ ferromagnetic one. kappa_zz and In2MnSe4 are unchanged.
   the fitted L_eff.
 - Figures: fig1 and fig2 scale the In2Mn2Se5 in-plane curves by R_xx(T) (fig2 also for
   the VCA curve, assuming spin and antisite effects multiply); kappa_zz is not scaled.
+- **Update (same day): what happens to the L3 fit.** An earlier note said the texture s
+  would be barely affected; a sensitivity test shows otherwise. Scaling the intrinsic
+  in-plane mode contributions by R_xx(T) (κ_zz unchanged, 24³ bases, same fit and
+  experiment data) moves L_eff at x = 0.19 from 22 to 36 nm, best s from 0.25 to 0.22,
+  widens the acceptable s range from 0.15–0.28 to 0.04–0.26 and raises the fit rms from
+  3.2 % to 4.2 %. So s is less well determined than the FM-based fit suggests. The test
+  is approximate (it scales every mode by the same ratio instead of using PM mode-resolved
+  rates); a quantitative s / L_eff needs a mixed-basis refit (PM in-plane, FM κ_zz).
 - Files touched: `PROGRESS_REPORT_20261118.md`, `REPORT_MnIn2Se4_20261115.md` (§9.1),
   `README.md`, `test/figures/paper/README.md`, `analysis/disorder/README.md`,
   `test/figures/paper/make_paper_figures.py` and the regenerated fig1/fig2.

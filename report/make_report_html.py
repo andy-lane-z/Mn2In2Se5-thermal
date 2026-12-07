@@ -537,10 +537,11 @@ occupancy refinement of our own pellets would break the degeneracy.</li>
 <li><b>Not to be combined with VCA</b>: L3 already contains the antisite scattering through x, so the VCA and L3
 curves are alternatives, not additive corrections.</li>
 <li><b>Spin disorder and L3.</b> The {L['Mn2In2Se5']} L3 fit is based on the <b>FM</b> in-plane FC2 and was not
-refitted. With the in-plane data scaled by R_xx(T) (0.857 at 300 K) the fitted boundary length L_eff would
-become correspondingly larger; s is set mostly by the ratio between the directions and is barely affected.
-A proper refit would need a mixed basis (PM in-plane, FM κ_zz), which the data do not justify while the
-κ_zz spin effect is unresolved.</li>
+refitted. A sensitivity test that scales the intrinsic in-plane mode contributions by R_xx(T) (κ_zz unchanged)
+gives, at x = 0.19, L_eff 22 → 36 nm, best s 0.25 → 0.22 (the reference fit quoted above is s = 0.23), and
+widens the acceptable s range from 0.15–0.28 to 0.04–0.26, with the fit rms going from 3.2 % to 4.2 %.
+The texture s is therefore <b>less well determined</b> than the FM-based fit suggests. A proper refit would
+need a mixed basis (PM in-plane, FM κ_zz).</li>
 <li><b>κ_e</b> is taken as 0. If the electronic part is not negligible, the fitted extrinsic scattering is too strong.</li>
 </ul>
 

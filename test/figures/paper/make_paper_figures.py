@@ -200,9 +200,11 @@ def fig2():
              "In$_2$Mn$_2$Se$_5$ in-plane (ordered and VCA) is scaled by the spin-disorder ratio R$_{xx}$(T) = "
              "κ$_{xx}$(PM)/κ$_{xx}$(FM) = 0.857 $\pm$ 0.018 at 300 K, which assumes the spin and antisite "
              "effects multiply; κ$_{zz}$ is not scaled (unresolved). L3 still uses the FM FC2 and is not "
-             "refitted here — switching its in-plane basis to PM (or, equivalently, keeping the scaled "
-             "curves) would lower the intrinsic in-plane κ by 14 %% and make the fitted L$_{eff}$ "
-             "correspondingly larger; MnIn$_2$Se$_4$ is not scaled (its spin-disorder effect was not computed)."
+             "refitted here: a sensitivity test scaling the intrinsic in-plane mode contributions by "
+             "R$_{xx}$(T) gives L$_{eff}$ 22 → 36 nm at x = 0.19, best s 0.25 → 0.22 and widens the "
+             "acceptable s range from 0.15–0.28 to 0.04–0.26 (fit rms 3.2 %% → 4.2 %%), so s is less "
+             "well determined than the FM-based fit suggests. MnIn$_2$Se$_4$ is not scaled "
+             "(its spin-disorder effect was not computed)."
              % (vp["MnIn2Se4"]["x"], vp["Mn2In2Se5"]["x"]),
              ha="center", fontsize=7.2, color="0.3")
     fig.tight_layout()
