@@ -199,11 +199,10 @@ def fig2():
              "L and s fitted to the 300–623 K points. Experiment: κ$_{tot}$, κ$_e$ not subtracted.\n"
              "In$_2$Mn$_2$Se$_5$ in-plane (ordered and VCA) is scaled by the spin-disorder ratio R$_{xx}$(T) = "
              "κ$_{xx}$(PM)/κ$_{xx}$(FM) = 0.857 $\pm$ 0.018 at 300 K, which assumes the spin and antisite "
-             "effects multiply; κ$_{zz}$ is not scaled (unresolved). L3 still uses the FM FC2 and is not "
-             "refitted here: a sensitivity test scaling the intrinsic in-plane mode contributions by "
-             "R$_{xx}$(T) gives L$_{eff}$ 22 → 36 nm at x = 0.19, best s 0.25 → 0.22 and widens the "
-             "acceptable s range from 0.15–0.28 to 0.04–0.26 (fit rms 3.2 %% → 4.2 %%), so s is less "
-             "well determined than the FM-based fit suggests. MnIn$_2$Se$_4$ is not scaled "
+             "effects multiply; κ$_{zz}$ is not scaled (unresolved). L3 is refitted with a mixed basis (PM in-plane, FM κ$_{zz}$): "
+             "L$_{eff}$ = 30.7 nm (26.1–36.2), s = 0.20 (0.16–0.26) and rms 4.5 %% against 22.1 nm, s = 0.23 "
+             "and 3.4 %% for the FM basis; κ$_{xx}$ below 3 THz shifts by 2.6 %% rms between the two FC2s and "
+             "the fitted L$_{eff}$ therefore depends on the basis used; MnIn$_2$Se$_4$ is not scaled "
              "(its spin-disorder effect was not computed)."
              % (vp["MnIn2Se4"]["x"], vp["Mn2In2Se5"]["x"]),
              ha="center", fontsize=7.2, color="0.3")

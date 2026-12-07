@@ -527,21 +527,22 @@ The fit minimises the rms of ln(model/experiment) over L, with s optimised at ea
 The 55–145 K points are not used; they only test the model.</li>
 <li><b>Result</b> (analysis/disorder/README.md §5.1): {L['MnIn2Se4']} with x = 0.44 (single-crystal XRD, Range et al.,
 Z. Naturforsch. 46b, 1122 (1991)): L = 30.7 nm, s = 0.35, rms 1.2 %. {L['Mn2In2Se5']} with x = 0.19(2) (powder Rietveld of the
-R-3m phase, Williams et al., J. Mater. Chem. C 12, 1753 (2024), ESI Table S7): L = 22.1 nm, s = 0.23, rms 3.4 %. So L ≈ 20–30 nm
-in both materials. (The 0.704/0.296 occupancy of Chernoukhov et al., Molecules 30, 1904 (2025) belongs to a different,
+R-3m phase, Williams et al., J. Mater. Chem. C 12, 1753 (2024), ESI Table S7): L = 30.7 nm, s = 0.20, rms 4.5 %
+for the mixed basis of the next bullet (FM basis: 22.1 nm, s = 0.23, rms 3.4 %). So L ≈ 30 nm in both materials. (The 0.704/0.296 occupancy of Chernoukhov et al., Molecules 30, 1904 (2025) belongs to a different,
 quenched polymorph, P3̄m1, and is not used.)</li>
-<li><b>Why x is fixed</b>: with x free as well, the fit determines only s (acceptable 0.33–0.38 and 0.15–0.28). x and L
+<li><b>Why x is fixed</b>: with x free as well, the fit determines only s (acceptable 0.33–0.38 and 0.10–0.27 for the mixed basis). x and L
 both push κ down and are degenerate: acceptable x spans 0–0.66 and 0.01–0.50, and the free optimum (x = 0.45, L = 30.7 nm,
 rms 1.2 %; x = 0.13, L = 15.9 nm, rms 3.2 %) is not evidence for any occupancy. XRD (texture), SEM (grain size) and a Rietveld
 occupancy refinement of our own pellets would break the degeneracy.</li>
 <li><b>Not to be combined with VCA</b>: L3 already contains the antisite scattering through x, so the VCA and L3
 curves are alternatives, not additive corrections.</li>
-<li><b>Spin disorder and L3.</b> The {L['Mn2In2Se5']} L3 fit is based on the <b>FM</b> in-plane FC2 and was not
-refitted. A sensitivity test that scales the intrinsic in-plane mode contributions by R_xx(T) (κ_zz unchanged)
-gives, at x = 0.19, L_eff 22 → 36 nm, best s 0.25 → 0.22 (the reference fit quoted above is s = 0.23), and
-widens the acceptable s range from 0.15–0.28 to 0.04–0.26, with the fit rms going from 3.2 % to 4.2 %.
-The texture s is therefore <b>less well determined</b> than the FM-based fit suggests. A proper refit would
-need a mixed basis (PM in-plane, FM κ_zz).</li>
+<li><b>Spin disorder and L3 (mixed basis).</b> The {L['Mn2In2Se5']} L3 fit above uses one FC2 for both directions, but the
+in-plane κ now comes from the spin-disordered FC2. The fit was therefore repeated with a <b>mixed basis</b>: κ_xx from
+the PM bases, κ_zz from the FM bases, everything else identical (`analysis/extrinsic/mixed_basis_l3.py`).
+At x = 0.19 this gives L<sub>eff</sub> = 30.7 nm (26.1–36.2), s = 0.20 (0.16–0.26) and rms 4.5 %, against
+22.1 nm (18.7–22.1), s = 0.23 (0.21–0.27) and rms 3.4 % for the FM basis; with x also free the optimum is
+x = 0.11, L = 18.7 nm, s = 0.23 (acceptable s 0.10–0.27). Boundary length and texture both move, and the
+mixed basis fits somewhat worse; the figures and the values above use this mixed fit.</li>
 <li><b>κ_e</b> is taken as 0. If the electronic part is not negligible, the fitted extrinsic scattering is too strong.</li>
 </ul>
 
@@ -555,7 +556,7 @@ Only the first two are quantified here.</p>
 <thead><tr><th>#</th><th>mechanism</th><th>possible effect on κ</th><th>evidence</th><th>how to test</th></tr></thead>
 <tbody>
 <tr><td>1</td><td><b>Planar defects and grain boundaries</b>: a nanoscale effective mean free path</td>
-<td>largest; closes the remaining gap with L ≈ 20–30 nm (L3, x fixed from the literature, §8)</td>
+<td>largest; closes the remaining gap with L ≈ 30 nm (L3, mixed basis, x fixed from the literature, §8)</td>
 <td>below 150 K the measured κ is flat, with no 1/T rise, i.e. a temperature-independent scattering dominates;
 the required L is far below typical hot-pressed grain sizes (0.5–5 μm), which points to stacking faults, twins or
 polytype intergrowths, common in these layered "124"/"225" compounds; κ_tot lies between the Cahill and diffuson limits (§7)</td>
@@ -602,7 +603,7 @@ not raise, the calculated κ.</li>
 <li><b>LBTE and coherence</b> raise the calculated κ, so they widen the gap. <b>Digitising errors</b> (±0.005–0.01 W m⁻¹ K⁻¹) are negligible.</li>
 </ul>
 <p class="cap">Mechanisms 1 and 2 alone already reproduce the data (that is the L3 fit). Every further mechanism
-(3–6) that is real would reduce the boundary scattering needed. The fitted L ≈ 20–30 nm lumps together all scattering
+(3–6) that is real would reduce the boundary scattering needed. The fitted L ≈ 30 nm lumps together all scattering
 the model leaves out, so the actual spacing of planar defects is at least that large. The cheapest decisive
 measurements are the pellet density, SEM/TEM of the microstructure and XRD of the pressed pellet.</p>
 

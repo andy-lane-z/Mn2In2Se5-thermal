@@ -44,6 +44,17 @@ ferromagnetic one. kappa_zz and In2MnSe4 are unchanged.
   3.2 % to 4.2 %. So s is less well determined than the FM-based fit suggests. The test
   is approximate (it scales every mode by the same ratio instead of using PM mode-resolved
   rates); a quantitative s / L_eff needs a mixed-basis refit (PM in-plane, FM κ_zz).
+- **Update (same day, option A): the proper mixed-basis L3 fit was done.** Bases for the
+  spin-disordered FC2 were computed at 24^3 with the production FC3
+  (`analysis/extrinsic/results/Mn2In2Se5_PM_m24/`, HanHai job 615462, 525 s intrinsic +
+  3 x 45 s disorder). `analysis/extrinsic/mixed_basis_l3.py` fits L3 with kappa_xx from the
+  PM bases and kappa_zz from the FM bases, everything else unchanged; it reproduces the
+  published FM-basis fit exactly when both bases are FM (L = 22.1 nm, s = 0.233, rms 3.4 %).
+  Mixed result at x = 0.19: L_eff = 30.7 nm (26.1-36.2), s = 0.203 (0.163-0.257),
+  rms 4.5 %; with x free: x = 0.11, L = 18.7 nm, s = 0.233, rms 4.3 %. The L3 curve in the
+  figures and the quoted L/s now use this mixed fit (FM-basis values kept for reference).
+  The approximate sensitivity test reported earlier had overestimated the loss of s
+  constraint (it predicted 0.04-0.26; the real fit gives 0.16-0.26).
 - Files touched: `PROGRESS_REPORT_20261118.md`, `REPORT_MnIn2Se4_20261115.md` (§9.1),
   `README.md`, `test/figures/paper/README.md`, `analysis/disorder/README.md`,
   `test/figures/paper/make_paper_figures.py` and the regenerated fig1/fig2.

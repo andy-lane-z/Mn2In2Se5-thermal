@@ -25,15 +25,16 @@ structure refinement is used for it:
 | | Mn₂In₂Se₅ | MnIn₂Se₄ |
 |---|---:|---:|
 | x (fixed) | **0.19** (Williams *et al.* 2024, ESI Table S7) | **0.44** (Range *et al.* 1991) |
-| L | 22.1 nm (acceptable 18.7–22.1) | 30.7 nm |
-| s | 0.233 (0.207–0.273) | 0.35 (0.33–0.37) |
-| rms of ln(model/exp) | 3.4 % | 1.2 % |
+| L | 30.7 nm (acceptable 26.1–36.2; mixed basis PM in-plane / FM κ_zz) | 30.7 nm |
+| s | 0.203 (0.163–0.257) | 0.35 (0.33–0.37) |
+| rms of ln(model/exp) | 4.5 % | 1.2 % |
 
 The free three-parameter fit of 2026-11-17 gave, for comparison, Mn₂In₂Se₅
 x = 0.13, L = 15.9 nm, s = 0.250, rms 3.2 % and MnIn₂Se₄ x = 0.45, L = 30.7 nm,
 s = 0.35, rms 1.2 % (`../../analysis/extrinsic/results/*_m24/fit_*.json`). The
 literature x costs only 0.2 % in rms for Mn₂In₂Se₅. Its effect on what the figure
-shows is small: s changes from 0.25 to 0.23 and L from 16 to 22 nm.
+shows is moderate: with the mixed basis, s changes from 0.233 (free x) to 0.203 (x = 0.19)
+and L from 18.7 to 30.7 nm.
 
 The MnIn₂Se₄ fit rests on the 4×4×2 FC2 (`kappa_extrinsic.py --dim-fc2/--pmat`).
 Its free-fit x (0.45) happens to lie near the i = 0.44 used for the VCA, but this

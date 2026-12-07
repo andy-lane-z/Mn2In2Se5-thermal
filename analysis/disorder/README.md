@@ -315,7 +315,7 @@ With x fixed, the existing 24³ L3 fit (`../extrinsic/results/*_m24/fit_*.json`,
 | | x | best L | rms of ln(model/exp) |
 |---|---:|---:|---:|
 | MnIn₂Se₄ | 0.44 (Range 1991) | 30.7 nm | 1.22 % |
-| Mn₂In₂Se₅ | 0.19 (Williams 2024) | 22.1 nm | 3.4 % |
+| Mn₂In₂Se₅ | 0.19 (Williams 2024) | 30.7 nm (mixed basis; FM basis 22.1 nm) | 4.5 % (FM basis 3.4 %) |
 | Mn₂In₂Se₅ | 0.13 (fit optimum, for comparison) | 15.9 nm | 3.2 % |
 
 So x is fixed from the literature and only L and s are fitted. The Mn₂In₂Se₅ VCA

@@ -1,182 +1,202 @@
 {
  "material": "Mn2In2Se5",
- "s": 0.2333,
+ "s": 0.2033,
  "x": 0.19,
  "x_source": "Williams et al., J. Mater. Chem. C 12, 1753 (2024), ESI Table S7",
- "L_nm": 22.1,
- "rms_log_err": 0.0338,
+ "L_nm": 30.7,
+ "rms_log_err": 0.0451,
  "acceptable": {
-  "rms_threshold": 0.0538,
+  "rms_threshold": 0.0651,
   "L_nm": [
-   18.7,
-   22.1
+   26.1,
+   36.2
   ],
   "s": [
-   0.2067,
-   0.2733
+   0.1633,
+   0.2567
   ]
  },
- "note": "L3 with x fixed at the literature value; L and s fitted (make_extrinsic_json.py)",
+ "basis": {
+  "kappa_xx": "Mn2In2Se5_PM_m24 (spin-disordered FC2)",
+  "kappa_zz": "Mn2In2Se5_m24 (FM FC2)"
+ },
+ "previous_fm_basis": {
+  "L_nm": 22.1,
+  "s": 0.2333,
+  "rms_log_err": 0.0338,
+  "acceptable": {
+   "rms_threshold": 0.0538,
+   "L_nm": [
+    18.7,
+    22.1
+   ],
+   "s": [
+    0.2067,
+    0.2733
+   ]
+  }
+ },
+ "note": "L3 with a mixed basis (PM in-plane, FM kappa_zz), x fixed at the literature value; L and s fitted (analysis/extrinsic/mixed_basis_l3.py)",
  "rows": [
   {
    "T": 10.0,
-   "kxx": 0.2033,
-   "kzz": 0.0939,
-   "intrinsic_kxx": 311.5899,
+   "kxx": 0.273,
+   "kzz": 0.1271,
+   "intrinsic_kxx": 282.5955,
    "intrinsic_kzz": 221.2135
   },
   {
    "T": 20.0,
-   "kxx": 0.6246,
-   "kzz": 0.1742,
-   "intrinsic_kxx": 121.3266,
+   "kxx": 0.7726,
+   "kzz": 0.228,
+   "intrinsic_kxx": 100.5699,
    "intrinsic_kzz": 48.7594
   },
   {
    "T": 30.0,
-   "kxx": 0.9041,
-   "kzz": 0.2079,
-   "intrinsic_kxx": 63.5054,
+   "kxx": 1.069,
+   "kzz": 0.267,
+   "intrinsic_kxx": 51.718,
    "intrinsic_kzz": 23.5234
   },
   {
    "T": 40.0,
-   "kxx": 1.06,
-   "kzz": 0.2226,
-   "intrinsic_kxx": 39.2635,
+   "kxx": 1.2164,
+   "kzz": 0.2823,
+   "intrinsic_kxx": 31.9768,
    "intrinsic_kzz": 14.8008
   },
   {
    "T": 50.0,
-   "kxx": 1.138,
-   "kzz": 0.2286,
-   "intrinsic_kxx": 27.2777,
+   "kxx": 1.2795,
+   "kzz": 0.2873,
+   "intrinsic_kxx": 22.312,
    "intrinsic_kzz": 10.596
   },
   {
    "T": 60.0,
-   "kxx": 1.1722,
-   "kzz": 0.2305,
-   "intrinsic_kxx": 20.5576,
+   "kxx": 1.2985,
+   "kzz": 0.2876,
+   "intrinsic_kxx": 16.8988,
    "intrinsic_kzz": 8.1928
   },
   {
    "T": 80.0,
-   "kxx": 1.1795,
-   "kzz": 0.2288,
-   "intrinsic_kxx": 13.627,
+   "kxx": 1.28,
+   "kzz": 0.2822,
+   "intrinsic_kxx": 11.2943,
    "intrinsic_kzz": 5.6154
   },
   {
    "T": 100.0,
-   "kxx": 1.1548,
-   "kzz": 0.2243,
-   "intrinsic_kxx": 10.1978,
+   "kxx": 1.2355,
+   "kzz": 0.2743,
+   "intrinsic_kxx": 8.4989,
    "intrinsic_kzz": 4.2786
   },
   {
    "T": 125.0,
-   "kxx": 1.1117,
-   "kzz": 0.2177,
-   "intrinsic_kxx": 7.7907,
+   "kxx": 1.1738,
+   "kzz": 0.264,
+   "intrinsic_kxx": 6.5209,
    "intrinsic_kzz": 3.3084
   },
   {
    "T": 150.0,
-   "kxx": 1.0669,
-   "kzz": 0.211,
-   "intrinsic_kxx": 6.325,
+   "kxx": 1.1149,
+   "kzz": 0.2541,
+   "intrinsic_kxx": 5.3081,
    "intrinsic_kzz": 2.7037
   },
   {
    "T": 200.0,
-   "kxx": 0.9849,
-   "kzz": 0.1986,
-   "intrinsic_kxx": 4.6192,
+   "kxx": 1.0128,
+   "kzz": 0.2365,
+   "intrinsic_kxx": 3.8876,
    "intrinsic_kzz": 1.9874
   },
   {
    "T": 250.0,
-   "kxx": 0.9152,
-   "kzz": 0.1876,
-   "intrinsic_kxx": 3.6493,
+   "kxx": 0.9296,
+   "kzz": 0.2217,
+   "intrinsic_kxx": 3.0757,
    "intrinsic_kzz": 1.5748
   },
   {
    "T": 300.0,
-   "kxx": 0.8561,
-   "kzz": 0.178,
-   "intrinsic_kxx": 3.0204,
+   "kxx": 0.8608,
+   "kzz": 0.2089,
+   "intrinsic_kxx": 2.5476,
    "intrinsic_kzz": 1.3054
   },
   {
    "T": 325.0,
-   "kxx": 0.8298,
-   "kzz": 0.1737,
-   "intrinsic_kxx": 2.7816,
+   "kxx": 0.8306,
+   "kzz": 0.2032,
+   "intrinsic_kxx": 2.3468,
    "intrinsic_kzz": 1.2029
   },
   {
    "T": 350.0,
-   "kxx": 0.8053,
-   "kzz": 0.1696,
-   "intrinsic_kxx": 2.5782,
+   "kxx": 0.8027,
+   "kzz": 0.1979,
+   "intrinsic_kxx": 2.1756,
    "intrinsic_kzz": 1.1154
   },
   {
    "T": 375.0,
-   "kxx": 0.7824,
-   "kzz": 0.1657,
-   "intrinsic_kxx": 2.4027,
+   "kxx": 0.777,
+   "kzz": 0.1929,
+   "intrinsic_kxx": 2.0279,
    "intrinsic_kzz": 1.0398
   },
   {
    "T": 400.0,
-   "kxx": 0.761,
-   "kzz": 0.162,
-   "intrinsic_kxx": 2.2498,
+   "kxx": 0.753,
+   "kzz": 0.1882,
+   "intrinsic_kxx": 1.8991,
    "intrinsic_kzz": 0.9739
   },
   {
    "T": 450.0,
-   "kxx": 0.7221,
-   "kzz": 0.1553,
-   "intrinsic_kxx": 1.9962,
+   "kxx": 0.7099,
+   "kzz": 0.1796,
+   "intrinsic_kxx": 1.6854,
    "intrinsic_kzz": 0.8645
   },
   {
    "T": 500.0,
-   "kxx": 0.6875,
-   "kzz": 0.1492,
-   "intrinsic_kxx": 1.7942,
+   "kxx": 0.6719,
+   "kzz": 0.1719,
+   "intrinsic_kxx": 1.5151,
    "intrinsic_kzz": 0.7772
   },
   {
    "T": 550.0,
-   "kxx": 0.6565,
-   "kzz": 0.1436,
-   "intrinsic_kxx": 1.6295,
+   "kxx": 0.6383,
+   "kzz": 0.1649,
+   "intrinsic_kxx": 1.3761,
    "intrinsic_kzz": 0.706
   },
   {
    "T": 600.0,
-   "kxx": 0.6286,
-   "kzz": 0.1386,
-   "intrinsic_kxx": 1.4926,
+   "kxx": 0.6082,
+   "kzz": 0.1586,
+   "intrinsic_kxx": 1.2606,
    "intrinsic_kzz": 0.6468
   },
   {
    "T": 625.0,
-   "kxx": 0.6156,
-   "kzz": 0.1362,
-   "intrinsic_kxx": 1.4324,
+   "kxx": 0.5943,
+   "kzz": 0.1556,
+   "intrinsic_kxx": 1.2099,
    "intrinsic_kzz": 0.6208
   },
   {
    "T": 650.0,
-   "kxx": 0.6032,
-   "kzz": 0.1339,
-   "intrinsic_kxx": 1.3769,
+   "kxx": 0.5811,
+   "kzz": 0.1528,
+   "intrinsic_kxx": 1.1631,
    "intrinsic_kzz": 0.5968
   }
  ]

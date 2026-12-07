@@ -136,7 +136,7 @@ structure refinement. Only L and s are fitted, with the same grid and metric
 | | x (fixed) | L | s | rms |
 |---|---:|---:|---:|---:|
 | MnIn₂Se₄ | 0.44 (Range *et al.* 1991) | 30.7 nm | 0.35 (0.33–0.37) | 1.2 % |
-| Mn₂In₂Se₅ | 0.19 (Williams *et al.* 2024, ESI Table S7) | 22.1 nm (18.7–22.1) | 0.233 (0.207–0.273) | 3.4 % |
+| Mn₂In₂Se₅ | 0.19 (Williams *et al.* 2024, ESI Table S7) | 30.7 nm (26.1–36.2), mixed basis | 0.203 (0.163–0.257) | 4.5 % |
 
 The free fit above stays the record of what the κ data alone allow.
 

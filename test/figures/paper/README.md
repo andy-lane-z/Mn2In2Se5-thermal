@@ -40,7 +40,7 @@ Points to state in the captions:
     Table S7; `analysis/disorder/README.md` §5.1). Until 2026-11-21 the
     Mn₂In₂Se₅ curves used x = 0.13 from the free L3 fit.
   - L3 has x fixed at that value and fits L and s to the same 300–623 K points
-    (Mn₂In₂Se₅ L = 22 nm, s = 0.23; MnIn₂Se₄ L = 31 nm, s = 0.35).
+    (Mn₂In₂Se₅ L = 31 nm, s = 0.20 with the mixed basis PM in-plane / FM κ_zz; MnIn₂Se₄ L = 31 nm, s = 0.35).
   - The experiment is κ_tot, with κ_e not subtracted.
 - **Fig. 3.** Mn₂In₂Se₅ κ_zz steps are −11.9 % / −9.9 % in these data (the
   report quotes −11.8 % from the 1.2451 run; same conclusion). The 6.90 Å

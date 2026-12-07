@@ -129,7 +129,7 @@ steps shrink; the Mn₂In₂Se₅ steps do not.
 | VCA at 300 K, in-plane / κ_zz (20³ RTA) | 1.488 / 0.445 | 1.461 / 0.753 |
 | VCA suppression at 300 K, in-plane / κ_zz | 2.48× / 1.43× | 2.05× / 1.31× (x = 0.13: 1.84× / 1.24×) |
 | L3 fit (x fixed): texture s | **0.35** (0.33–0.37) | **0.23** (0.21–0.27) |
-| L3 fit (x fixed): L_eff | 30.7 nm | 22.1 nm (18.7–22.1) |
+| L3 fit (x fixed): L_eff | 30.7 nm | 30.7 nm (26.1–36.2; mixed basis PM in-plane / FM κ_zz) |
 | L3 fit: rms of ln(model/exp) | 1.2 % | 3.4 % (free fit with x = 0.13: 3.2 %) |
 
 - L2 (VCA) and L3 must not be added together. L3 already contains the
@@ -193,7 +193,7 @@ steps shrink; the Mn₂In₂Se₅ steps do not.
 |---|---|---|
 | 1 | FC3 cutoff beyond 6.45 / 6.51 Å | **Mn₂In₂Se₅ closed 2026-11-21, no DFT.** Refits to 7.43 Å ([`test/Mn2In2Se5/cutoff_ext/`](test/Mn2In2Se5/cutoff_ext/)) dropped κ_zz by up to 25 %. A hold-out validation and a learning curve ([`test/Mn2In2Se5/cutoff_cv/`](test/Mn2In2Se5/cutoff_cv/)) show those fits are over-parameterised from 6.90 Å on. 6.51 Å stays, next step ≥ −3.3 %. **MnIn₂Se₄**: refit to 7.74 Å done on 3090, results not yet in the repository and not hold-out tested; stays at 6.45 Å, ≈ −10 % |
 | 2 | literature source for Döll i = 0.44 | **closed 2026-11-19**: K.-J. Range, U. Klement, G. Döll, E. Bucher, J. R. Baumann, *Z. Naturforsch.* **46b**, 1122–1124 (1991), atomic-position table: M_oct = 0.56 Mn + 0.44 In, M_tet = 0.78 In + 0.22 Mn. PDF in `references/`. The 1990 *J. Cryst. Growth* paper is not the source |
-| 3 | Mn₂In₂Se₅ antisite occupancy | **closed 2026-11-19 for the literature value**: x = 0.19(2) in the R-3m phase (Williams *et al.* 2024, ESI Table S7, powder Rietveld), inside the L3 acceptable range; L3 with x fixed gives L = 22 nm. The 0.704/0.296 of Chernoukhov *et al.* 2025 belongs to a different polymorph (P3̄m1). VCA and L3 now both use it (2026-11-21): VCA in-plane 1.461 (−10.6 % vs x = 0.13), κ_zz 0.753 (−4.9 %). A refinement of our own samples would still be better |
+| 3 | Mn₂In₂Se₅ antisite occupancy | **closed 2026-11-19 for the literature value**: x = 0.19(2) in the R-3m phase (Williams *et al.* 2024, ESI Table S7, powder Rietveld), inside the L3 acceptable range; L3 with x fixed gives L = 31 nm (mixed basis, PM in-plane / FM kappa_zz; FM basis 22 nm). The 0.704/0.296 of Chernoukhov *et al.* 2025 belongs to a different polymorph (P3̄m1). VCA and L3 now both use it (2026-11-21): VCA in-plane 1.461 (−10.6 % vs x = 0.13), κ_zz 0.753 (−4.9 %). A refinement of our own samples would still be better |
 | 4 | κ_e of the measured samples | open. It needs the electrical conductivity (Wiedemann–Franz) |
 | 5 | Tamura and phono3py references | identified but not checked against the papers (`analysis/disorder/README.md` §5) |
 

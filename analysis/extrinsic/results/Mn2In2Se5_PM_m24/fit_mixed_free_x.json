@@ -1,0 +1,31 @@
+{
+ "material": "Mn2In2Se5",
+ "x_free": true,
+ "dx": 0.01,
+ "best": {
+  "x": 0.11,
+  "L_nm": 18.7,
+  "s": 0.2333,
+  "rms_log_err": 0.0434
+ },
+ "acceptable": {
+  "rms_threshold": 0.0634,
+  "x_range": [
+   0.01,
+   0.5
+  ],
+  "L_nm": [
+   8.2,
+   82.7
+  ],
+  "s": [
+   0.1,
+   0.2667
+  ]
+ },
+ "basis": {
+  "kappa_xx": "Mn2In2Se5_PM_m24",
+  "kappa_zz": "Mn2In2Se5_m24"
+ },
+ "note": "mixed basis (PM in-plane, FM kappa_zz); x, L and s all free"
+}
