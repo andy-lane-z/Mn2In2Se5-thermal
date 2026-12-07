@@ -1,15 +1,15 @@
 # Mn2In2Se5 intrinsic kappa_L (W/mK): ordered crystal, 3-phonon + natural isotopes, RTA, mesh 16x16x16.
-# kappa_zz = mesh-converged term (Gamma-Z quadrature error removed). Source: test/figures/kappa_vs_T/data_mnin2se5.json
+# kappa_zz = mesh-converged term (Gamma-Z quadrature error removed). in-plane x R_xx(T), spin-disordered FC2 (dft/spin_disorder_fc2/results/R_xx_vs_T.json); kappa_zz not rescaled. Source: test/figures/kappa_vs_T/data_mnin2se5.json
 T_K,kappa_inplane,kappa_zz
-30,52.883,17.9701
-60,19.248,6.3411
-90,11.164,3.7442
-100,9.799,3.2975
-120,7.893,2.6676
-150,6.137,2.0806
-200,4.504,1.5292
-300,2.96,1.005
-400,2.211,0.7502
-500,1.766,0.5989
-600,1.471,0.4985
-700,1.26,0.4271
+30,43.44449631276249,17.9701
+60,16.112187721783524,6.3411
+90,9.447912977928247,3.7442
+100,8.311233186944438,3.2975
+120,6.716102152012904,2.6676
+150,5.23711972829191,2.0806
+200,3.852999256813503,1.5292
+300,2.5368756341695833,1.005
+400,1.8962168814824811,0.7502
+500,1.5150489923531476,0.5989
+600,1.2621859764193977,0.4985
+700,1.08125072941924,0.4271

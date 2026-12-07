@@ -199,9 +199,10 @@ def fig2():
              "L and s fitted to the 300–623 K points. Experiment: κ$_{tot}$, κ$_e$ not subtracted.\n"
              "In$_2$Mn$_2$Se$_5$ in-plane (ordered and VCA) is scaled by the spin-disorder ratio R$_{xx}$(T) = "
              "κ$_{xx}$(PM)/κ$_{xx}$(FM) = 0.857 $\pm$ 0.018 at 300 K, which assumes the spin and antisite "
-             "effects multiply; κ$_{zz}$ is not scaled (unresolved). L3 still uses the FM FC2 — switching its "
-             "in-plane basis to PM would lower the intrinsic in-plane κ by 14 %% and mainly change L$_{eff}$; "
-             "MnIn$_2$Se$_4$ is not scaled (its spin-disorder effect was not computed)."
+             "effects multiply; κ$_{zz}$ is not scaled (unresolved). L3 still uses the FM FC2 and is not "
+             "refitted here — switching its in-plane basis to PM (or, equivalently, keeping the scaled "
+             "curves) would lower the intrinsic in-plane κ by 14 %% and make the fitted L$_{eff}$ "
+             "correspondingly larger; MnIn$_2$Se$_4$ is not scaled (its spin-disorder effect was not computed)."
              % (vp["MnIn2Se4"]["x"], vp["Mn2In2Se5"]["x"]),
              ha="center", fontsize=7.2, color="0.3")
     fig.tight_layout()

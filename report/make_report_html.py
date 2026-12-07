@@ -425,7 +425,7 @@ experiment without knowing the texture.</p>
 <tbody>
 {T2}
 </tbody></table></div>
-<p class="cap">The single-crystal κ is 3–4× above the hot-pressed samples. Antisite disorder (VCA) closes part of the
+<p class="cap">The single-crystal κ is 3.8–4.3× above the hot-pressed samples (in-plane and direction average are quoted in the table). Antisite disorder (VCA) closes part of the
 gap; the rest needs a nanoscale effective mean free path (L_eff ≈ 10–50 nm, §8); the possible reasons are discussed in §9. The L3 model of §8 is not listed here:
 it is fitted to these experimental points, so at 300 K it reproduces them by construction.</p>
 
@@ -461,7 +461,10 @@ stacking faults, polytype intergrowths or secondary phases from its decompositio
 <p class="cap"><b>{L['MnIn2Se4']}</b>: 4×4×2 FC2, <code>test/MnIn2Se4/fc2_442_phonon/band-dft-cpu.yaml</code>.
 <b>{L['Mn2In2Se5']}</b>: 4×4×1 FC2, <code>Mn2In2Se5/fc/fc2.hdf5</code> (phonopy interpolation).
 The 4×4×1 FC2 of {L['MnIn2Se4']} gave a too-soft interlayer TA (322.9 m/s) and is not used; the 4×4×2 FC2 gives
-1348.3 m/s. The {L['Mn2In2Se5']} 4×4×1 FC2 was checked the same way and is fine (1386.8 m/s).</p>
+1348.3 m/s. The {L['Mn2In2Se5']} 4×4×1 FC2 was checked the same way and is fine (1386.8 m/s).
+<b>{L['Mn2In2Se5']} dispersion is drawn from the FM FC2</b>, whereas the in-plane κ of §1 now uses the
+spin-disordered (paramagnetic) FC2; that FC2 shifts the optical modes below 3 THz by 2.6 % rms
+(partly fit noise), so the overall shape of the dispersion is unchanged.</p>
 
 <h2><span class="n">4</span>Intrinsic κ(T)</h2>
 <p class="lead">Ordered crystal, 3-phonon + natural isotopes, RTA. κ_zz is the mesh-converged term (Γ–Z quadrature
@@ -482,7 +485,11 @@ single crystal. Dotted: L3 fit (§8). Dash-dot ({L['MnIn2Se4']} only): minimum �
 <p class="cap">Ordered and VCA: RTA, 20³ (same mesh for each pair), Perp ↔ in-plane, Para ↔ κ_zz, no grain boundary
 and no texture, so they are upper references. VCA occupancy: {L['MnIn2Se4']} i = 0.44 (single-crystal refinement, Range et al., Z. Naturforsch.
 46b, 1122 (1991)), {L['Mn2In2Se5']} x = 0.19(2) (powder Rietveld of the R-3m phase, Williams et al., J. Mater. Chem. C 12, 1753 (2024), ESI Table S7; see §8). VCA lowers κ strongly but stays
-well above experiment and cannot produce the low-temperature maximum near 100 K; that needs a nanoscale mean free path.</p>
+well above experiment and cannot produce the low-temperature maximum near 100 K; that needs a nanoscale mean free path.
+<b>{L['Mn2In2Se5']} in-plane</b> (ordered and VCA) is scaled by the spin-disorder ratio R_xx(T) = κ_xx(PM)/κ_xx(FM)
+= 0.857 ± 0.018 at 300 K (VCA: assumes the spin and antisite effects multiply); κ_zz is not scaled.
+L3 (dotted) was fitted on the <b>FM</b> in-plane FC2 and is not refitted here: with the R_xx scaling of the
+data the fitted L_eff would become correspondingly larger.</p>
 
 <h2><span class="n">6</span>Scattering rates at 300 K</h2>
 <p class="lead">Largest FC3 cutoff, 20³ mesh, τ⁻¹ = 2Γ. Baseline: real masses + natural isotopes. VCA: averaged
@@ -493,7 +500,8 @@ site masses + mass-variance scattering. Top row {L['MnIn2Se4']} (i = {SX['MnIn2S
 changes the masses, not the anharmonicity. Right: VCA mass-variance scattering is 2–3 orders of magnitude stronger
 than natural-isotope scattering, rises as ω² at low frequency and flattens at high frequency. Effect on κ at 300 K:
 {L['MnIn2Se4']} in-plane 3.69 → 1.49 (2.48×), κ_zz 0.638 → 0.445 (1.43×); {L['Mn2In2Se5']} in-plane
-3.00 → 1.46 (2.05×), κ_zz 0.984 → 0.753 (1.31×) at x = 0.19 (x = 0.13: 1.63 and 0.792). The weaker effect in {L['Mn2In2Se5']}
+2.57 → 1.25 (2.05×), κ_zz 0.984 → 0.753 (1.31×) at x = 0.19 (x = 0.13: 1.63 and 0.792), both in-plane values
+carrying ×R_xx(300 K) = 0.857, so the ratio is unchanged. The weaker effect in {L['Mn2In2Se5']}
 comes from its less mixed sites (81 % pure at x = 0.19, against 56/44 on the {L['MnIn2Se4']} octahedral site).</p>
 
 {checks_html()}
@@ -528,13 +536,18 @@ rms 1.2 %; x = 0.13, L = 15.9 nm, rms 3.2 %) is not evidence for any occupancy. 
 occupancy refinement of our own pellets would break the degeneracy.</li>
 <li><b>Not to be combined with VCA</b>: L3 already contains the antisite scattering through x, so the VCA and L3
 curves are alternatives, not additive corrections.</li>
+<li><b>Spin disorder and L3.</b> The {L['Mn2In2Se5']} L3 fit is based on the <b>FM</b> in-plane FC2 and was not
+refitted. With the in-plane data scaled by R_xx(T) (0.857 at 300 K) the fitted boundary length L_eff would
+become correspondingly larger; s is set mostly by the ratio between the directions and is barely affected.
+A proper refit would need a mixed basis (PM in-plane, FM κ_zz), which the data do not justify while the
+κ_zz spin effect is unresolved.</li>
 <li><b>κ_e</b> is taken as 0. If the electronic part is not negligible, the fitted extrinsic scattering is too strong.</li>
 </ul>
 
 <h2><span class="n">9</span>Why the calculation lies above the experiment</h2>
-<p class="lead">At 300 K the calculated single-crystal κ is 4.3× above the hot-pressed κ_tot for both materials
-(direction average, values to quote, §1). Antisite disorder (VCA, at the literature occupancies) brings this down to 1.5× ({L['MnIn2Se4']}) and
-2.0× ({L['Mn2In2Se5']}; RTA, 20³). The candidate reasons for the rest are listed
+<p class="lead">At 300 K the calculated single-crystal κ is 4.3× ({L['MnIn2Se4']}) and 3.8× ({L['Mn2In2Se5']}) above the
+hot-pressed κ_tot (direction average, values to quote, §1). Antisite disorder (VCA, at the literature occupancies) brings this
+down to 1.5× ({L['MnIn2Se4']}) and 1.8× ({L['Mn2In2Se5']}; RTA, 20³, in-plane × R_xx). The candidate reasons for the rest are listed
 below, roughly in order of how much each can explain, with the evidence and the test. <b>These are hypotheses.</b>
 Only the first two are quantified here.</p>
 <div class="tbl"><table class="lt">
@@ -581,7 +594,7 @@ spin–phonon scattering</td>
 <p class="lead"><b>Ruled out as explanations</b></p>
 <ul>
 <li><b>Texture</b> moves conduction between Perp and Para, but the direction average (2·Perp + Para)/3 does not depend on
-it and is still 4.3× too low (§1).</li>
+it and is still 3.8–4.3× too low (§1).</li>
 <li><b>Electronic κ_e</b>: the experiment is κ_tot. Subtracting κ_e lowers the experimental lattice κ and widens the gap.</li>
 <li><b>Lattice constants</b>: the calculated cell is 0.6–0.7 % larger than measured (§7); a larger cell tends to lower,
 not raise, the calculated κ.</li>

@@ -1,4 +1,5 @@
 # Mn2In2Se5 L3 extrinsic model (fitted to the 300-623 K experiment), texture s = 0.2333.
+# L3 was fitted on the FM in-plane FC2 and is NOT refitted here; with the in-plane R_xx(T) scaling the fitted L_eff would become correspondingly larger.
 # Perp = (1-s/2) kxx + (s/2) kzz ; Para = s kxx + (1-s) kzz.
 # Source: test/figures/calc_vs_experiment/extrinsic_mn2in2se5.json
 T_K,kxx,kzz,Perp,Para,s

@@ -32,6 +32,18 @@ QUOTED = [  # 300 K values to quote (PROGRESS_REPORT_20261118.md §2, REPORT §9
 ]
 
 
+# Mn2In2Se5 in-plane only: the spin-disordered (paramagnetic) FC2 lowers kappa_xx by
+# R_xx(T) = kappa_xx(PM)/kappa_xx(FM_ctl); kappa_zz is NOT rescaled (the same dataset
+# cannot resolve the spin effect there) and MnIn2Se4 is NOT rescaled (not computed).
+RXX = json.loads((ROOT / "dft/spin_disorder_fc2/results/R_xx_vs_T.json").read_text())
+
+
+def rxx(m, T):
+    if m != "Mn2In2Se5":
+        return np.ones_like(np.asarray(T, float))
+    return np.interp(np.asarray(T, float), RXX["T_K"], RXX["R_xx"])
+
+
 def load(rel):
     return json.loads((FIG / rel).read_text())
 
@@ -109,9 +121,12 @@ def export_kappa():
     for m, f in (("MnIn2Se4", "data_mnin2se4.json"), ("Mn2In2Se5", "data_mnin2se5.json")):
         d = load(f"kappa_vs_T/{f}")
         write_csv(f"kappa_intrinsic_{m}.csv", ["T_K", "kappa_inplane", "kappa_zz"],
-                  zip(d["T_K"], d["inplane"], d["kzz_rest"]),
+                  zip(d["T_K"], rxx(m, d["T_K"]) * np.asarray(d["inplane"], float),
+                      d["kzz_rest"]),
                   f"{m} intrinsic kappa_L (W/mK): ordered crystal, 3-phonon + natural isotopes, RTA, "
                   f"mesh {d['mesh']}.\nkappa_zz = mesh-converged term (Gamma-Z quadrature error removed). "
+                  + ("in-plane x R_xx(T), spin-disordered FC2 (dft/spin_disorder_fc2/results/"
+                     "R_xx_vs_T.json); kappa_zz not rescaled. " if m == "Mn2In2Se5" else "") +
                   f"Source: test/figures/kappa_vs_T/{f}")
     write_csv("kappa_quoted_300K.csv", ["material", "component", "kappa_WmK", "note"], QUOTED,
               "300 K values to quote (stars in the intrinsic kappa(T) figure)")
@@ -120,10 +135,15 @@ def export_kappa():
         v = d["vca"]
         write_csv(f"kappa_ordered_vca_{m}.csv",
                   ["T_K", "ordered_inplane", "ordered_kzz", "vca_inplane", "vca_kzz"],
-                  zip(d["T_K"], d["baseline_inplane"], d["baseline_kzz_rest"], d["vca_inplane"], d["vca_kzz_rest"]),
+                  zip(d["T_K"],
+                      rxx(m, d["T_K"]) * np.asarray(d["baseline_inplane"], float), d["baseline_kzz_rest"],
+                      rxx(m, d["T_K"]) * np.asarray(d["vca_inplane"], float), d["vca_kzz_rest"]),
                   f"{m} single-crystal kappa (W/mK), RTA, mesh {d['mesh']}, natural isotopes, kappa_zz mesh-converged.\n"
                   f"ordered = real masses; vca = averaged site masses + mass-variance scattering, "
                   f"antisite fraction {v.get('x')}, masses {v.get('mass')}, g {v.get('g')}.\n"
+                  + ("in-plane (ordered and VCA) x R_xx(T), spin-disordered FC2; the VCA scaling "
+                     "assumes the spin and antisite effects multiply; kappa_zz not rescaled.\n"
+                     if m == "Mn2In2Se5" else "") +
                   f"Source: test/figures/kappa_vs_T/{f}")
         e = load(f"calc_vs_experiment/extrinsic_{m.lower()}.json")
         s = e["s"]
@@ -133,6 +153,9 @@ def export_kappa():
             rows.append([r["T"], kx, kz, round((1 - s / 2) * kx + s / 2 * kz, 5), round(s * kx + (1 - s) * kz, 5), s])
         write_csv(f"kappa_L3_{m}.csv", ["T_K", "kxx", "kzz", "Perp", "Para", "s"], rows,
                   f"{m} L3 extrinsic model (fitted to the 300-623 K experiment), texture s = {s}.\n"
+                  + ("L3 was fitted on the FM in-plane FC2 and is NOT refitted here; with the "
+                     "in-plane R_xx(T) scaling the fitted L_eff would become correspondingly larger.\n"
+                     if m == "Mn2In2Se5" else "") +
                   "Perp = (1-s/2) kxx + (s/2) kzz ; Para = s kxx + (1-s) kzz.\n"
                   f"Source: test/figures/calc_vs_experiment/extrinsic_{m.lower()}.json")
     shutil.copy(ROOT / "experiment" / "kappa_tot_digitized.csv", OUT / "experiment_kappa_tot_digitized.csv")
