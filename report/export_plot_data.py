@@ -173,14 +173,16 @@ def export_scattering():
         for run in ("baseline", "vca"):
             with h5py.File(SC_DIR[m] / f"kappa_{run}.hdf5", "r") as f:
                 cols[f"freq_{run}_THz"] = f["frequency"][:].ravel()
-                cols[f"tau_inv_3ph_{run}_ps"] = f["gamma"][0].ravel() * 2.0
-                cols[f"tau_inv_disorder_{run}_ps"] = f["gamma_isotope"][:].ravel() * 2.0
+                # phono3py writes the linewidth Gamma in THz; the scattering rate is
+                # tau^-1 = 2 * (2 pi Gamma) = 4 pi Gamma (ps^-1) (as in octahedra_analysis.py).
+                cols[f"tau_inv_3ph_{run}_ps"] = f["gamma"][0].ravel() * (4.0 * np.pi)
+                cols[f"tau_inv_disorder_{run}_ps"] = f["gamma_isotope"][:].ravel() * (4.0 * np.pi)
                 T = float(f["temperature"][0])
         keys = list(cols)
         rows = [[f"{cols[k][i]:.5g}" for k in keys] for i in range(len(cols[keys[0]]))]
         write_csv(f"scattering_{m}_{T:.0f}K.csv", keys, rows,
                   f"{m} per-mode scattering rates at {T:.0f} K, 20^3 mesh, largest FC3 cutoff; one row per "
-                  "(irreducible q-point, band).\ntau^-1 = 2 Gamma (ps^-1). baseline: real masses, disorder = natural "
+                  "(irreducible q-point, band).\ntau^-1 = 4 pi Gamma (ps^-1), Gamma in THz. baseline: real masses, disorder = natural "
                   f"isotopes. vca: averaged masses, disorder = mass variance, antisite fraction {x}.\n"
                   f"Source: {SC_DIR[m].relative_to(ROOT)}/kappa_baseline.hdf5, kappa_vca.hdf5, vca_x.json")
     (OUT / "scattering_vca_x.json").write_text(json.dumps(vca_x, indent=1) + "\n")

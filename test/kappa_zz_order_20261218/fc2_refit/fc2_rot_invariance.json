@@ -1,0 +1,51 @@
+{
+ "label": "phonopy 4x4x2 FC2, rotational sum-rule projection",
+ "input": "/home/wangchaoyue852/work/kappa_zz_order_20261218/repo/test/MnIn2Se4/fc2_442_phonon/fc2.hdf5",
+ "constraint_norm_before": 67.86448921842972,
+ "constraint_norm_after": 55.84565790159107,
+ "iterations": 20,
+ "c44_before": {
+  "C44_qc_GPa": 9.54,
+  "C44_inplane_cpol_GPa": 6.058,
+  "v_qc_m_s": [
+   1348.1,
+   1348.1,
+   3117.9
+  ],
+  "v_inplane_m_s": [
+   1074.3,
+   1643.6,
+   3568.6
+  ],
+  "cpol_branch": 0,
+  "cpol_z_weights": [
+   0.999,
+   0.0,
+   0.001
+  ],
+  "rho_kg_m3": 5249.3,
+  "label": "before"
+ },
+ "c44_after": {
+  "C44_qc_GPa": 0.0,
+  "C44_inplane_cpol_GPa": 10.665,
+  "v_qc_m_s": [
+   0.0,
+   0.0,
+   3103.5
+  ],
+  "v_inplane_m_s": [
+   0.0,
+   0.0,
+   1425.4
+  ],
+  "cpol_branch": 2,
+  "cpol_z_weights": [
+   0.0,
+   0.101,
+   0.899
+  ],
+  "rho_kg_m3": 5249.3,
+  "label": "after"
+ }
+}

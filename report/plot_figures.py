@@ -221,8 +221,8 @@ def fig_scattering(D):
             ax.legend(fontsize=8, frameon=False, loc="lower right", markerscale=2)
             if i == 1:
                 ax.set_xlabel(t("Frequency (THz)"))
-        a1.set_ylim(1e-4, 2)
-        a2.set_ylim(1e-21, 2)
+        a1.set_ylim(1e-4, 10)
+        a2.set_ylim(1e-21, 200)
     fig.tight_layout()
     return fig
 

@@ -492,7 +492,7 @@ L3 (dotted) was fitted on the <b>FM</b> in-plane FC2 and is not refitted here: w
 data the fitted L_eff would become correspondingly larger.</p>
 
 <h2><span class="n">6</span>Scattering rates at 300 K</h2>
-<p class="lead">Largest FC3 cutoff, 20³ mesh, τ⁻¹ = 2Γ. Baseline: real masses + natural isotopes. VCA: averaged
+<p class="lead">Largest FC3 cutoff, 20³ mesh, τ⁻¹ = 4πΓ. Baseline: real masses + natural isotopes. VCA: averaged
 site masses + mass-variance scattering. Top row {L['MnIn2Se4']} (i = {SX['MnIn2Se4']:g}), bottom row {L['Mn2In2Se5']} (x = {SX['Mn2In2Se5']:g}{
 ': the per-mode file of the x = 0.19 run is not yet in the repository; the κ values below are at x = 0.19' if SX_OLD else ''}).</p>
 <figure><img alt="Three-phonon and disorder scattering rates, both materials" src="{figs['scattering']}"></figure>

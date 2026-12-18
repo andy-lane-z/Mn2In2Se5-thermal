@@ -290,7 +290,7 @@ Williams 等，J. Mater. Chem. C 12, 1753 (2024)，ESI 表 S7；见第 8 节）�
 面内数据乘 R_xx 后，拟合得到的 L_eff 会相应变大。</p>
 
 <h2><span class="n">6</span>300 K 散射率</h2>
-<p class="lead">最大三阶截断，20³ 网格，τ⁻¹ = 2Γ。基线：真实质量 + 天然同位素。VCA：位点平均质量 + 质量方差散射。
+<p class="lead">最大三阶截断，20³ 网格，τ⁻¹ = 4πΓ。基线：真实质量 + 天然同位素。VCA：位点平均质量 + 质量方差散射。
 上排 {L[M4]}（i = {SX[M4]:g}），下排 {L[M5]}（x = {SX[M5]:g}{
 '：x = 0.19 那次计算的逐模式文件还不在仓库里；下面的 κ 值是 x = 0.19 的' if SX_OLD else ''}）。</p>
 <figure><img alt="两种材料的三声子与无序散射率" src="{figs['scattering']}"></figure>

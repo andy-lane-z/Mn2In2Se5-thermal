@@ -1,0 +1,16 @@
+{
+ "inplane": 3.7264538950619666,
+ "kappa_zz": 0.8290567366392241,
+ "material": "MnIn2Se4",
+ "mesh": [
+  20,
+  20,
+  20
+ ],
+ "T_K": 300.0,
+ "is_isotope": true,
+ "fc2": "/home/zyzhuqgroup/wangchao217/work/kappa_zz_order_20261218/in124_rot/fc2.hdf5",
+ "fc3": "/home/zyzhuqgroup/wangchao217/work/kappa_zz_order_20261218/in124_rot/fc3.hdf5",
+ "boundary_mfp_um": null,
+ "seconds": 399.3
+}

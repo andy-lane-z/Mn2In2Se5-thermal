@@ -23,8 +23,8 @@ Ttarget = float(sys.argv[1]) if len(sys.argv) > 1 else 300.0
 f_base = sys.argv[2] if len(sys.argv) > 2 else "kappa_baseline.hdf5"
 f_vca = sys.argv[3] if len(sys.argv) > 3 else "kappa_vca.hdf5"
 
-FACTOR = 2.0          # tau^-1 = 2*Gamma, Gamma in THz -> ps^-1 (no 2*pi)
-YMIN, YMAX = 1e-21, 2.0
+FACTOR = 4.0 * np.pi  # tau^-1 = 2 * (2*pi*Gamma) = 4*pi*Gamma, Gamma in THz
+YMIN, YMAX3, YMAXD = 1e-21, 10.0, 200.0
 
 
 def load(fn, Ttarget):
@@ -57,7 +57,7 @@ ax1.set_xlabel("Frequency (THz)")
 ax1.set_ylabel(r"$\tau^{-1}$ (ps$^{-1}$)")
 ax1.set_title("3-phonon scattering (~%.0f K)" % b["T"])
 ax1.set_yscale("log")
-ax1.set_ylim(YMIN, YMAX)
+ax1.set_ylim(YMIN, YMAX3)
 ax1.grid(True, which="both", ls=":", alpha=0.4)
 ax1.legend(fontsize=9, frameon=False, loc="lower right")
 
@@ -75,7 +75,7 @@ ax2.set_xlabel("Frequency (THz)")
 ax2.set_ylabel(r"$\tau^{-1}$ (ps$^{-1}$)")
 ax2.set_title("Disorder elastic scattering")
 ax2.set_yscale("log")
-ax2.set_ylim(YMIN, YMAX)
+ax2.set_ylim(YMIN, YMAXD)
 ax2.grid(True, which="both", ls=":", alpha=0.4)
 ax2.legend(fontsize=9, frameon=False, loc="lower right")
 

@@ -1,0 +1,46 @@
+{
+ "fc2_pheasy442_BHH.hdf5": {
+  "C44_qc_GPa": 6.459,
+  "C44_inplane_cpol_GPa": 6.41,
+  "v_qc_m_s": [
+   1109.2,
+   1109.2,
+   3117.8
+  ],
+  "v_inplane_m_s": [
+   1105.1,
+   1655.8,
+   3574.7
+  ],
+  "cpol_branch": 0,
+  "cpol_z_weights": [
+   0.999,
+   0.0,
+   0.001
+  ],
+  "rho_kg_m3": 5249.3,
+  "label": "fc2_pheasy442_BHH.hdf5"
+ },
+ "fc2.hdf5": {
+  "C44_qc_GPa": 9.54,
+  "C44_inplane_cpol_GPa": 6.058,
+  "v_qc_m_s": [
+   1348.1,
+   1348.1,
+   3117.9
+  ],
+  "v_inplane_m_s": [
+   1074.3,
+   1643.6,
+   3568.6
+  ],
+  "cpol_branch": 0,
+  "cpol_z_weights": [
+   0.999,
+   0.0,
+   0.001
+  ],
+  "rho_kg_m3": 5249.3,
+  "label": "fc2.hdf5"
+ }
+}

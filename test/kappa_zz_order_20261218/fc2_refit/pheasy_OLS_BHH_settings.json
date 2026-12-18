@@ -1,0 +1,75 @@
+{
+ "purpose": "MnIn2Se4 4x4x2 FC2 refit with rotational sum rules (Born-Huang + Huang), same 7-frame displacement dataset as test/MnIn2Se4/fc2_442_phonon",
+ "tool": "pheasy-gpu 0.0.2 (run_pheasy.py / pheasy_fit.sh), the same fitter and RASR=BHH setting used for the Mn2In2Se5 fit/ FC2",
+ "host": "wangchao_3090, ~/work/kappa_zz_order_20261218/pheasy_442 (CPU mode, PHEASY_USE_GPU=0, NCPU=8)",
+ "command": "bash pheasy_fit.sh FIT_METHOD=OLS FIT_ORDER=2 C2_CUTOFF=None ALIGN_DATA=true RASR=BHH DO_RASR=FIT NCPU=8",
+ "dataset": {
+  "frames": 7,
+  "supercell": "4x4x2 (224 atoms)",
+  "source": "test/MnIn2Se4/fc2_442_phonon/frames/disp-0000{1..7} + OUTCAR on HanHai ~/work/MnIn2Se4_441/phonon-dft-cpu/step2_disp/; extracted by scripts/extract_442_forces.py to dataset_disps.npy / dataset_forces.npy (Cartesian, Angstrom / eV/A)",
+  "displacement_max_A": 0.0163,
+  "force_max_eV_A": 0.188
+ },
+ "fit": {
+  "harmonic_clusters": 152,
+  "harmonic_ifcs": 1368,
+  "symmetry_operations": 12,
+  "spacegroup": "R-3m (166)",
+  "asr": true,
+  "rasr": "BHH (Born-Huang + Huang)",
+  "rasr_rows": 78,
+  "rasr_rank_in_null_space": 5,
+  "free_parameters_before_rasr": 710,
+  "free_parameters_after_rasr": 705,
+  "method": "OLS (exact normal equations, float64)",
+  "relative_error": 0.033655705242364505,
+  "rmse_eV_A": 0.00025957709072482927,
+  "alignment_check_worst_corr": 0.9984,
+  "fc2_max_eV_A2": 11.323
+ },
+ "outputs": {
+  "refit_fc2": "fc2_pheasy442_OLS_BHH.hdf5 (224x224x3x3, phonopy atom order, key 'fc2')",
+  "same_fit_without_rasr": "fc2_pheasy442_noRASR.hdf5 (reproduces the phonopy FC2: C44 9.579/6.056 GPa vs 9.540/6.058)",
+  "c44": "c44_pheasy.json, c44_variants2.json",
+  "manifest": "pheasy_fit_manifest.json"
+ },
+ "c44_GPa": {
+  "phonopy 4x4x2 (old production FC2, unconstrained)": [
+   9.54,
+   6.058
+  ],
+  "pheasy OLS + BHH (full pair space)": [
+   6.459,
+   6.41
+  ],
+  "pheasy OLS no RASR (validation)": [
+   9.579,
+   6.056
+  ],
+  "pheasy OLS H only": [
+   10.523,
+   6.032
+  ],
+  "pheasy OLS BH only": [
+   4.248,
+   6.463
+  ],
+  "pheasy OLS BHH, c2=6.5 A": [
+   13.874,
+   12.568
+  ],
+  "pheasy OLS BHH, c2=8.0 A": [
+   4.98,
+   4.974
+  ],
+  "DFT elastic tensor": [
+   9.402,
+   "8.82-9.40 (C14=-2.244 mixes the in-plane c-pol branch; 1296-1338 m/s)"
+  ]
+ },
+ "notes": [
+  "The hessian of the 7-frame fit does not constrain the elastic channels: with rotational sum rules enforced (BHH) the q||c C44 drops from 9.54 to 6.46 GPa and the in-plane c-pol C44 rises from 6.06 to 6.41 GPa, i.e. the two routes become self-consistent at ~6.4 GPa, below the DFT elastic C44 = 9.402 GPa.",
+  "hiPhive 2-body cluster-space fits of the same 7 frames (scripts/scan_hipphive.py; json hipphive_scan*.json) give self-consistent routes only with BHH, but the common value depends strongly on the cutoff (2-15 GPa: 6.5 A -> 14.8/13.3, 7.5 A -> 5.17/5.16, 8.0 A -> 0.35/0.09). No cutoff gives 9.4-9.5 both routes.",
+  "The direct projection of the phonopy FC2 onto the hiPhive-style Huang+Born-Huang constraints (scripts/project_sr*.py) was also tried; the one-shot projection changes the FC2 by 0.02% but breaks the symmetry slightly and the C44 routes become unphysical (project_once.json), so it was not used."
+ ]
+}

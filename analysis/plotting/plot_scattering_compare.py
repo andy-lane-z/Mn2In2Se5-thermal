@@ -5,8 +5,8 @@ Extracts from kappa_*.hdf5:
   gamma          = 3-phonon linewidth (THz)
   gamma_isotope  = isotope / mass-variance (inversion disorder) linewidth (THz)
 
-phono3py convention: tau = 1/(2*Gamma), so tau^-1 = 2*Gamma.
-Gamma is in THz, so tau^-1 = 2*Gamma is in ps^-1. NO factor of 2*pi.
+phono3py writes the linewidth Gamma in THz; the angular linewidth is 2*pi*Gamma,
+so the scattering rate is tau^-1 = 2*(2*pi*Gamma) = 4*pi*Gamma in ps^-1.
 
 Usage (run inside test_vca/):
     python plot_scattering_compare.py                 # default ~300K
@@ -25,7 +25,7 @@ Ttarget = float(sys.argv[1]) if len(sys.argv) > 1 else 300.0
 f_base = sys.argv[2] if len(sys.argv) > 2 else "kappa_baseline.hdf5"
 f_vca  = sys.argv[3] if len(sys.argv) > 3 else "kappa_vca.hdf5"
 
-FACTOR = 2.0   # tau^-1 = 2*Gamma ; Gamma(THz) -> ps^-1 ; no 2*pi
+FACTOR = 4.0 * np.pi   # tau^-1 = 2*(2*pi*Gamma) = 4*pi*Gamma ; Gamma in THz -> ps^-1
 
 
 def load(fn, Ttarget):
