@@ -1,0 +1,32 @@
+# Texture (orientation-averaging) model for the 300 K kappa_zz ordering check.
+# Script: texture_model.py (this directory). Inputs: ../results/summary_tables.md (sections A/B);
+#   experiment: experiment/kappa_tot_digitized.csv.
+# Kappa values: 300 K RTA, 20^3 mesh, natural isotopes; kappa_in = in-plane, kappa_zz_rest = rest term
+#   (kappa_zz total minus the first Gamma-Z q-point).
+# Model: f = <cos^2 theta> (theta = c-axis / pressing-direction angle; 1/3 random):
+#   Para = kappa_in + (kappa_zz - kappa_in) * f
+#   Perp = kappa_in + (kappa_zz - kappa_in) * (1 - f) / 2
+# L_um = inf is the L = infinity baseline (section A old FC2/FC3 rows).
+# f_star_Para_equal: f at which Para(MnIn2Se4) = Para(Mn2In2Se5).
+# Perp_215_minus_Perp_124_at_f0 / _at_f1: Perp(Mn2In2Se5) - Perp(MnIn2Se4) at f = 0 and f = 1
+#   (linear in f, so both < 0 <=> Mn2In2Se5 Perp is lower for every f in [0, 1]).
+# inferred, not measured: f_inferred_not_measured and s_inferred_not_measured are inferred from the
+#   measured Perp/Para ratio (s = experimental / model); they are NOT directly measured.
+# Experiment: 303 K kappa_tot (kappa_e not subtracted): MnIn2Se4 Perp 0.933 / Para 0.485,
+#   Mn2In2Se5 Perp 0.741 / Para 0.320 (W/mK).
+# Limitation: the model is an arithmetic average over orientations (parallel approximation, upper bound).
+L_um,material,kappa_in_W_mK,kappa_zz_rest_W_mK,f_star_Para_equal,Para_at_f_star_W_mK,Perp_at_f_star_W_mK,Perp_215_minus_Perp_124_at_f0_W_mK,Perp_215_minus_Perp_124_at_f1_W_mK,Perp_215_lower_for_all_f_0_1,Para_exp_303K_W_mK,Perp_exp_303K_W_mK,ratio_Perp_over_Para_exp,f_inferred_not_measured,s_inferred_not_measured,ratio_Perp_over_Para_model
+0.01,MnIn2Se4,1.4348,0.1805,0.9315,0.2664,1.3918,-0.1115,-0.2407,yes,0.4850,0.9330,1.9237,0.6423,0.7708,1.9237
+0.01,Mn2In2Se5,1.1941,0.1982,0.9315,0.2664,1.1600,-0.1115,-0.2407,yes,0.3200,0.7410,2.3156,0.7378,0.6967,2.3156
+0.02,MnIn2Se4,1.9425,0.2433,0.9246,0.3714,1.8784,-0.1667,-0.3629,yes,0.4850,0.9330,1.9237,0.6420,0.5695,1.9237
+0.02,Mn2In2Se5,1.5796,0.2729,0.9246,0.3714,1.5303,-0.1667,-0.3629,yes,0.3200,0.7410,2.3156,0.7424,0.5250,2.3156
+0.05,MnIn2Se4,2.5803,0.3373,0.9032,0.5545,2.4717,-0.2273,-0.5093,yes,0.4850,0.9330,1.9237,0.6447,0.4276,1.9237
+0.05,Mn2In2Se5,2.0710,0.3919,0.9032,0.5545,1.9897,-0.2273,-0.5093,yes,0.3200,0.7410,2.3156,0.7539,0.3975,2.3156
+0.1,MnIn2Se4,2.9636,0.4099,0.8752,0.7285,2.8043,-0.2511,-0.5858,yes,0.4850,0.9330,1.9237,0.6486,0.3710,1.9237
+0.1,Mn2In2Se5,2.3778,0.4934,0.8752,0.7285,2.2603,-0.2511,-0.5858,yes,0.3200,0.7410,2.3156,0.7672,0.3433,2.3156
+0.2,MnIn2Se4,3.2416,0.4764,0.8382,0.9239,3.0179,-0.2551,-0.6324,yes,0.4850,0.9330,1.9237,0.6531,0.3378,1.9237
+0.2,Mn2In2Se5,2.6092,0.5985,0.8382,0.9239,2.4465,-0.2551,-0.6324,yes,0.3200,0.7410,2.3156,0.7839,0.3098,2.3156
+0.5,MnIn2Se4,3.4712,0.5465,0.7843,1.1773,3.1558,-0.2407,-0.6640,yes,0.4850,0.9330,1.9237,0.6586,0.3139,1.9237
+0.5,Mn2In2Se5,2.8072,0.7291,0.7843,1.1773,2.5831,-0.2407,-0.6640,yes,0.3200,0.7410,2.3156,0.8088,0.2841,2.3156
+inf,MnIn2Se4,3.6884,0.6380,0.6662,1.6562,3.1793,-0.1721,-0.6900,yes,0.4850,0.9330,1.9237,0.6671,0.2933,1.9237
+inf,Mn2In2Se5,2.9984,0.9837,0.6662,1.6562,2.6622,-0.1721,-0.6900,yes,0.3200,0.7410,2.3156,0.8730,0.2581,2.3156
