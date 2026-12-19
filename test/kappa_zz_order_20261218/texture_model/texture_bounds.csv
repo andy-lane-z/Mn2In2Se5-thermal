@@ -1,0 +1,64 @@
+# Orientation-average bounds for the 300 K kappa_zz ordering check.
+# Script: texture_bounds.py (this directory); reads ../results/summary_tables.md and
+#   experiment: experiment/kappa_tot_digitized.csv.
+# Kappa values: 300 K RTA, 20^3 mesh, natural isotopes; kappa_in = in-plane, kappa_zz_rest = rest term.
+# Models (f = <cos^2 theta>, theta = c-axis / pressing-direction angle; f = 1/3 random):
+#   parallel : Para = kappa_in + (kappa_zz-kappa_in) f ; Perp = kappa_in + (kappa_zz-kappa_in)(1-f)/2
+#   series   : 1/Para = (1-f)/kappa_in + f/kappa_zz ; 1/Perp = (1+f)/(2 kappa_in) + (1-f)/(2 kappa_zz)
+#   bruggeman: K = diag(K_perp,K_perp,K_par), <(k-K)[I+P(k-K)]^-1> = 0, spherical grains,
+#              k = kappa_in I + (kappa_zz-kappa_in) c c^T, P_ij = (1/4pi) oint n_i n_j/(n^T K n) dOmega,
+#              March-Dollase w(theta) ~ (r^2 cos^2 theta + sin^2 theta/r)^(-3/2), r solved from f;
+#              Para = K_par, Perp = K_perp.
+# Self-check: Bruggeman at f=1/3 gives the isotropic closed form: L=inf MnIn2Se4 K = 2.3458 (K_perp = K_par = 2.3458).
+# L_um = inf is the L = infinity baseline (section A old FC2/FC3 rows).
+# f_star_Para_equal: f at which Para(MnIn2Se4) = Para(Mn2In2Se5).
+# Perp_215_lower_for_all_f_in_1_3_to_1: Perp(Mn2In2Se5) < Perp(MnIn2Se4) for every f in [1/3, 1]?
+# Perp_crossover_f_in_1_3_to_1 / Perp_215_higher_on: f where Perp_215 = Perp_124 and the interval
+#   on which Mn2In2Se5 has the HIGHER Perp (perpendicular to the pressing direction).
+# inferred, not measured: f_inferred_not_measured and s_inferred_not_measured are inferred from the
+#   measured Perp/Para ratio (s = experimental / model); they are NOT directly measured.
+# Experiment: 303 K kappa_tot (kappa_e not subtracted): MnIn2Se4 Perp 0.933 / Para 0.485,
+#   Mn2In2Se5 Perp 0.741 / Para 0.320 (W/mK).
+model,L_um,material,kappa_in_W_mK,kappa_zz_rest_W_mK,f_star_Para_equal,Para_at_f_star_W_mK,Perp_at_f_star_W_mK,Perp_215_lower_for_all_f_in_1_3_to_1,Perp_crossover_f_in_1_3_to_1,Perp_215_higher_on,Para_exp_303K_W_mK,Perp_exp_303K_W_mK,ratio_Perp_over_Para_exp,f_inferred_not_measured,s_inferred_not_measured,ratio_Perp_over_Para_model
+parallel,0.01,MnIn2Se4,1.4348,0.1805,0.9315,0.2664,1.3918,yes,none,never (Mn2In2Se5 Perp lower for all f),0.4850,0.9330,1.9237,0.6423,0.7708,1.9237
+parallel,0.01,Mn2In2Se5,1.1941,0.1982,0.9315,0.2664,1.1600,yes,none,never (Mn2In2Se5 Perp lower for all f),0.3200,0.7410,2.3156,0.7378,0.6967,2.3156
+parallel,0.02,MnIn2Se4,1.9425,0.2433,0.9246,0.3714,1.8784,yes,none,never (Mn2In2Se5 Perp lower for all f),0.4850,0.9330,1.9237,0.6420,0.5695,1.9237
+parallel,0.02,Mn2In2Se5,1.5796,0.2729,0.9246,0.3714,1.5303,yes,none,never (Mn2In2Se5 Perp lower for all f),0.3200,0.7410,2.3156,0.7424,0.5250,2.3156
+parallel,0.05,MnIn2Se4,2.5803,0.3373,0.9032,0.5545,2.4717,yes,none,never (Mn2In2Se5 Perp lower for all f),0.4850,0.9330,1.9237,0.6447,0.4276,1.9237
+parallel,0.05,Mn2In2Se5,2.0710,0.3919,0.9032,0.5545,1.9897,yes,none,never (Mn2In2Se5 Perp lower for all f),0.3200,0.7410,2.3156,0.7539,0.3975,2.3156
+parallel,0.1,MnIn2Se4,2.9636,0.4099,0.8752,0.7285,2.8043,yes,none,never (Mn2In2Se5 Perp lower for all f),0.4850,0.9330,1.9237,0.6486,0.3710,1.9237
+parallel,0.1,Mn2In2Se5,2.3778,0.4934,0.8752,0.7285,2.2603,yes,none,never (Mn2In2Se5 Perp lower for all f),0.3200,0.7410,2.3156,0.7672,0.3433,2.3156
+parallel,0.2,MnIn2Se4,3.2416,0.4764,0.8382,0.9239,3.0179,yes,none,never (Mn2In2Se5 Perp lower for all f),0.4850,0.9330,1.9237,0.6531,0.3378,1.9237
+parallel,0.2,Mn2In2Se5,2.6092,0.5985,0.8382,0.9239,2.4465,yes,none,never (Mn2In2Se5 Perp lower for all f),0.3200,0.7410,2.3156,0.7839,0.3098,2.3156
+parallel,0.5,MnIn2Se4,3.4712,0.5465,0.7843,1.1773,3.1558,yes,none,never (Mn2In2Se5 Perp lower for all f),0.4850,0.9330,1.9237,0.6586,0.3139,1.9237
+parallel,0.5,Mn2In2Se5,2.8072,0.7291,0.7843,1.1773,2.5831,yes,none,never (Mn2In2Se5 Perp lower for all f),0.3200,0.7410,2.3156,0.8088,0.2841,2.3156
+parallel,inf,MnIn2Se4,3.6884,0.6380,0.6662,1.6562,3.1793,yes,none,never (Mn2In2Se5 Perp lower for all f),0.4850,0.9330,1.9237,0.6671,0.2933,1.9237
+parallel,inf,Mn2In2Se5,2.9984,0.9837,0.6662,1.6562,2.6622,yes,none,never (Mn2In2Se5 Perp lower for all f),0.3200,0.7410,2.3156,0.8730,0.2581,2.3156
+series,0.01,MnIn2Se4,1.4348,0.1805,0.2212,0.5656,0.3871,no,0.5577,"f in [0.3333, 0.5577]",0.4850,0.9330,1.9237,0.5580,1.6488,1.9237
+series,0.01,Mn2In2Se5,1.1941,0.1982,0.2212,0.5656,0.4039,no,0.5577,"f in [0.3333, 0.5577]",0.3200,0.7410,2.3156,0.6579,1.1539,2.3156
+series,0.02,MnIn2Se4,1.9425,0.2433,0.2097,0.7882,0.5166,no,0.5807,"f in [0.3333, 0.5807]",0.4850,0.9330,1.9237,0.5577,1.2222,1.9237
+series,0.02,Mn2In2Se5,1.5796,0.2729,0.2097,0.7882,0.5462,no,0.5807,"f in [0.3333, 0.5807]",0.3200,0.7410,2.3156,0.6639,0.8466,2.3156
+series,0.05,MnIn2Se4,2.5803,0.3373,0.1875,1.1485,0.6971,no,0.6250,"f in [0.3333, 0.6250]",0.4850,0.9330,1.9237,0.5611,0.8893,1.9237
+series,0.05,Mn2In2Se5,2.0710,0.3919,0.1875,1.1485,0.7557,no,0.6250,"f in [0.3333, 0.6250]",0.3200,0.7410,2.3156,0.6789,0.6039,2.3156
+series,0.1,MnIn2Se4,2.9636,0.4099,0.1676,1.4498,0.8248,no,0.6648,"f in [0.3333, 0.6648]",0.4850,0.9330,1.9237,0.5659,0.7406,1.9237
+series,0.1,Mn2In2Se5,2.3778,0.4934,0.1676,1.4498,0.9182,no,0.6648,"f in [0.3333, 0.6648]",0.3200,0.7410,2.3156,0.6962,0.4924,2.3156
+series,0.2,MnIn2Se4,3.2416,0.4764,0.1486,1.7402,0.9340,no,0.7027,"f in [0.3333, 0.7027]",0.4850,0.9330,1.9237,0.5714,0.6458,1.9237
+series,0.2,Mn2In2Se5,2.6092,0.5985,0.1486,1.7402,1.0737,no,0.7027,"f in [0.3333, 0.7027]",0.3200,0.7410,2.3156,0.7181,0.4185,2.3156
+series,0.5,MnIn2Se4,3.4712,0.5465,0.1294,2.0506,1.0426,no,0.7411,"f in [0.3333, 0.7411]",0.4850,0.9330,1.9237,0.5783,0.5721,1.9237
+series,0.5,Mn2In2Se5,2.8072,0.7291,0.1294,2.0506,1.2529,no,0.7411,"f in [0.3333, 0.7411]",0.3200,0.7410,2.3156,0.7505,0.3578,2.3156
+series,inf,MnIn2Se4,3.6884,0.6380,0.1017,2.4813,1.1719,no,0.7965,"f in [0.3333, 0.7965]",0.4850,0.9330,1.9237,0.5888,0.5016,1.9237
+series,inf,Mn2In2Se5,2.9984,0.9837,0.1017,2.4813,1.5618,no,0.7965,"f in [0.3333, 0.7965]",0.3200,0.7410,2.3156,0.8343,0.2891,2.3156
+bruggeman,0.01,MnIn2Se4,1.4348,0.1805,0.8663,0.2854,1.2993,yes,none,never (Mn2In2Se5 Perp lower for all f),0.4850,0.9330,1.9237,0.5899,0.8815,1.9237
+bruggeman,0.01,Mn2In2Se5,1.1941,0.1982,0.8663,0.2854,1.0912,yes,none,never (Mn2In2Se5 Perp lower for all f),0.3200,0.7410,2.3156,0.6888,0.7655,2.3156
+bruggeman,0.02,MnIn2Se4,1.9425,0.2433,0.8537,0.3996,1.7426,yes,none,never (Mn2In2Se5 Perp lower for all f),0.4850,0.9330,1.9237,0.5895,0.6515,1.9237
+bruggeman,0.02,Mn2In2Se5,1.5796,0.2729,0.8537,0.3996,1.4336,yes,none,never (Mn2In2Se5 Perp lower for all f),0.3200,0.7410,2.3156,0.6945,0.5746,2.3156
+bruggeman,0.05,MnIn2Se4,2.5803,0.3373,0.8164,0.6030,2.2560,yes,none,never (Mn2In2Se5 Perp lower for all f),0.4850,0.9330,1.9237,0.5929,0.4874,1.9237
+bruggeman,0.05,Mn2In2Se5,2.0710,0.3919,0.8164,0.6030,1.8419,yes,none,never (Mn2In2Se5 Perp lower for all f),0.3200,0.7410,2.3156,0.7088,0.4310,2.3156
+bruggeman,0.1,MnIn2Se4,2.9636,0.4099,0.7700,0.8009,2.5124,yes,none,never (Mn2In2Se5 Perp lower for all f),0.4850,0.9330,1.9237,0.5977,0.4207,1.9237
+bruggeman,0.1,Mn2In2Se5,2.3778,0.4934,0.7700,0.8009,2.0650,yes,none,never (Mn2In2Se5 Perp lower for all f),0.3200,0.7410,2.3156,0.7252,0.3689,2.3156
+bruggeman,0.2,MnIn2Se4,3.2416,0.4764,0.7120,1.0259,2.6468,yes,none,never (Mn2In2Se5 Perp lower for all f),0.4850,0.9330,1.9237,0.6033,0.3809,1.9237
+bruggeman,0.2,Mn2In2Se5,2.6092,0.5985,0.7120,1.0259,2.2047,yes,none,never (Mn2In2Se5 Perp lower for all f),0.3200,0.7410,2.3156,0.7456,0.3295,2.3156
+bruggeman,0.5,MnIn2Se4,3.4712,0.5465,0.6349,1.3173,2.6995,yes,none,never (Mn2In2Se5 Perp lower for all f),0.4850,0.9330,1.9237,0.6101,0.3517,1.9237
+bruggeman,0.5,Mn2In2Se5,2.8072,0.7291,0.6349,1.3173,2.2974,yes,none,never (Mn2In2Se5 Perp lower for all f),0.3200,0.7410,2.3156,0.7757,0.2984,2.3156
+bruggeman,inf,MnIn2Se4,3.6884,0.6380,0.4914,1.8478,2.6230,yes,none,never (Mn2In2Se5 Perp lower for all f),0.4850,0.9330,1.9237,0.6205,0.3256,1.9237
+bruggeman,inf,Mn2In2Se5,2.9984,0.9837,0.4914,1.8478,2.3543,yes,none,never (Mn2In2Se5 Perp lower for all f),0.3200,0.7410,2.3156,0.8521,0.2648,2.3156
