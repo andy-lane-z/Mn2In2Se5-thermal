@@ -109,3 +109,46 @@ test/stacking_fault_20261219/
   `--qos=regular`、不写 `--mem`（RealMemory=1，写 mem 会被拒）；`OMPI_MCA_*` 覆盖不能省（该集群 IB 问题）。
 * 结构构建细节：spglib 标准化得到的六方胞里层心 = 该层 Mn 的 z；相邻层位移用层内相对高度匹配的 Mn 求差；
   GSFE 平移时上层原子的分数坐标校正为 (x + t(1−z)/3, y + 2t(1−z)/3, z)（因为这些原子都在倾斜胞里、胞矢量 c′ 已含 tΔ0）。
+
+## 6. 进展记录（jzzn，2026-12-21 04:05 jzzn 时间）
+
+### 6.1 发现并修复：R_hex / GSFE POSCAR 的元素顺序 bug
+
+* 现象：GSFE t0（= R 六方 3 层胞）在 jzzn 的 VASP 第一步给出 E0 = −107.26 eV、mag = 27.55 μB；
+  而 3×R(原胞) 应为 3×(−45.535) = −136.6 eV、mag = 6×4.99 ≈ 30 μB —— 差 29 eV。
+* 原因：`spglib.standardize_cell` 返回的标准胞原子顺序是**逐层交错**的（每层 Mn,Mn,In,In,Se×5），
+  而 `build_structures.py` 写 POSCAR 时直接按 `species = Mn In Se` + `counts = 6 6 15` 输出——
+  于是 POSCAR 把第 3、4 个原子（实为 In）当成 Mn、第 5、6 个（实为 Se）当成 Mn …，**R_hex 与全部 GSFE 胞的元素指认错位**。
+  （P_single_layer 当时已按元素重排，R_primitive 来自原文件，所以任务一不受影响。）
+* 修复：`build_structures.py` 里对 spglib 输出按元素顺序 (Mn, In, Se) 重排后再写 POSCAR；重跑后检查全部通过
+  （Mn 的 z = 0.032/0.301/0.365/0.635/0.699/0.968 ✓ 与层模型一致；层间位移 (2/3,1/3)、t=1 对位偏差 0.000 Å、
+  P 胞 spg 164、Mn–Se 键长 P=R 等均不变）。
+* 旧（错结构）的 18 个 GSFE 作业已全部 `scancel` 并在修正后重交：**6273591–6273608**（Mn₂In₂Se₅ t0–t8、MnIn₂Se₄ t0–t8，
+  已几乎全部并发运行：cu03/06/10/16/27/48/44/45/46…）；错结构的结果作废、不入库。
+
+### 6.2 任务一（jzzn）
+
+| 项 | MnIn₂Se₄ | Mn₂In₂Se₅ |
+|---|---:|---:|
+| R_static E0（jzzn，eV）| −32.673945 | −45.535428（均与原 s1_std_opt OSZICAR 一致 ✓）|
+| P_static（未弛豫初始 P）E0 | −32.319469 | −45.076799（**不是最终值**，仅参考）|
+| P_relax 状态 | **收敛**（17 步，`reached required accuracy`，mag 4.9844）| 运行中（6273462，8 步，E0 −45.3919，初始 −45.0768）|
+| P_relax 末行 E0（eV）| −32.523904 | −45.3919（未收敛）|
+| P 弛豫后 a / c (Å) | 4.0639 / 13.9609 | （未定）|
+| P_static（弛豫后）| 已提交 **6273609**（POSCAR = P_relax/CONTCAR）| 待 P_relax 收敛后提交 |
+
+* **待查**：jzzn 的 MnIn₂Se₄ P_relax 能量 −32.5239 eV 与已废弃的 HanHai 那次（−32.5665 eV）差 43 meV，
+  但两者结构几乎相同（a 4.0639 vs 4.0654，c 13.9609 vs 13.9734，原子 z 差 ≤0.0007、mag 都 4.9844）——这不是几何能差；
+  HanHai 结果已废弃不用；以 jzzn 的 P_static（6273609）为准，并检查是否不同电子态/SCF 收敛差（若 P_static 与 P_relax 一致，
+  则还需确认 P 相的电子基态：可试更稳的 SCF/不同初值对照）。
+* 任务一其余：等 Mn₂In₂Se₅ P_relax 收敛 → `cp P_relax/CONTCAR P_static/POSCAR` → 提交 P_static；两材料 R_static 完成后
+  `analyze.py` 即可算 ΔE(P−R)。
+
+### 6.3 任务二（jzzn）
+
+* 修正后 18 个 GSFE 作业 6273591–6273608 于 04:04 提交并立即并发运行（jzzn 此时有空槽；与 01:26 晚些时候只给 1 槽不同）。
+  `Mn₂In₂Se₅` 的 t0–t8 与 `MnIn₂Se₄` 的 t0–t8 各 9 个；16 核、KPAR=4、ISYM=0、~34 k 点、IBRION=2/EDIFFG=−0.02。
+* 上一批（错误结构）曾测出：16 核 KPAR=4 时 ~70 s/电子步（t0 首离子步 86 DAV ≈ 1.7 h）→ 单点 1.5–3 h；现在并发运行，
+  全部 18 点预计 2–4 h（取决于 jzzn 是否持续给槽）。
+* 算完后：`bash 脚本/pull_results.sh` → `python3 脚本/analyze.py` 生成表/CSV/图；γ(t=1) 与 ΔE(P−R)/A 交叉核对。
+

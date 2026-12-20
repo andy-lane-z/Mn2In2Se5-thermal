@@ -94,6 +94,12 @@ def main():
         lat_h, pos_h, num_h = np.array(cell[0]), np.array(cell[1]), np.array(cell[2])
         elem_of_num = {i + 1: species[i] for i in range(len(species))}
         sp_h = [elem_of_num[int(n)] for n in num_h]
+        # spglib 的 std 原子顺序是逐层交错的 (如 Mn,Mn,In,In,Se*5 每层), 写 POSCAR 必须按元素分组 (Mn, In, Se)
+        ord_h = []
+        for e in species:
+            ord_h += [j for j, s in enumerate(sp_h) if s == e]
+        pos_h = pos_h[ord_h]
+        sp_h = [sp_h[j] for j in ord_h]
         counts_h = [sum(1 for s in sp_h if s == e) for e in species]
         nat_h = len(pos_h)
         assert nat_h == 3 * nat, (nat_h, nat)

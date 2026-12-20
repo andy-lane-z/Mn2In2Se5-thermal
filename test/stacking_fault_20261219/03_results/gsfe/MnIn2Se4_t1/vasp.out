@@ -1,0 +1,34 @@
+ running   16 mpi-ranks, on    1 nodes
+ distrk:  each k-point on    4 cores,    4 groups
+ distr:  one band on    4 cores,    1 groups
+ vasp.6.4.3 19Mar24 (build Jun  3 2026 23:48:27) complex                         
+ POSCAR found type information on POSCAR MnInSe
+ POSCAR found :  3 types and      21 ions
+ scaLAPACK will be used
+ -----------------------------------------------------------------------------
+|                                                                             |
+|               ----> ADVICE to this user running VASP <----                  |
+|                                                                             |
+|     You have a (more or less) 'large supercell' and for larger cells it     |
+|     might be more efficient to use real-space projection operators.         |
+|     Therefore, try LREAL= Auto in the INCAR file.                           |
+|     Mind: For very accurate calculation, you might also keep the            |
+|     reciprocal projection scheme (i.e. LREAL=.FALSE.).                      |
+|                                                                             |
+ -----------------------------------------------------------------------------
+
+ LDA part: xc-table for (Slater+PW92), standard interpolation
+ POSCAR, INCAR and KPOINTS ok, starting setup
+ FFT: planning ... GRIDC
+ FFT: planning ... GRID_SOFT
+ FFT: planning ... GRID
+ WAVECAR not read
+ entering main loop
+       N       E                     dE             d eps       ncg     rms          rms(c)
+DAV:   1     0.218211732849E+04    0.21821E+04   -0.84548E+04 16928   0.172E+03
+DAV:   2     0.323718025058E+03   -0.18584E+04   -0.17881E+04 16496   0.470E+02
+DAV:   3    -0.294292365626E+02   -0.35315E+03   -0.31985E+03 19161   0.202E+02
+DAV:   4    -0.695272749343E+02   -0.40098E+02   -0.38154E+02 20960   0.616E+01
+DAV:   5    -0.713938279492E+02   -0.18666E+01   -0.18092E+01 19624   0.136E+01    0.240E+01
+DAV:   6    -0.859849290588E+02   -0.14591E+02   -0.70245E+01 20577   0.404E+01    0.247E+01
+DAV:   7    -0.164033207867E+03   -0.78048E+02   -0.31140E+02 25964   0.405E+01    0.508E+01

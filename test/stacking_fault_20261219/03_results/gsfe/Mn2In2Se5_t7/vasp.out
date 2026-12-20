@@ -1,0 +1,51 @@
+ running   16 mpi-ranks, on    1 nodes
+ distrk:  each k-point on    4 cores,    4 groups
+ distr:  one band on    4 cores,    1 groups
+ vasp.6.4.3 19Mar24 (build Jun  3 2026 23:48:27) complex                         
+ POSCAR found type information on POSCAR MnInSe
+ POSCAR found :  3 types and      27 ions
+ scaLAPACK will be used
+ -----------------------------------------------------------------------------
+|                                                                             |
+|               ----> ADVICE to this user running VASP <----                  |
+|                                                                             |
+|     You have a (more or less) 'large supercell' and for larger cells it     |
+|     might be more efficient to use real-space projection operators.         |
+|     Therefore, try LREAL= Auto in the INCAR file.                           |
+|     Mind: For very accurate calculation, you might also keep the            |
+|     reciprocal projection scheme (i.e. LREAL=.FALSE.).                      |
+|                                                                             |
+ -----------------------------------------------------------------------------
+
+ LDA part: xc-table for (Slater+PW92), standard interpolation
+ -----------------------------------------------------------------------------
+|                                                                             |
+|           W    W    AA    RRRRR   N    N  II  N    N   GGGG   !!!           |
+|           W    W   A  A   R    R  NN   N  II  NN   N  G    G  !!!           |
+|           W    W  A    A  R    R  N N  N  II  N N  N  G       !!!           |
+|           W WW W  AAAAAA  RRRRR   N  N N  II  N  N N  G  GGG   !            |
+|           WW  WW  A    A  R   R   N   NN  II  N   NN  G    G                |
+|           W    W  A    A  R    R  N    N  II  N    N   GGGG   !!!           |
+|                                                                             |
+|     The distance between some ions is very small. Please check the          |
+|     nearest-neighbor list in the OUTCAR file.                               |
+|     I HOPE YOU KNOW WHAT YOU ARE DOING!                                     |
+|                                                                             |
+ -----------------------------------------------------------------------------
+
+ POSCAR, INCAR and KPOINTS ok, starting setup
+ FFT: planning ... GRIDC
+ FFT: planning ... GRID_SOFT
+ FFT: planning ... GRID
+ WAVECAR not read
+ entering main loop
+       N       E                     dE             d eps       ncg     rms          rms(c)
+DAV:   1     0.298291431905E+04    0.29829E+04   -0.11411E+05 22896   0.168E+03
+DAV:   2     0.451306129895E+03   -0.25316E+04   -0.24232E+04 22064   0.465E+02
+DAV:   3    -0.163122693122E+02   -0.46762E+03   -0.41326E+03 25008   0.197E+02
+DAV:   4    -0.758982011044E+02   -0.59586E+02   -0.56101E+02 29088   0.633E+01
+DAV:   5    -0.789028039072E+02   -0.30046E+01   -0.28915E+01 27480   0.144E+01    0.349E+01
+DAV:   6    -0.393077497294E+03   -0.31417E+03   -0.73082E+02 37304   0.853E+01    0.106E+02
+DAV:   7    -0.844926968411E+02    0.30858E+03   -0.17344E+03 35848   0.601E+01    0.652E+01
+DAV:   8    -0.119090668979E+03   -0.34598E+02   -0.41619E+02 29496   0.370E+01    0.281E+01
+DAV:   9    -0.224981219964E+03   -0.10589E+03   -0.71767E+02 32932   0.541E+01    0.648E+01

@@ -1,0 +1,32 @@
+ running   16 mpi-ranks, on    1 nodes
+ distrk:  each k-point on    4 cores,    4 groups
+ distr:  one band on    4 cores,    1 groups
+ vasp.6.4.3 19Mar24 (build Jun  3 2026 23:48:27) complex                         
+ POSCAR found type information on POSCAR MnInSe
+ POSCAR found :  3 types and      21 ions
+ scaLAPACK will be used
+ -----------------------------------------------------------------------------
+|                                                                             |
+|               ----> ADVICE to this user running VASP <----                  |
+|                                                                             |
+|     You have a (more or less) 'large supercell' and for larger cells it     |
+|     might be more efficient to use real-space projection operators.         |
+|     Therefore, try LREAL= Auto in the INCAR file.                           |
+|     Mind: For very accurate calculation, you might also keep the            |
+|     reciprocal projection scheme (i.e. LREAL=.FALSE.).                      |
+|                                                                             |
+ -----------------------------------------------------------------------------
+
+ LDA part: xc-table for (Slater+PW92), standard interpolation
+ POSCAR, INCAR and KPOINTS ok, starting setup
+ FFT: planning ... GRIDC
+ FFT: planning ... GRID_SOFT
+ FFT: planning ... GRID
+ WAVECAR not read
+ entering main loop
+       N       E                     dE             d eps       ncg     rms          rms(c)
+DAV:   1     0.219734071114E+04    0.21973E+04   -0.85621E+04 17224   0.171E+03
+DAV:   2     0.329366061790E+03   -0.18680E+04   -0.17981E+04 16480   0.469E+02
+DAV:   3    -0.259858483961E+02   -0.35535E+03   -0.32156E+03 19230   0.202E+02
+DAV:   4    -0.663413306095E+02   -0.40355E+02   -0.38503E+02 21112   0.617E+01
+DAV:   5    -0.681809995097E+02   -0.18397E+01   -0.17871E+01 19664   0.134E+01    0.249E+01
