@@ -42,30 +42,29 @@ LCHARG = .FALSE.
 NCORE  = 4
 '''
 
-# HanHai (USTC SCC, hanhai25) recipe: 32 ranks, VASP 6.4.3 19Mar24 build, clean hpcx env (NO OMPI_MCA overrides),
-# POTCAR = Mn_pv + In_d + Se (md5 78e733daed5d71d1b01cc4ef1ada3bbf, identical to jzzn original runs).
+# jzzn recipe (与原弛豫 / 力常数同一集群、同一 VASP 6.4.3、同一 POTCAR, 32 核/cpu192/qos regular, 不写 --mem):
+# POTCAR = Mn_pv + In_d + Se (md5 78e733daed5d71d1b01cc4ef1ada3bbf)。
+# 注: 用户 2026-12-20 明确「禁止在 HanHai 算」——本目录全部结果只用 jzzn。
 SUBMIT = '''#!/bin/bash
-#SBATCH --partition=CPU-256C256GB
-#SBATCH --qos=qos_cpu-256c256gb
+#SBATCH --partition=cpu192
 #SBATCH --job-name={job}
 #SBATCH --nodes=1
-#SBATCH --ntasks=16
-#SBATCH --cpus-per-task=1
-#SBATCH --mem={mem}
-#SBATCH --time=24:00:00
+#SBATCH --ntasks-per-node=16
 #SBATCH --output=queue.out
 #SBATCH --error=queue-%j.err
+#SBATCH --qos=regular
+#SBATCH --time=1-00:00:00
 
-BASE=$HOME/work/stacking_fault
-VASP=$HOME/software/taskflow/vasp.6.4.3-optcell/bin/vasp_std
-source /etc/profile 2>/dev/null || true
+cd $SLURM_SUBMIT_DIR
 module purge
-module load AMD/aocc-compiler-5.0.0_module AMD/aocl-linux-aocc-5.0.0_module hpcx-v2.24.1/ompi-aocc
+module load aocc/aocc-compiler-4.1.0 aocl/4.1.0 openmpi/4.1.5-aocc
 ulimit -s unlimited
-export OMP_NUM_THREADS=1
-cd {dest}
+export OMPI_MCA_btl="self,vader,tcp"
+export OMPI_MCA_pml=ob1
+export OMPI_MCA_btl_vader_single_copy_mechanism=none
+export OMPI_MCA_osc=pt2pt
 echo "[$(date +%F_%T)] START {job} host=$(hostname)"
-mpirun -np $SLURM_NTASKS $VASP > vasp.out 2>&1
+mpirun -np $SLURM_NTASKS /public/home/wangchao/software/vasp.6.4.3/bin/vasp_std > vasp.out 2>&1
 rc=$?
 echo "[$(date +%F_%T)] DONE {job} rc=$rc"
 tail -2 OSZICAR 2>/dev/null
@@ -87,7 +86,7 @@ def incar_p_relax(magmom):
 
 def incar_gsfe(magmom, t):
     return (f'SYSTEM = GSFE t={t:.4f} z-only relaxation\n' + COMMON +
-            f'MAGMOM = {magmom}\nKPAR = 1\nIBRION = 2\nISIF = 2\nNSW = 80\nEDIFFG = -0.02\nPOTIM = 0.3\nISYM = 0\n')
+            f'MAGMOM = {magmom}\nKPAR = 4\nIBRION = 2\nISIF = 2\nNSW = 80\nEDIFFG = -0.02\nPOTIM = 0.3\nISYM = 0\n')
 
 
 def write_job(d, incar, kpoints, poscar, job, rel=None, mem='20G'):
@@ -95,8 +94,7 @@ def write_job(d, incar, kpoints, poscar, job, rel=None, mem='20G'):
     (d / 'INCAR').write_text(incar)
     (d / 'KPOINTS').write_text(kpoints)
     shutil.copy2(poscar, d / 'POSCAR')
-    dest = f'$BASE/{rel}' if rel else '$SLURM_SUBMIT_DIR'
-    (d / 'submit.sh').write_text(SUBMIT.format(job=job, dest=dest, mem=mem))
+    (d / 'submit.sh').write_text(SUBMIT.format(job=job))
 
 
 def main():

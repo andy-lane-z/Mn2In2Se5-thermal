@@ -5,7 +5,7 @@
 set -e
 HERE=$(cd "$(dirname "$0")" && pwd)
 ROOT=$(dirname "$HERE")
-HOST=hanhai25
+HOST=jzzn
 REMOTE=work/stacking_fault
 ONLY_DONE=${1:-}
 rsync_args=(-az -e "ssh -o BatchMode=yes")
