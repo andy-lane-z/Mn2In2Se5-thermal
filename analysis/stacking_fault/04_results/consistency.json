@@ -1,7 +1,12 @@
 {
  "MnIn2Se4": {
   "nupdown": 15,
-  "mag_expected_uB": 15
+  "mag_expected_uB": 15,
+  "mag_range_uB": [
+   15.0,
+   15.0
+  ],
+  "mag_ok": true
  },
  "Mn2In2Se5": {
   "nupdown": 30,

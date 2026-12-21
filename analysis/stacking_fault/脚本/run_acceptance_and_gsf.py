@@ -62,14 +62,35 @@ def area(mat):
 def gamma_mJ(dE, mat):
     return dE * EV / (area(mat) * 1e-20) * 1000.0
 
-# ---------------- Stage 0: wait t0
-log('=== Stage 0: wait new t0 (idle detection: squeue + status)')
-t0 = time.time(); fails = 0
-while time.time() - t0 < 200 * 60:
+def jzzn_hm():
+    rc, out, _ = sh('date +%H%M')
+    try:
+        return int(out.strip()[:4])
+    except Exception:
+        return 0
+
+def dav_last_step(p):
+    """最后一个离子步的 DAV 数 (OSZICAR: 每个 F= 行之前的 DAV 行数)"""
+    if not p.exists():
+        return None
+    cnt = 0; counts = []
+    for l in p.read_text(errors='ignore').splitlines():
+        if l.strip().startswith('DAV'):
+            cnt += 1
+        elif 'F=' in l and 'E0=' in l:
+            counts.append(cnt); cnt = 0
+    return counts[-1] if counts else None
+
+# ---------------- Stage 0: wait t0 (deadline: jzzn 03:00, 覆盖 NELM=300 最坏情况; 用户已授权等待)
+log('=== Stage 0: wait new t0 (deadline jzzn 03:00; idle detection: squeue + status)')
+fails = 0
+while True:
     st = status()
     done = all(st.get(f'gsfe/{m}_t0') == 1 for m in MATS)
     if done:
         log('t0 both converged'); break
+    if jzzn_hm() >= 300:
+        die('jzzn 03:00 deadline reached waiting t0: ' + str({k: v for k, v in st.items() if 't0' in k}))
     rn = running_names()
     if not (rn & {f'{m}_gsfe_t0' for m in MATS}):
         fails += 1
@@ -80,14 +101,18 @@ while time.time() - t0 < 200 * 60:
     rc, out, _ = sh("for d in ~/" + REMOTE + "/gsfe/MnIn2Se4_t0 ~/" + REMOTE + "/gsfe/Mn2In2Se5_t0; do echo \"$(basename $d) DAV=$(grep -c DAV $d/vasp.out 2>/dev/null) F=$(grep -c 'F=' $d/OSZICAR 2>/dev/null)\"; done")
     log('wait: ' + out.replace('\n', ' | '))
     time.sleep(120)
-else:
-    die('timeout waiting t0')
 
 # ---------------- Stage 1: E0 gate
 e0 = {m: osz(ROOT / '03_results' / 'gsfe' / f'{m}_t0' / 'OSZICAR') for m in MATS}
 log(f'Stage 1: E0(MnIn2Se4)={e0["MnIn2Se4"]}, E0(Mn2In2Se5)={e0["Mn2In2Se5"]}, ref=-98.016064')
 if e0['MnIn2Se4'] is None or e0['Mn2In2Se5'] is None:
     die('missing t0 OSZICAR')
+# NELM 门禁: t0 必须 reached required accuracy 且最后一个离子步 DAV 数 < NELM(300)
+for m in MATS:
+    dl = dav_last_step(ROOT / '03_results' / 'gsfe' / f'{m}_t0' / 'OSZICAR')
+    log(f'  t0 {m}: last-ionic-step DAV = {dl} (NELM=300); converged flag = {status().get(f"gsfe/{m}_t0")}')
+    if dl is None or dl >= 300:
+        die(f't0 {m} hit NELM=300 (last-step DAV={dl}) — SCF 未收敛, 不使用此结果')
 d124 = (e0['MnIn2Se4'] - (-98.016064)) * 1000.0
 log(f'  E0(124) - (-98.016064) = {d124:+.2f} meV (门禁 |x|<=3 meV)')
 if abs(d124) > 3.0:
@@ -145,7 +170,7 @@ for m in MATS:
     for k in range(1, 9):
         src = ROOT / '02_VASP_inputs' / 'gsfe' / f'{m}_t{k}'
         subprocess.run(['rsync', '-az', '-e', 'ssh -o BatchMode=yes', str(src) + '/', f'{HOST}:{REMOTE}/gsfe/{m}_t{k}/'], check=True)
-        rc, out, err = sh(f"cd ~/{REMOTE}/gsfe/{m}_t{k} && cp ../../gsfe/MnIn2Se4_t0/POTCAR POTCAR 2>/dev/null; rm -f OUTCAR OSZICAR CONTCAR vasp.out queue.out queue-*.err; sbatch submit.sh")
+        rc, out, err = sh(f"cd ~/{REMOTE}/gsfe/{m}_t{k} && cp ../{m}_t0/WAVECAR WAVECAR && cp ../{m}_t0/POTCAR POTCAR && echo \"WAVECAR=$(ls -la WAVECAR | awk '{{print $5}}') ISTART=$(grep -E '^ISTART' INCAR)\" && rm -f OUTCAR OSZICAR CONTCAR vasp.out queue.out queue-*.err && sbatch submit.sh")
         mobj = re.search(r'Submitted batch job (\d+)', out)
         log(f'  submit {m}_t{k}: {out} {err}')
         if not mobj: die(f'sbatch failed {m}_t{k}')

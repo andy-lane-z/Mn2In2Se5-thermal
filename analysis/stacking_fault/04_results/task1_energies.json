@@ -8,7 +8,20 @@
   "dE_P_minus_R_meV_per_layer": 106.1380000000014,
   "dE_P_minus_R_mJ_per_m2": 118.89523879733547,
   "a_P_A": 4.063900808539419,
-  "c_P_A": 13.960945465947075
+  "c_P_A": 13.960945465947075,
+  "gsfe_correct": {
+   "gamma_t1_mJ_m2": null,
+   "gamma_us_mJ_m2": 0.0,
+   "t_us": 0.0,
+   "gamma_us_parabolic_mJ_m2": null,
+   "all_scf_ok": true,
+   "invalid_t": [],
+   "n_points": 1,
+   "n_valid": 1,
+   "gamma_t_by_t": {
+    "0.000": 0.0
+   }
+  }
  },
  "Mn2In2Se5": {
   "a_R_A": 4.029721097679831,

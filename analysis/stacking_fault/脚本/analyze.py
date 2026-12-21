@@ -20,7 +20,8 @@ MATS = ('MnIn2Se4', 'Mn2In2Se5')
 EV = 1.602176634e-19
 ANG2 = 1e-20
 FIELDS = ['material', 't_index', 't', 'shift_frac_a1', 'shift_frac_a2', 'shift_A', 'E0_eV',
-          'E_minus_E0_eV', 'gamma_mJ_m2', 'mag_uB', 'converged', 'last_line']
+          'E_minus_E0_eV', 'gamma_mJ_m2', 'mag_uB', 'converged', 'scf_dav_last', 'scf_ok', 'last_line']
+NELM = 300
 
 
 def read_poscar_lat(path):
@@ -39,6 +40,19 @@ def read_oszicar(path):
             mm = re.search(r'mag=\s*([-0-9.E+]+)', l)
             return float(m.group(2)), (float(mm.group(1)) if mm else None), l.strip()
     return None
+
+
+def dav_last_step(path):
+    '''最后一个离子步的 DAV 数 (OSZICAR: 每个 F= 行之前的 DAV 行数)'''
+    if not path.exists():
+        return None
+    cnt = 0; counts = []
+    for l in path.read_text(errors='ignore').splitlines():
+        if l.strip().startswith('DAV'):
+            cnt += 1
+        elif 'F=' in l and 'E0=' in l:
+            counts.append(cnt); cnt = 0
+    return counts[-1] if counts else None
 
 
 def area_A2(a):
@@ -68,8 +82,10 @@ def curve(mat, dset, a_R, status):
         if r is None:
             continue
         e0, mag, last = r
-        pts[it] = {'E0': e0, 'mag': mag, 'last': last,
-                   'conv': status.get(f'{dset}/{mat}_t{it}', False)}
+        conv = status.get(f'{dset}/{mat}_t{it}', False)
+        dav = dav_last_step(d / 'OSZICAR')
+        pts[it] = {'E0': e0, 'mag': mag, 'last': last, 'conv': conv, 'dav': dav,
+                   'scf_ok': bool(conv and dav is not None and dav < NELM)}
     if 0 not in pts:
         return rows, g, pts
     E0 = pts[0]['E0']
@@ -84,25 +100,34 @@ def curve(mat, dset, a_R, status):
                      'E0_eV': f"{pts[it]['E0']:.6f}", 'E_minus_E0_eV': f'{dE:.6f}',
                      'gamma_mJ_m2': f'{gm:.3f}',
                      'mag_uB': (f"{pts[it]['mag']:.3f}" if pts[it]['mag'] is not None else ''),
-                     'converged': int(bool(pts[it]['conv'])), 'last_line': pts[it]['last']})
+                     'converged': int(bool(pts[it]['conv'])),
+                     'scf_dav_last': (str(pts[it]['dav']) if pts[it]['dav'] is not None else ''),
+                     'scf_ok': int(bool(pts[it]['scf_ok'])), 'last_line': pts[it]['last']})
     return rows, g, pts
 
 
 def summarize(g, pts):
+    '''只用 SCF 收敛 (最后离子步 DAV<NELM 且 reached required accuracy) 的点算 γ_us / γ(1)'''
     if not g:
         return None
-    tmax = max(g, key=lambda k: g[k])
-    gus_fit = None
-    if 0 < tmax < 8 and (tmax - 1) in g and (tmax + 1) in g:
-        y0, y1, y2 = g[tmax-1], g[tmax], g[tmax+1]
+    valid = {k: v for k, v in g.items() if pts[k]['scf_ok']}
+    invalid = sorted(k / 8.0 for k in pts if not pts[k]['scf_ok'])
+    out = {'gamma_us_mJ_m2': None, 't_us': None, 'tmax_idx': None,
+           'gamma_us_parabolic_mJ_m2': None, 'gamma_t1_mJ_m2': None,
+           'all_scf_ok': len(invalid) == 0, 'invalid_t': invalid,
+           'n_points': len(g), 'n_valid': len(valid)}
+    if not valid:
+        return out
+    tmax = max(valid, key=lambda k: valid[k])
+    out['gamma_us_mJ_m2'] = valid[tmax]; out['t_us'] = tmax / 8.0; out['tmax_idx'] = tmax
+    out['gamma_t1_mJ_m2'] = valid.get(8)
+    if 0 < tmax < 8 and (tmax - 1) in valid and (tmax + 1) in valid:
+        y0, y1, y2 = valid[tmax-1], valid[tmax], valid[tmax+1]
         den = y0 - 2*y1 + y2
         if den < 0:
             dt = 0.5 * (y0 - y2) / den
-            gus_fit = float(y1 - 0.25 * (y0 - y2) * dt)
-    return {'gamma_us_mJ_m2': g[tmax], 't_us': tmax / 8.0, 'tmax_idx': tmax,
-            'gamma_us_parabolic_mJ_m2': gus_fit,
-            'gamma_t1_mJ_m2': g.get(8), 'all_converged': all(pts[k]['conv'] for k in pts),
-            'n_points': len(g)}
+            out['gamma_us_parabolic_mJ_m2'] = float(y1 - 0.25 * (y0 - y2) * dt)
+    return out
 
 
 def main():
@@ -135,7 +160,8 @@ def main():
             e['gsfe_correct'] = {'gamma_t1_mJ_m2': s['gamma_t1_mJ_m2'],
                                  'gamma_us_mJ_m2': s['gamma_us_mJ_m2'], 't_us': s['t_us'],
                                  'gamma_us_parabolic_mJ_m2': s['gamma_us_parabolic_mJ_m2'],
-                                 'all_converged': s['all_converged'], 'n_points': s['n_points'],
+                                 'all_scf_ok': s['all_scf_ok'], 'invalid_t': s['invalid_t'],
+                                 'n_points': s['n_points'], 'n_valid': s['n_valid'],
                                  'gamma_t_by_t': {f'{k/8.0:.3f}': round(v, 2) for k, v in sorted(g.items())}}
         # 旧方向 / 旧构型均作废 (INVALID_boundary_split), 不在此输出; 见 04_results_INVALID_boundary_split/
         c = chk.get(mat, {})
@@ -155,7 +181,7 @@ def main():
         nup = 15 if mat == 'MnIn2Se4' else 30
         e_rig = read_oszicar(RES / 'gsfe_accept' / f'{mat}_t1_rigid' / 'OSZICAR')
         consist = {'nupdown': nup, 'mag_expected_uB': nup}
-        g_relax = g.get(1) if g else None
+        g_relax = g.get(1) if (g and pts.get(1, {}).get('scf_ok')) else None
         g_rig = None
         if pts and 0 in pts and e_rig is not None:
             g_rig = gamma_mJ_m2(e_rig[0] - pts[0]['E0'], area_A2(a_R))
@@ -175,9 +201,10 @@ def main():
                'dE_P_minus_R_meV_per_layer': (f"{e['dE_P_minus_R_meV_per_layer']:.2f}" if 'dE_P_minus_R_meV_per_layer' in e else ''),
                'dE_P_minus_R_over_A_mJ_m2': (f"{e['dE_P_minus_R_mJ_per_m2']:.1f}" if 'dE_P_minus_R_mJ_per_m2' in e else ''),
                'gamma_t1_mJ_m2': (f"{s['gamma_t1_mJ_m2']:.1f}" if (s and s['gamma_t1_mJ_m2'] is not None) else ''),
-               'gamma_us_mJ_m2': (f"{s['gamma_us_mJ_m2']:.1f}" if s else ''),
-               'gamma_us_t': (f"{s['t_us']:.3f}" if s else ''),
+               'gamma_us_mJ_m2': (f"{s['gamma_us_mJ_m2']:.1f}" if (s and s['gamma_us_mJ_m2'] is not None) else ''),
+               'gamma_us_t': (f"{s['t_us']:.3f}" if (s and s['t_us'] is not None) else ''),
                'gamma_us_parabolic_mJ_m2': (f"{s['gamma_us_parabolic_mJ_m2']:.1f}" if (s and s['gamma_us_parabolic_mJ_m2'] is not None) else ''),
+               'scf_invalid_t': (str(s['invalid_t']) if (s and s['invalid_t']) else ''),
                'gamma_t1_over_dE_A': (f"{ep_chk['ratio_gamma_t1_over_dE_A']:.2f}" if 'ratio_gamma_t1_over_dE_A' in ep_chk else ''),
                'SeSe_P_relaxed_A': ep_chk['across_gap_SeSe_A']['P_relaxed'],
                'SeSe_t1_correct_A': ep_chk['across_gap_SeSe_A']['GSFE_correct_t1'],

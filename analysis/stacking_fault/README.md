@@ -62,6 +62,16 @@
   - 旧（作废）构型用同一 check：t_1 出现 9 个跳变、含 dZ = 1.343 Å（Se–Mn 面）0.294 Å 跳变 → FAIL，与用户诊断一致。
 * 下一步：jzzn 验收（新 t0 + LWAVE=.TRUE. → E0 须 −98.0161 ± 1 meV；t=0.125 刚性单点 NSW=0/ISTART=1 → 124 ΔE 4–8 meV、215 ≤ 15 mJ/m²；通过才提交完整路径）。
 
+## 0.3 验收补充（2026-12-21 22:40）
+
+* **124 的 t0 通过**：E0 = −98.016064 eV（与旧值精确到 6 位小数相同）。已确认跑的是**移过原点的 POSCAR**：新 t0 第一个 Mn 的 z = 0.833333（R_hex 为 0.0），
+  原点平移正好是 c/6 = 6.60704 Å（z_mid 6.6070 Å）；若 NGZ 能被 6 整除，FFT 网格平移完全等价 → E0 相同合理；以 CONTCAR 为参考的 check_gsf 仍会拦住任何构型问题。
+* **215 的 t0：不杀、不改 AMIX/BMIX**（收敛能量与混合参数无关；当前 DAV 能量 −127.2595 vs 旧默认混合收敛值 −127.2621，差 2.4 meV，在正确态上）。
+  Stage 0 等待上限延长到 **jzzn 03:00**（覆盖 NELM=300 最坏情况）；**新增门禁**：t0 必须 `reached required accuracy` 且最后一个离子步 DAV 数 < NELM(300)，撞 NELM 就停并报告、不使用该结果。
+* **Stage 3：16 个点都从同一材料 t0 的 WAVECAR 起算**（`ISTART=1`，同刚性单点做法；只改起点不改收敛后能量）；其余 INCAR 不变。
+* **analyze 检查每点 SCF**：最后离子步 DAV < NELM 且 `reached required accuracy` → `gsfe_curve.csv` 新增列 `scf_dav_last` / `scf_ok`；
+  `scf_ok=false` 的点**不计入 γ_us / γ(1)**，并在 `table.csv` 的 `scf_invalid_t` 列出。
+
 ## 1. 任务一：ΔE(P−R)（jzzn，已完成）
 
 | 量 | MnIn₂Se₄ | Mn₂In₂Se₅ |

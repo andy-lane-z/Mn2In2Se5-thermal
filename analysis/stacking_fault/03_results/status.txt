@@ -5,6 +5,6 @@ task1/MnIn2Se4_P_relax 1
 task1/MnIn2Se4_P_static 0
 task1/MnIn2Se4_R_static 0
 gsfe/Mn2In2Se5_t0 0
-gsfe/MnIn2Se4_t0 0
+gsfe/MnIn2Se4_t0 1
 gsfe_accept/Mn2In2Se5_t1_rigid 
 gsfe_accept/MnIn2Se4_t1_rigid 

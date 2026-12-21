@@ -125,6 +125,9 @@ def main():
             if it == 0:
                 # 验收用: t0 存 WAVECAR (刚性 t=0.125 单点 ISTART=1 从它起算)
                 inc = inc.replace('LWAVE  = .FALSE.', 'LWAVE  = .TRUE.')
+            else:
+                # 用户 2026-12-21: t1..t8 都从同一材料 t0 的 WAVECAR 起算 (ISTART=1), 只改起点不改收敛后能量
+                inc = inc.replace('ISTART = 0', 'ISTART = 1')
             write_job(INP / 'gsfe' / f'{mat}_t{it}', inc, kp1,
                       d1 / 'GSFE' / f't_{it}' / 'POSCAR', f'{mat}_gsfe_t{it}', f'gsfe/{mat}_t{it}')
             manifest.append({'job': f'{mat}_t{it}', 'kind': 'GSFE z-only relax', 't': t})
