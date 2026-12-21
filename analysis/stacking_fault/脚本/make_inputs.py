@@ -128,6 +128,8 @@ def main():
             else:
                 # 用户 2026-12-21: t1..t8 都从同一材料 t0 的 WAVECAR 起算 (ISTART=1), 只改起点不改收敛后能量
                 inc = inc.replace('ISTART = 0', 'ISTART = 1')
+                # 用户 2026-12-22: 今后重算/新作业一律 LWAVE=.TRUE. (只影响输出, 不改能量; 方便复用 WAVECAR)
+                inc = inc.replace('LWAVE  = .FALSE.', 'LWAVE  = .TRUE.')
             write_job(INP / 'gsfe' / f'{mat}_t{it}', inc, kp1,
                       d1 / 'GSFE' / f't_{it}' / 'POSCAR', f'{mat}_gsfe_t{it}', f'gsfe/{mat}_t{it}')
             manifest.append({'job': f'{mat}_t{it}', 'kind': 'GSFE z-only relax', 't': t})

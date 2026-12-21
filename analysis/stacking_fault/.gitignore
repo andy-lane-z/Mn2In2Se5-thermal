@@ -1,0 +1,2 @@
+# rsync 临时文件 (pull_results.sh 并发运行时的 .xxx.XXXXXX)
+03_results/**/.*.*

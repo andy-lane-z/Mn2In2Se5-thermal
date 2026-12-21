@@ -171,6 +171,22 @@
   与 124 t3 同一处理：换 **215 t2 的 WAVECAR** 起算（`脚本/wait_215_t3.py`：等 215 t2 收敛 → 跑 215 `t2_wave` 单点 `LWAVE=.TRUE.` → 用其 WAVECAR 提交 215 t3；INCAR 不变）。
 * **124 t8**（t=1.0）：首步 SCF 已到 DAV 265（接近 NELM=300），若撞 NELM 则按题 3 规则看其最后离子步是否收敛（`scf_dav_last<300` 且 `reached required accuracy`）。
 
+## 0.10 用户第 2 批指令（2026-12-22 06:15 jzzn 时间）与执行
+
+* **R 的 ISIF=3 换六方胞**（取消 6275575/6275576，原 7/9 原子原胞与 R′ 的 21/27 原子六方胞 k 采样不一致，半金属体系差几 meV/胞，而 R/R′ 只差几 meV/胞 → 不能比）：
+  新作业从 t0 CONTCAR（同 21/27 原子六方胞）去 selective dynamics，KPOINTS 8×8×1 同 R′，ISIF=3、EDIFFG −0.01、ISTART=1（t0 WAVECAR）、LWAVE=.TRUE.：
+  **6275580（124）/ 6275581（215）**，JOBMAP 已记。
+* **今后重算/新作业一律 `LWAVE=.TRUE.`**（只影响输出不改能量，以后可复用 WAVECAR，不再另跑单点）：`make_inputs.py` 与本地 t1–t8 INCAR 已改；
+  排队中的 `rprime` z-relax ×2 与 `Rprime_isif3` ×2（6275573/74/77/78）的 INCAR 已改 `LWAVE=.TRUE.`；已跑的 `t2_wave` 流程照常走完。
+* **NELM 门禁明确**：有效 = **最后一个离子步 SCF 收敛（DAV<NELM）且 `reached required accuracy`**；若中间离子步撞过 NELM，再加查几何（vdW 隙、跨隙 Se–Se 与相邻 t 点连续，线性内插容差 0.3 / 0.4 Å）；
+  只有末步未收敛或几何异常才重算；中间步撞 NELM 但末步收敛 → 末态仍有效。`analyze.py` 已实现：新增 `dav_steps`、`nelm_intermediate`、`geom_gap_A`、`geom_SeSe_A`、`geom_ok`，`scf_ok` 按此判。
+* **124 t8 崩溃重算**：6275275 在 06:09 因 `Sub-Space-Matrix is not hermitian in DAV` → `MPI_ABORT` 崩溃（DAV 277、无 F 行、OSZICAR 无 F 行）→
+  `脚本/wait_t8.py`：等 t2_wave 完成 → 跑 `MnIn2Se4_t7_wave` 单点（t7 CONTCAR，LWAVE=.TRUE.，IBRION=-1，NSW=0，WAVECAR 从 t2_wave）→ 再用 t7_wave 的 WAVECAR 提交新 t8（清崩溃残留；INCAR 同 GSF，LWAVE=.TRUE.）。
+* **`结构检查.json` 已作废项**：`GSFE_correct` 的 across_gap_SeSe（3.631/3.5377 Å）来自旧 builder 的目标几何检查（不是写出的构型）→ 已作废；
+  `analyze.py` 现从写出的 `01_structures/<m>/GSFE/t_8/POSCAR` 实测：**3.816 / 3.723 Å**（与 R、R′ 同值；交错位与镜像 |偏移| 相同）。
+* **D3 结论（用户）**：t7 的 −4.5 meV = 电子 −1.6 + 色散 −2.9 meV，同号但都只有几 meV/胞 ⇒ **两种交错对位的能量差落在 DFT-D3 精度以内**；最终统一写「**层错能约为零**」，不强调负值。
+* **最终报告要求**：R vs R′ 比较给两组 —— z 弛豫（F F T）与 ISIF=3（同六方胞同 KPOINTS）；单位统一「每界面 mJ/m²」= ΔE/(3A)；与 GSF 的 γ(1) 放同一张表。
+
 ## 1. 任务一：ΔE(P−R)（jzzn，已完成）
 
 > ⚠️ **更正（见 §0.9）**：P 为 **Se 叠 Se 遮挡堆垛**，下表 ΔE(P−R) 是遮挡界面能量，**不是层错能**；层错能 = GSF γ(1)。

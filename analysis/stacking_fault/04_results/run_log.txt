@@ -231,3 +231,31 @@ Submitted batch job 6275578
 12-21 13:52:58   t2_wave: PENDING (Priority     0:00 DAV= F=
 12-21 13:55:08 === wait 215 t2 converged (then t2_wave -> t3)
 12-21 13:55:16   t2_wave: PENDING (Priority     0:00 DAV= F=
+12-21 13:55:27   wait 215 t2: 6275409        Mn2In2Se5_gsfe_t2   RUNNING      cu30  2:03:55
+12-21 13:57:33   t2_wave: PENDING (Priority     0:00 DAV= F=
+12-21 13:58:28   progress: converged 6/16, running 8
+12-21 13:59:05   wait 215 t2: 6275409        Mn2In2Se5_gsfe_t2   RUNNING      cu30  2:07:34
+12-21 13:59:47   t2_wave: PENDING (Priority     0:00 DAV= F=
+12-21 14:02:05   t2_wave: PENDING (Priority     0:00 DAV= F=
+12-21 14:02:45   wait 215 t2: 6275409        Mn2In2Se5_gsfe_t2   RUNNING      cu30  2:11:14
+12-21 14:03:33   progress: converged 6/16, running 8
+12-21 14:04:23   t2_wave: PENDING (Priority     0:00 DAV= F=
+12-21 14:05:11 === fix R ISIF=3: cancel 6275575/6275576, rebuild in hex cell (t0 CONTCAR)
+12-21 14:05:12   scancel 6275575: rc=0  
+12-21 14:05:17   scancel 6275576: rc=0  
+12-21 14:05:22   after scancel: (gone)
+12-21 14:05:30   submit fullrelax/MnIn2Se4_R_isif3: POSCAR_natoms=     3     6    12 WAVECAR=1082723040 ISTART = 1 ISIF = 3 LWAVE = .TRUE.
+Submitted batch job 6275580 
+12-21 14:05:32   JOBMAP R_isif3(hex) job=6275580 dir=$HOME/work/stacking_fault/fullrelax/MnIn2Se4_R_isif3 squeue="6275580 MnIn2Se4_R_isif3 /public/home/wangchao/work/stacking_fault/fullrelax/MnIn2Se4_R_isif3"
+12-21 14:05:38   submit fullrelax/Mn2In2Se5_R_isif3: POSCAR_natoms=     6     6    15 WAVECAR=1743251328 ISTART = 1 ISIF = 3 LWAVE = .TRUE.
+Submitted batch job 6275581 
+12-21 14:05:40   JOBMAP R_isif3(hex) job=6275581 dir=$HOME/work/stacking_fault/fullrelax/Mn2In2Se5_R_isif3 squeue="6275581 Mn2In2Se5_R_isif3 /public/home/wangchao/work/stacking_fault/fullrelax/Mn2In2Se5_R_isif3"
+12-21 14:05:40 === update pending extra jobs INCAR LWAVE=.TRUE.
+12-21 14:05:46   rprime/MnIn2Se4_Rprime_zrelax: not in queue (already started/done?) -> skip; LWAVE was: LWAVE  = .FALSE.
+12-21 14:05:55   rprime/Mn2In2Se5_Rprime_zrelax: not in queue (already started/done?) -> skip; LWAVE was: LWAVE  = .FALSE.
+12-21 14:06:05   fullrelax/MnIn2Se4_Rprime_isif3: not in queue (already started/done?) -> skip; LWAVE was: LWAVE = .FALSE.
+12-21 14:06:14   fullrelax/Mn2In2Se5_Rprime_isif3: not in queue (already started/done?) -> skip; LWAVE was: LWAVE = .FALSE.
+12-21 14:06:14 === fix done
+12-21 14:06:35   wait 215 t2: 6275409        Mn2In2Se5_gsfe_t2   RUNNING      cu30  2:15:02
+12-21 14:06:42   t2_wave: RUNNING      cu38     1:49 DAV=2 F=0
+12-21 14:08:07 === wait t2_wave (6275572) for t7_wave

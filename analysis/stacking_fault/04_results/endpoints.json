@@ -3,7 +3,8 @@
   "across_gap_SeSe_A": {
    "R_t0": 3.8157,
    "P_relaxed": 3.716,
-   "GSFE_correct_t1": 3.631,
+   "GSFE_correct_t1": 3.816,
+   "GSFE_correct_t1_source": "computed from 01_structures/<mat>/GSFE/t_8/POSCAR (t=1.0); old 结构检查 values 3.631/3.5377 VOID (old builder target-geometry check)",
    "GSFE_se_overlap_t1": 3.1951
   }
  },
@@ -11,7 +12,8 @@
   "across_gap_SeSe_A": {
    "R_t0": 3.7234,
    "P_relaxed": 3.7447,
-   "GSFE_correct_t1": 3.5377,
+   "GSFE_correct_t1": 3.723,
+   "GSFE_correct_t1_source": "computed from 01_structures/<mat>/GSFE/t_8/POSCAR (t=1.0); old 结构检查 values 3.631/3.5377 VOID (old builder target-geometry check)",
    "GSFE_se_overlap_t1": 3.106
   }
  }

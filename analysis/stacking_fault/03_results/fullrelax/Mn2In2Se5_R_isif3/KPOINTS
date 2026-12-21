@@ -1,5 +1,5 @@
-K-Points 8x8x2 (k-spacing 0.038, as original relaxation)
+K-Points 8x8x1 (k-spacing 0.038, 3-layer cell)
 0
 Gamma
-   8   8   2
+   8   8   1
 0.0  0.0  0.0

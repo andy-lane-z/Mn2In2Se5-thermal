@@ -20,7 +20,8 @@ MATS = ('MnIn2Se4', 'Mn2In2Se5')
 EV = 1.602176634e-19
 ANG2 = 1e-20
 FIELDS = ['material', 't_index', 't', 'shift_frac_a1', 'shift_frac_a2', 'shift_A', 'E0_eV',
-          'E_minus_E0_eV', 'gamma_mJ_m2', 'mag_uB', 'converged', 'scf_dav_last', 'scf_ok', 'last_line']
+          'E_minus_E0_eV', 'gamma_mJ_m2', 'mag_uB', 'converged', 'scf_dav_last', 'dav_steps',
+          'nelm_intermediate', 'geom_gap_A', 'geom_SeSe_A', 'geom_ok', 'scf_ok', 'last_line']
 NELM = 300
 
 
@@ -55,6 +56,54 @@ def dav_last_step(path):
     return counts[-1] if counts else None
 
 
+def dav_steps(path):
+    '''每个离子步的 DAV 数 (OSZICAR: 每个 F= 行之前的 DAV 行数)'''
+    if not path.exists():
+        return []
+    cnt = 0; counts = []
+    for l in path.read_text(errors='ignore').splitlines():
+        if l.strip().startswith('DAV'):
+            cnt += 1
+        elif 'F=' in l and 'E0=' in l:
+            counts.append(cnt); cnt = 0
+    return counts
+
+
+def geom(path):
+    '''从 POSCAR/CONTCAR 求 vdW 隙宽度 (最大 z 隙, A) 与跨隙 Se-Se 最近距离 (A)'''
+    if not path.exists() or path.stat().st_size < 200:
+        return (None, None)
+    try:
+        L = path.read_text(errors='ignore').splitlines()
+        s = float(L[1].split()[0]); C = np.array([[float(x) for x in L[2+i].split()[:3]] for i in range(3)]) * s
+        sp = L[5].split(); cnt = [int(x) for x in L[6].split()]
+        q = 7
+        if L[q].strip().lower().startswith('s'):
+            q += 1
+        mode = L[q].strip(); q += 1
+        n = sum(cnt); pos = np.array([[float(x) for x in L[q+i].split()[:3]] for i in range(n)])
+        frac = pos if mode.lower().startswith('d') else pos @ np.linalg.inv(C)
+        frac = frac % 1.0
+    except Exception:
+        return (None, None)
+    spec = [x for x, c in zip(sp, cnt) for _ in range(c)]
+    c = C[2, 2]; z = frac[:, 2] * c
+    zs = np.sort(z); gaps = np.diff(np.r_[zs, zs[0] + c]); k = int(np.argmax(gaps))
+    zt = zs[k]; zb = zs[(k + 1) % n]; gap = float(gaps[k])
+    A = [i for i in range(n) if spec[i] == 'Se' and abs(((z[i] - zt + c/2) % c) - c/2) < 1.0]
+    B = [i for i in range(n) if spec[i] == 'Se' and abs(((z[i] - zb + c/2) % c) - c/2) < 1.0]
+    best = None
+    for i in A:
+        for j in B:
+            for n1 in (-1, 0, 1):
+                for n2 in (-1, 0, 1):
+                    for n3 in (-1, 0, 1):
+                        d = float(np.linalg.norm((frac[j] - frac[i] + np.array([n1, n2, n3])) @ C))
+                        if best is None or d < best:
+                            best = d
+    return gap, best
+
+
 def area_A2(a):
     return float(np.sqrt(3.0) / 2.0 * a * a)
 
@@ -83,11 +132,40 @@ def curve(mat, dset, a_R, status):
             continue
         e0, mag, last = r
         conv = status.get(f'{dset}/{mat}_t{it}', False)
-        dav = dav_last_step(d / 'OSZICAR')
-        pts[it] = {'E0': e0, 'mag': mag, 'last': last, 'conv': conv, 'dav': dav,
+        ds = dav_steps(d / 'OSZICAR')
+        dav = ds[-1] if ds else None
+        gel = d / 'CONTCAR'
+        if not gel.exists() or gel.stat().st_size < 200:
+            gel = d / 'POSCAR'
+        gg, gs = geom(gel)
+        pts[it] = {'E0': e0, 'mag': mag, 'last': last, 'conv': conv, 'dav': dav, 'dav_steps': ds,
+                   'nelm_inter': (sum(1 for x in ds[:-1] if x >= NELM) if ds else 0),
+                   'gap': gg, 'sese': gs, 'geom_ok': True,
                    'scf_ok': bool(conv and dav is not None and dav < NELM)}
     if 0 not in pts:
         return rows, g, pts
+    # 用户 2026-12-22 NELM 门禁: 有效 = 末离子步 SCF 收敛 (DAV<NELM) 且 reached required accuracy;
+    # 若中间离子步撞过 NELM, 再加查几何: vdW 隙与跨隙 Se-Se 要和相邻有效 t 点连续 (线性内插, 容差 0.3 / 0.4 A)
+    base_ok = [k for k in pts if pts[k]['scf_ok']]
+    for k in sorted(pts):
+        if pts[k]['nelm_inter'] > 0:
+            lo = max([j for j in base_ok if j < k], default=None)
+            hi = min([j for j in base_ok if j > k], default=None)
+            if lo is not None and hi is not None:
+                w = (k - lo) / (hi - lo)
+                for key, tol in (('gap', 0.3), ('sese', 0.4)):
+                    if pts[k][key] is not None and pts[lo][key] is not None and pts[hi][key] is not None:
+                        interp = (1 - w) * pts[lo][key] + w * pts[hi][key]
+                        if abs(pts[k][key] - interp) > tol:
+                            pts[k]['geom_ok'] = False
+            # 只有一端邻居时: 与那端差 <= 容差
+            elif lo is not None or hi is not None:
+                j = lo if lo is not None else hi
+                for key, tol in (('gap', 0.3), ('sese', 0.4)):
+                    if pts[k][key] is not None and pts[j][key] is not None and abs(pts[k][key] - pts[j][key]) > tol:
+                        pts[k]['geom_ok'] = False
+    for k in pts:
+        pts[k]['scf_ok'] = bool(pts[k]['scf_ok'] and pts[k]['geom_ok'])
     E0 = pts[0]['E0']
     for it in sorted(pts):
         t = it / 8.0
@@ -102,6 +180,11 @@ def curve(mat, dset, a_R, status):
                      'mag_uB': (f"{pts[it]['mag']:.3f}" if pts[it]['mag'] is not None else ''),
                      'converged': int(bool(pts[it]['conv'])),
                      'scf_dav_last': (str(pts[it]['dav']) if pts[it]['dav'] is not None else ''),
+                     'dav_steps': ','.join(str(x) for x in pts[it]['dav_steps']),
+                     'nelm_intermediate': pts[it]['nelm_inter'],
+                     'geom_gap_A': (f"{pts[it]['gap']:.3f}" if pts[it]['gap'] is not None else ''),
+                     'geom_SeSe_A': (f"{pts[it]['sese']:.3f}" if pts[it]['sese'] is not None else ''),
+                     'geom_ok': int(bool(pts[it]['geom_ok'])),
                      'scf_ok': int(bool(pts[it]['scf_ok'])), 'last_line': pts[it]['last']})
     return rows, g, pts
 
@@ -166,10 +249,14 @@ def main():
         # 旧方向 / 旧构型均作废 (INVALID_boundary_split), 不在此输出; 见 04_results_INVALID_boundary_split/
         c = chk.get(mat, {})
         ref = c.get('across_gap_SeSe_ref_A', {})
+        # 用户 2026-12-22: 结构检查.json 里 GSFE_correct t=1 的 3.631/3.5377 来自旧 builder (目标几何检查) 已作废;
+        # 现从写出的 POSCAR 实测 (t_8 POSCAR 的跨隙 Se-Se, 3.816/3.723)
+        g8 = geom(ROOT / '01_structures' / mat / 'GSFE' / 't_8' / 'POSCAR')
         ep_chk = {'across_gap_SeSe_A': {
                       'R_t0': ref.get('t0_R_stacking'),
                       'P_relaxed': (ref.get('P_relaxed') or {}).get('across_gap_SeSe_A'),
-                      'GSFE_correct_t1': (ref.get('t1_GSFE_correct') or {}).get('across_gap_SeSe_A'),
+                      'GSFE_correct_t1': (round(g8[1], 3) if g8[1] is not None else None),
+                      'GSFE_correct_t1_source': 'computed from 01_structures/<mat>/GSFE/t_8/POSCAR (t=1.0); old 结构检查 values 3.631/3.5377 VOID (old builder target-geometry check)',
                       'GSFE_se_overlap_t1': (ref.get('t1_GSFE_se_overlap') or {}).get('across_gap_SeSe_A')}}
         if s and 'dE_P_minus_R_mJ_per_m2' in e and s['gamma_t1_mJ_m2'] is not None:
             dEA = e['dE_P_minus_R_mJ_per_m2']
