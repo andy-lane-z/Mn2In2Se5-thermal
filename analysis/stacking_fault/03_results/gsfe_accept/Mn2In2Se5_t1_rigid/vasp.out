@@ -96,3 +96,120 @@ DAV:  65    -0.127439370471E+03    0.15770E+00   -0.30125E-01 30848   0.218E+00 
 DAV:  66    -0.127414852703E+03    0.24518E-01   -0.14698E-01 29608   0.904E-01    0.240E+00
 DAV:  67    -0.127401938560E+03    0.12914E-01   -0.20293E-02 32136   0.127E+00    0.219E+00
 DAV:  68    -0.127372619223E+03    0.29319E-01   -0.26537E-02 32272   0.159E+00    0.190E+00
+DAV:  69    -0.127322176508E+03    0.50443E-01   -0.51474E-02 31696   0.155E+00    0.154E+00
+DAV:  70    -0.127309201661E+03    0.12975E-01   -0.52760E-02 29142   0.719E-01    0.137E+00
+DAV:  71    -0.127304434979E+03    0.47667E-02   -0.18866E-02 29480   0.431E-01    0.135E+00
+DAV:  72    -0.127296907459E+03    0.75275E-02   -0.62033E-03 33214   0.688E-01    0.123E+00
+DAV:  73    -0.127295516847E+03    0.13906E-02   -0.89363E-03 32592   0.663E-01    0.106E+00
+DAV:  74    -0.127300736018E+03   -0.52192E-02   -0.98398E-03 33752   0.583E-01    0.944E-01
+DAV:  75    -0.127306437846E+03   -0.57018E-02   -0.91021E-03 31360   0.411E-01    0.884E-01
+DAV:  76    -0.127312041485E+03   -0.56036E-02   -0.43740E-03 32232   0.299E-01    0.868E-01
+DAV:  77    -0.127311072978E+03    0.96851E-03   -0.43186E-03 28814   0.209E-01    0.791E-01
+DAV:  78    -0.127320487699E+03   -0.94147E-02   -0.43951E-03 35064   0.532E-01    0.870E-01
+DAV:  79    -0.127321620262E+03   -0.11326E-02   -0.31676E-03 29174   0.168E-01    0.783E-01
+DAV:  80    -0.127318700275E+03    0.29200E-02   -0.12955E-03 30368   0.128E-01    0.634E-01
+DAV:  81    -0.127314610505E+03    0.40898E-02   -0.10422E-03 30888   0.189E-01    0.484E-01
+DAV:  82    -0.127313917115E+03    0.69339E-03   -0.16302E-03 31576   0.210E-01    0.460E-01
+DAV:  83    -0.127308762965E+03    0.51542E-02   -0.11154E-03 27650   0.159E-01    0.384E-01
+DAV:  84    -0.127301095337E+03    0.76676E-02   -0.65040E-04 34752   0.248E-01    0.358E-01
+DAV:  85    -0.127293799336E+03    0.72960E-02   -0.98997E-04 32766   0.275E-01    0.353E-01
+DAV:  86    -0.127287815150E+03    0.59842E-02   -0.12965E-03 33504   0.233E-01    0.343E-01
+DAV:  87    -0.127285641385E+03    0.21738E-02   -0.18576E-03 27316   0.120E-01    0.320E-01
+DAV:  88    -0.127286287432E+03   -0.64605E-03   -0.48550E-04 27256   0.698E-02    0.319E-01
+DAV:  89    -0.127286266441E+03    0.20992E-04   -0.10480E-04 24392   0.209E-02    0.315E-01
+DAV:  90    -0.127285046334E+03    0.12201E-02   -0.15040E-05 34776   0.569E-02    0.316E-01
+DAV:  91    -0.127279781239E+03    0.52651E-02   -0.34295E-04 35520   0.235E-01    0.290E-01
+DAV:  92    -0.127275503896E+03    0.42773E-02   -0.99254E-04 32856   0.256E-01    0.238E-01
+DAV:  93    -0.127275432650E+03    0.71246E-04   -0.94023E-04 25672   0.601E-02    0.239E-01
+DAV:  94    -0.127274636045E+03    0.79660E-03   -0.54005E-05 33280   0.567E-02    0.234E-01
+DAV:  95    -0.127274012977E+03    0.62307E-03   -0.36494E-05 35064   0.451E-02    0.227E-01
+DAV:  96    -0.127271705389E+03    0.23076E-02   -0.24956E-04 35784   0.189E-01    0.198E-01
+DAV:  97    -0.127261118719E+03    0.10587E-01   -0.47679E-03 34428   0.103E+00    0.201E-01
+DAV:  98    -0.127257910498E+03    0.32082E-02   -0.37332E-03 29472   0.311E-01    0.169E-01
+DAV:  99    -0.127257298812E+03    0.61169E-03   -0.20499E-03 28328   0.134E-01    0.176E-01
+DAV: 100    -0.127256052119E+03    0.12467E-02   -0.38888E-04 33230   0.142E-01    0.148E-01
+DAV: 101    -0.127254267452E+03    0.17847E-02   -0.26559E-03 36656   0.328E-01    0.146E-01
+DAV: 102    -0.127253498739E+03    0.76871E-03   -0.15630E-03 35926   0.469E-01    0.142E-01
+DAV: 103    -0.127253608900E+03   -0.11016E-03   -0.35988E-03 27770   0.235E-01    0.148E-01
+DAV: 104    -0.127253615719E+03   -0.68189E-05   -0.11994E-03 29008   0.185E-01    0.117E-01
+DAV: 105    -0.127253600439E+03    0.15280E-04   -0.28856E-04 31214   0.749E-02    0.103E-01
+DAV: 106    -0.127253505068E+03    0.95370E-04   -0.17189E-04 29826   0.687E-02    0.803E-02
+DAV: 107    -0.127253404158E+03    0.10091E-03   -0.34350E-04 34138   0.104E-01    0.658E-02
+DAV: 108    -0.127253305884E+03    0.98275E-04   -0.12231E-04 33194   0.933E-02    0.354E-02
+DAV: 109    -0.127253308117E+03   -0.22330E-05   -0.12926E-04 27146   0.362E-02    0.328E-02
+DAV: 110    -0.127253299005E+03    0.91122E-05   -0.17005E-05 32904   0.502E-02    0.267E-02
+DAV: 111    -0.127253302518E+03   -0.35131E-05   -0.20964E-05 30152   0.509E-02    0.285E-02
+DAV: 112    -0.127253301948E+03    0.57023E-06   -0.13616E-05 31512   0.295E-02    0.258E-02
+DAV: 113    -0.127253298578E+03    0.33697E-05   -0.11450E-05 27530   0.145E-02    0.245E-02
+DAV: 114    -0.127253294005E+03    0.45730E-05   -0.76927E-06 30096   0.380E-02    0.208E-02
+DAV: 115    -0.127253290881E+03    0.31238E-05   -0.11105E-05 27200   0.190E-02    0.133E-02
+DAV: 116    -0.127253291147E+03   -0.26563E-06   -0.74629E-06 24208   0.887E-03    0.108E-02
+DAV: 117    -0.127253290832E+03    0.31433E-06   -0.95218E-07 23134   0.104E-02    0.960E-03
+DAV: 118    -0.127253290579E+03    0.25325E-06   -0.27304E-06 26128   0.176E-02    0.745E-03
+DAV: 119    -0.127253290499E+03    0.80092E-07   -0.12400E-06 28886   0.993E-03    0.576E-03
+DAV: 120    -0.127253290445E+03    0.53775E-07   -0.89526E-07 23618   0.559E-03
+   1 F= -.13659754E+03 E0= -.13659681E+03  d E =-.144681E-02  mag=    30.0000
+Warning: ieee_invalid is signaling
+Warning: ieee_underflow is signaling
+Warning: ieee_inexact is signaling
+FORTRAN STOP
+Warning: ieee_invalid is signaling
+Warning: ieee_underflow is signaling
+Warning: ieee_inexact is signaling
+FORTRAN STOP
+Warning: ieee_invalid is signaling
+Warning: ieee_underflow is signaling
+Warning: ieee_inexact is signaling
+FORTRAN STOP
+Warning: ieee_invalid is signaling
+Warning: ieee_underflow is signaling
+Warning: ieee_inexact is signaling
+FORTRAN STOP
+Warning: ieee_invalid is signaling
+Warning: ieee_underflow is signaling
+Warning: ieee_inexact is signaling
+FORTRAN STOP
+Warning: ieee_invalid is signaling
+Warning: ieee_underflow is signaling
+Warning: ieee_inexact is signaling
+FORTRAN STOP
+Warning: ieee_invalid is signaling
+Warning: ieee_underflow is signaling
+Warning: ieee_inexact is signaling
+FORTRAN STOP
+Warning: ieee_invalid is signaling
+Warning: ieee_underflow is signaling
+Warning: ieee_inexact is signaling
+FORTRAN STOP
+Warning: ieee_invalid is signaling
+Warning: ieee_underflow is signaling
+Warning: ieee_inexact is signaling
+FORTRAN STOP
+Warning: ieee_invalid is signaling
+Warning: ieee_underflow is signaling
+Warning: ieee_inexact is signaling
+FORTRAN STOP
+Warning: ieee_invalid is signaling
+Warning: ieee_underflow is signaling
+Warning: ieee_inexact is signaling
+FORTRAN STOP
+Warning: ieee_invalid is signaling
+Warning: ieee_underflow is signaling
+Warning: ieee_inexact is signaling
+FORTRAN STOP
+Warning: ieee_invalid is signaling
+Warning: ieee_underflow is signaling
+Warning: ieee_inexact is signaling
+FORTRAN STOP
+Warning: ieee_invalid is signaling
+Warning: ieee_underflow is signaling
+Warning: ieee_inexact is signaling
+FORTRAN STOP
+Warning: ieee_invalid is signaling
+Warning: ieee_underflow is signaling
+Warning: ieee_inexact is signaling
+FORTRAN STOP
+Warning: ieee_invalid is signaling
+Warning: ieee_underflow is signaling
+Warning: ieee_inexact is signaling
+FORTRAN STOP

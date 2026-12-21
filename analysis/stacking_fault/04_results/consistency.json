@@ -2,6 +2,10 @@
  "MnIn2Se4": {
   "nupdown": 15,
   "mag_expected_uB": 15,
+  "gamma_t0.125_relaxed_mJ_m2": 4.81,
+  "gamma_t0.125_rigid_mJ_m2": 4.8,
+  "relaxed_le_rigid": true,
+  "relaxed_minus_rigid_mJ_m2": 0.01,
   "mag_range_uB": [
    15.0,
    15.0
@@ -10,6 +14,12 @@
  },
  "Mn2In2Se5": {
   "nupdown": 30,
-  "mag_expected_uB": 30
+  "mag_expected_uB": 30,
+  "gamma_t0.125_rigid_mJ_m2": 6.84,
+  "mag_range_uB": [
+   30.0,
+   30.0
+  ],
+  "mag_ok": true
  }
 }

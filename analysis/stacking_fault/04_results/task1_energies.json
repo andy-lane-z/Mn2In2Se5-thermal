@@ -11,15 +11,19 @@
   "c_P_A": 13.960945465947075,
   "gsfe_correct": {
    "gamma_t1_mJ_m2": null,
-   "gamma_us_mJ_m2": 0.0,
-   "t_us": 0.0,
+   "gamma_us_mJ_m2": 4.810940412716318,
+   "t_us": 0.125,
    "gamma_us_parabolic_mJ_m2": null,
-   "all_scf_ok": true,
-   "invalid_t": [],
-   "n_points": 1,
-   "n_valid": 1,
+   "all_scf_ok": false,
+   "invalid_t": [
+    0.25
+   ],
+   "n_points": 3,
+   "n_valid": 2,
    "gamma_t_by_t": {
-    "0.000": 0.0
+    "0.000": 0.0,
+    "0.125": 4.81,
+    "0.250": 14.36
    }
   }
  },
@@ -32,6 +36,19 @@
   "dE_P_minus_R_meV_per_layer": 110.60300000000467,
   "dE_P_minus_R_mJ_per_m2": 126.48605304047963,
   "a_P_A": 4.022092128109583,
-  "c_P_A": 17.099940046092865
+  "c_P_A": 17.099940046092865,
+  "gsfe_correct": {
+   "gamma_t1_mJ_m2": null,
+   "gamma_us_mJ_m2": 0.0,
+   "t_us": 0.0,
+   "gamma_us_parabolic_mJ_m2": null,
+   "all_scf_ok": true,
+   "invalid_t": [],
+   "n_points": 1,
+   "n_valid": 1,
+   "gamma_t_by_t": {
+    "0.000": 0.0
+   }
+  }
  }
 }
