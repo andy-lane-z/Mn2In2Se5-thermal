@@ -25,8 +25,100 @@
  WAVECAR not read
  entering main loop
        N       E                     dE             d eps       ncg     rms          rms(c)
-DAV:   1     0.219536215401E+04    0.21954E+04   -0.85499E+04 17016   0.171E+03
-DAV:   2     0.327305978806E+03   -0.18681E+04   -0.17986E+04 16480   0.469E+02
-DAV:   3    -0.288691883270E+02   -0.35618E+03   -0.32209E+03 19141   0.202E+02
-DAV:   4    -0.696979353002E+02   -0.40829E+02   -0.38863E+02 20926   0.619E+01
-DAV:   5    -0.716261200700E+02   -0.19282E+01   -0.18660E+01 19592   0.137E+01    0.240E+01
+DAV:   1     0.220071897264E+04    0.22007E+04   -0.85320E+04 16960   0.171E+03
+DAV:   2     0.322461768804E+03   -0.18783E+04   -0.18046E+04 16520   0.468E+02
+DAV:   3    -0.530880452614E+02   -0.37555E+03   -0.34304E+03 18959   0.204E+02
+DAV:   4    -0.910142466335E+02   -0.37926E+02   -0.37222E+02 20991   0.619E+01
+DAV:   5    -0.925756110619E+02   -0.15614E+01   -0.15504E+01 19976   0.136E+01    0.228E+01
+DAV:   6    -0.899987341969E+02    0.25769E+01   -0.23954E+01 20938   0.326E+01    0.194E+01
+DAV:   7    -0.913012639204E+02   -0.13025E+01   -0.58613E+00 21096   0.808E+00    0.107E+01
+DAV:   8    -0.912571636756E+02    0.44100E-01   -0.63603E-01 23608   0.338E+00    0.523E+00
+DAV:   9    -0.912554975861E+02    0.16661E-02   -0.12197E-01 18968   0.134E+00    0.216E+00
+DAV:  10    -0.912570966815E+02   -0.15991E-02   -0.20910E-02 22368   0.703E-01    0.110E+00
+DAV:  11    -0.912615942076E+02   -0.44975E-02   -0.16658E-02 22813   0.616E-01    0.386E-01
+DAV:  12    -0.912616754638E+02   -0.81256E-04   -0.54554E-03 22212   0.443E-01    0.241E-01
+DAV:  13    -0.912619825206E+02   -0.30706E-03   -0.25775E-03 20627   0.235E-01    0.101E-01
+DAV:  14    -0.912621685765E+02   -0.18606E-03   -0.15276E-03 22260   0.194E-01    0.875E-02
+DAV:  15    -0.912621885313E+02   -0.19955E-04   -0.75751E-04 22021   0.145E-01    0.486E-02
+DAV:  16    -0.912622108839E+02   -0.22353E-04   -0.27306E-04 21523   0.863E-02    0.275E-02
+DAV:  17    -0.912622229126E+02   -0.12029E-04   -0.15136E-04 20541   0.714E-02    0.256E-02
+DAV:  18    -0.912622235841E+02   -0.67155E-06   -0.83282E-05 21261   0.525E-02    0.126E-02
+DAV:  19    -0.912622249610E+02   -0.13768E-05   -0.22943E-05 19734   0.277E-02    0.111E-02
+DAV:  20    -0.912622262109E+02   -0.12499E-05   -0.10728E-05 22509   0.192E-02    0.891E-03
+DAV:  21    -0.912622263766E+02   -0.16573E-06   -0.56942E-06 20380   0.160E-02    0.638E-03
+DAV:  22    -0.912622272881E+02   -0.91149E-06   -0.11965E-06 18845   0.510E-03    0.574E-03
+DAV:  23    -0.912622279284E+02   -0.64023E-06   -0.24918E-07 14054   0.340E-03    0.543E-03
+DAV:  24    -0.912622283083E+02   -0.37997E-06   -0.29389E-07 12344   0.517E-03    0.467E-03
+DAV:  25    -0.912622295862E+02   -0.12779E-05   -0.82317E-07 15192   0.733E-03    0.500E-03
+DAV:  26    -0.912622303438E+02   -0.75759E-06   -0.59793E-07 15613   0.256E-03    0.346E-03
+DAV:  27    -0.912622305188E+02   -0.17496E-06   -0.35814E-07 12808   0.443E-03    0.221E-03
+DAV:  28    -0.912622304879E+02    0.30876E-07   -0.33168E-07 13110   0.414E-03
+   1 F= -.98020793E+02 E0= -.98019595E+02  d E =-.980208E+02  mag=    14.9688
+ curvature:   0.00 expect dE= 0.000E+00 dE for cont linesearch  0.000E+00
+ trial: gam= 0.00000 g(F)=  0.390E-04 g(S)=  0.000E+00 ort = 0.000E+00 (trialstep = 0.100E+01)
+ search vector abs. value=  0.390E-04
+ reached required accuracy - stopping structural energy minimisation
+Warning: ieee_invalid is signaling
+Warning: ieee_underflow is signaling
+Warning: ieee_inexact is signaling
+FORTRAN STOP
+Warning: ieee_invalid is signaling
+Warning: ieee_underflow is signaling
+Warning: ieee_inexact is signaling
+FORTRAN STOP
+Warning: ieee_invalid is signaling
+Warning: ieee_underflow is signaling
+Warning: ieee_inexact is signaling
+FORTRAN STOP
+Warning: ieee_invalid is signaling
+Warning: ieee_underflow is signaling
+Warning: ieee_inexact is signaling
+FORTRAN STOP
+Warning: ieee_invalid is signaling
+Warning: ieee_underflow is signaling
+Warning: ieee_inexact is signaling
+FORTRAN STOP
+Warning: ieee_invalid is signaling
+Warning: ieee_underflow is signaling
+Warning: ieee_inexact is signaling
+FORTRAN STOP
+Warning: ieee_invalid is signaling
+Warning: ieee_underflow is signaling
+Warning: ieee_inexact is signaling
+FORTRAN STOP
+Warning: ieee_invalid is signaling
+Warning: ieee_underflow is signaling
+Warning: ieee_inexact is signaling
+FORTRAN STOP
+Warning: ieee_invalid is signaling
+Warning: ieee_underflow is signaling
+Warning: ieee_inexact is signaling
+FORTRAN STOP
+Warning: ieee_invalid is signaling
+Warning: ieee_underflow is signaling
+Warning: ieee_inexact is signaling
+FORTRAN STOP
+Warning: ieee_invalid is signaling
+Warning: ieee_underflow is signaling
+Warning: ieee_inexact is signaling
+FORTRAN STOP
+Warning: ieee_invalid is signaling
+Warning: ieee_underflow is signaling
+Warning: ieee_inexact is signaling
+FORTRAN STOP
+Warning: ieee_invalid is signaling
+Warning: ieee_underflow is signaling
+Warning: ieee_inexact is signaling
+FORTRAN STOP
+Warning: ieee_invalid is signaling
+Warning: ieee_underflow is signaling
+Warning: ieee_inexact is signaling
+FORTRAN STOP
+Warning: ieee_invalid is signaling
+Warning: ieee_underflow is signaling
+Warning: ieee_inexact is signaling
+FORTRAN STOP
+Warning: ieee_invalid is signaling
+Warning: ieee_underflow is signaling
+Warning: ieee_inexact is signaling
+FORTRAN STOP

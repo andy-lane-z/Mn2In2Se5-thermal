@@ -151,13 +151,14 @@ def main():
             tmax = max(g, key=lambda k: g[k])
             # 抛物线 3 点细化 gamma_us
             gus_fit = None
-            if 0 < tmax < 8:
+            if 0 < tmax < 8 and (tmax - 1) in g and (tmax + 1) in g:
                 y0, y1, y2 = g[tmax-1], g[tmax], g[tmax+1]
                 denom = (y0 - 2*y1 + y2)
                 if denom < 0:
                     dt = 0.5 * (y0 - y2) / denom
                     gus_fit = {'t': (tmax + dt) / 8.0, 'gamma_mJ_m2': float(y1 - 0.25*(y0 - y2)*dt)}
-            local_mins = [it for it in range(1, 8) if it in g and g[it] <= g[it-1] and g[it] <= g[it+1]]
+            local_mins = [it for it in range(1, 8) if it in g and (it - 1) in g and (it + 1) in g
+                          and g[it] <= g[it-1] and g[it] <= g[it+1]]
             isf_candidates = {'endpoint_t1': g.get(8)}
             for it in local_mins:
                 isf_candidates[f'local_min_t{it}'] = g[it]
@@ -171,18 +172,21 @@ def main():
                                      'area_hex_A2': A_R}
             # ISF: 若内部有局部极小取最深的, 否则取终点
             isf_val = g.get(8)
+            t_isf = '1.000' if 8 in g else ''
             if local_mins:
                 deep = min(local_mins, key=lambda k: g[k])
-                if g[deep] < isf_val:
-                    isf_val = g[deep]
+                if isf_val is None or g[deep] < isf_val:
+                    isf_val = g[deep]; t_isf = f'{deep/8.0:.3f}'
+                elif 8 not in g:
+                    isf_val = g[deep]; t_isf = f'{deep/8.0:.3f}'
             table.append({'material': mat,
                           'dE_P_minus_R_meV_per_layer': f"{energies[mat]['dE_P_minus_R_meV_per_layer']:.2f}",
                           'dE_P_minus_R_mJ_m2': f"{energies[mat]['dE_P_minus_R_mJ_per_m2_using_aP']:.1f}",
-                          'gamma_isf_mJ_m2': f'{isf_val:.1f}',
+                          'gamma_isf_mJ_m2': (f'{isf_val:.1f}' if isf_val is not None else ''),
                           'gamma_us_mJ_m2': f'{g[tmax]:.1f}',
                           'gamma_us_t': f'{tmax/8.0:.3f}',
                           'gamma_us_parabolic_mJ_m2': f"{gus_fit['gamma_mJ_m2']:.1f}" if gus_fit else '',
-                          't_isf': '1.000' if (not local_mins or isf_val == g.get(8)) else f"{min(local_mins, key=lambda k: g[k])/8.0:.3f}",
+                          't_isf': t_isf,
                           'a_P_A': f'{a_P:.4f}', 'a_R_A': f'{a_R:.4f}',
                           'area_m2': f'{A_R * ANG2:.4e}'})
     # ---------- 写结果

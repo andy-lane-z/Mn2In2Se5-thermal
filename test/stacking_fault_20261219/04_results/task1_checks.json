@@ -1,0 +1,135 @@
+{
+ "task1/MnIn2Se4_R_static": {
+  "max_force_eV_A": 0.000645,
+  "external_pressure_kB": -0.0,
+  "elapsed_s": 52.698,
+  "reached_required_accuracy": false,
+  "NELECT": 63.0
+ },
+ "task1/MnIn2Se4_P_relax": {
+  "max_force_eV_A": 0.008196,
+  "external_pressure_kB": -0.08,
+  "elapsed_s": 487.063,
+  "reached_required_accuracy": true,
+  "NELECT": 63.0
+ },
+ "task1/MnIn2Se4_P_static": {
+  "max_force_eV_A": 0.017217,
+  "external_pressure_kB": 0.03,
+  "elapsed_s": 52.162,
+  "reached_required_accuracy": false,
+  "NELECT": 63.0
+ },
+ "gsfe/MnIn2Se4_t0": {
+  "max_force_eV_A": null,
+  "external_pressure_kB": null,
+  "elapsed_s": null,
+  "reached_required_accuracy": false,
+  "NELECT": 189.0
+ },
+ "gsfe/MnIn2Se4_t1": {
+  "max_force_eV_A": null,
+  "external_pressure_kB": null,
+  "elapsed_s": null,
+  "reached_required_accuracy": false,
+  "NELECT": 189.0
+ },
+ "gsfe/MnIn2Se4_t2": {
+  "max_force_eV_A": null,
+  "external_pressure_kB": null,
+  "elapsed_s": null,
+  "reached_required_accuracy": false,
+  "NELECT": 189.0
+ },
+ "gsfe/MnIn2Se4_t3": {
+  "max_force_eV_A": null,
+  "external_pressure_kB": null,
+  "elapsed_s": null,
+  "reached_required_accuracy": false,
+  "NELECT": 189.0
+ },
+ "gsfe/MnIn2Se4_t4": {
+  "max_force_eV_A": null,
+  "external_pressure_kB": null,
+  "elapsed_s": null,
+  "reached_required_accuracy": false,
+  "NELECT": 189.0
+ },
+ "gsfe/MnIn2Se4_t5": {
+  "max_force_eV_A": null,
+  "external_pressure_kB": null,
+  "elapsed_s": null,
+  "reached_required_accuracy": false,
+  "NELECT": 189.0
+ },
+ "task1/Mn2In2Se5_R_static": {
+  "max_force_eV_A": 0.000481,
+  "external_pressure_kB": -0.01,
+  "elapsed_s": 76.699,
+  "reached_required_accuracy": false,
+  "NELECT": 82.0
+ },
+ "task1/Mn2In2Se5_P_relax": {
+  "max_force_eV_A": 0.00824,
+  "external_pressure_kB": -0.01,
+  "elapsed_s": 1338.066,
+  "reached_required_accuracy": true,
+  "NELECT": 82.0
+ },
+ "task1/Mn2In2Se5_P_static": {
+  "max_force_eV_A": 0.008318,
+  "external_pressure_kB": -0.01,
+  "elapsed_s": 78.195,
+  "reached_required_accuracy": false,
+  "NELECT": 82.0
+ },
+ "gsfe/Mn2In2Se5_t0": {
+  "max_force_eV_A": 0.010841,
+  "external_pressure_kB": -0.07,
+  "elapsed_s": 1551.803,
+  "reached_required_accuracy": true,
+  "NELECT": 246.0
+ },
+ "gsfe/Mn2In2Se5_t1": {
+  "max_force_eV_A": 0.352993,
+  "external_pressure_kB": 0.65,
+  "elapsed_s": 7905.966,
+  "reached_required_accuracy": true,
+  "NELECT": 246.0
+ },
+ "gsfe/Mn2In2Se5_t2": {
+  "max_force_eV_A": 0.544992,
+  "external_pressure_kB": 2.39,
+  "elapsed_s": 19901.707,
+  "reached_required_accuracy": true,
+  "NELECT": 246.0
+ },
+ "gsfe/Mn2In2Se5_t4": {
+  "max_force_eV_A": 0.399971,
+  "external_pressure_kB": 7.42,
+  "elapsed_s": 18148.322,
+  "reached_required_accuracy": true,
+  "NELECT": 246.0
+ },
+ "gsfe/Mn2In2Se5_t5": {
+  "max_force_eV_A": 0.26492,
+  "external_pressure_kB": 9.95,
+  "elapsed_s": null,
+  "reached_required_accuracy": false,
+  "NELECT": 246.0
+ },
+ "gsfe/Mn2In2Se5_t6": {
+  "max_force_eV_A": null,
+  "external_pressure_kB": null,
+  "elapsed_s": null,
+  "reached_required_accuracy": false,
+  "NELECT": 246.0
+ },
+ "gsfe/Mn2In2Se5_t8": {
+  "max_force_eV_A": null,
+  "external_pressure_kB": null,
+  "elapsed_s": null,
+  "reached_required_accuracy": false,
+  "NELECT": 246.0
+ }
+}
