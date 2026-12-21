@@ -374,3 +374,136 @@ DAV:  21    -0.912348196676E+02    0.87915E-05   -0.11479E-03 23803   0.204E-01 
 DAV:  22    -0.912347959346E+02    0.23733E-04   -0.58418E-04 22656   0.127E-01    0.441E-02
 DAV:  23    -0.912347954157E+02    0.51893E-06   -0.92134E-05 24323   0.576E-02    0.446E-02
 DAV:  24    -0.912347819327E+02    0.13483E-04   -0.45378E-05 19680   0.254E-02    0.343E-02
+DAV:  25    -0.912347678457E+02    0.14087E-04   -0.20396E-05 26590   0.238E-02    0.261E-02
+DAV:  26    -0.912347450205E+02    0.22825E-04   -0.55376E-05 25784   0.479E-02    0.106E-02
+DAV:  27    -0.912347436263E+02    0.13942E-05   -0.28155E-05 22756   0.200E-02    0.927E-03
+DAV:  28    -0.912347436083E+02    0.17945E-07   -0.79699E-06 19456   0.839E-03    0.882E-03
+DAV:  29    -0.912347437486E+02   -0.14023E-06   -0.77897E-07 18983   0.485E-03    0.905E-03
+DAV:  30    -0.912347433889E+02    0.35967E-06   -0.23256E-07 13192   0.382E-03    0.814E-03
+DAV:  31    -0.912347421891E+02    0.11998E-05   -0.29188E-06 22637   0.154E-02    0.481E-03
+DAV:  32    -0.912347422222E+02   -0.33085E-07   -0.21619E-06 19382   0.700E-03    0.402E-03
+DAV:  33    -0.912347420918E+02    0.13044E-06   -0.77381E-07 17098   0.502E-03    0.419E-03
+DAV:  34    -0.912347419861E+02    0.10567E-06   -0.12947E-07 12742   0.239E-03    0.432E-03
+DAV:  35    -0.912347418642E+02    0.12191E-06   -0.21631E-07 14768   0.238E-03    0.337E-03
+DAV:  36    -0.912347417656E+02    0.98583E-07   -0.11941E-07 11552   0.300E-03
+   2 F= -.97992261E+02 E0= -.97991599E+02  d E =-.227397E+01  mag=    15.0000
+ BRION: g(F)=  0.415E-02 g(S)=  0.000E+00 retain N=  1 mean eig= 0.66
+ eig:   0.663
+ bond charge predicted
+       N       E                     dE             d eps       ncg     rms          rms(c)
+DAV:   1    -0.912364100700E+02   -0.16682E-02   -0.12906E-01 18658   0.761E-01    0.134E-01
+DAV:   2    -0.912367282285E+02   -0.31816E-03   -0.36300E-03 21976   0.219E-01    0.451E-02
+DAV:   3    -0.912367687009E+02   -0.40472E-04   -0.46334E-04 23334   0.156E-01    0.397E-02
+DAV:   4    -0.912368055591E+02   -0.36858E-04   -0.81205E-04 25632   0.206E-01    0.454E-02
+DAV:   5    -0.912367492567E+02    0.56302E-04   -0.27899E-04 26438   0.182E-01    0.211E-02
+DAV:   6    -0.912367670922E+02   -0.17835E-04   -0.18062E-04 25472   0.120E-01    0.253E-02
+DAV:   7    -0.912367577588E+02    0.93334E-05   -0.12187E-04 25220   0.101E-01    0.220E-02
+DAV:   8    -0.912367489050E+02    0.88538E-05   -0.28343E-05 22719   0.438E-02    0.834E-03
+DAV:   9    -0.912367471738E+02    0.17312E-05   -0.13432E-05 25530   0.371E-02    0.625E-03
+DAV:  10    -0.912367480081E+02   -0.83433E-06   -0.10116E-05 21081   0.219E-02    0.696E-03
+DAV:  11    -0.912367478297E+02    0.17844E-06   -0.37959E-06 20222   0.169E-02    0.524E-03
+DAV:  12    -0.912367476963E+02    0.13342E-06   -0.14466E-06 19966   0.929E-03    0.265E-03
+DAV:  13    -0.912367477345E+02   -0.38171E-07   -0.15911E-06 18542   0.108E-02    0.207E-03
+DAV:  14    -0.912367476923E+02    0.42125E-07   -0.43394E-07 13866   0.617E-03
+   3 F= -.97994625E+02 E0= -.97993960E+02  d E =-.236397E-02  mag=    15.0000
+ BRION: g(F)=  0.211E-02 g(S)=  0.000E+00 retain N=  1 mean eig= 2.28
+ eig:   2.281
+ bond charge predicted
+       N       E                     dE             d eps       ncg     rms          rms(c)
+DAV:   1    -0.912362283504E+02    0.51938E-03   -0.80229E-01 18671   0.188E+00    0.333E-01
+DAV:   2    -0.912381632516E+02   -0.19349E-02   -0.22185E-02 21648   0.548E-01    0.113E-01
+DAV:   3    -0.912384387357E+02   -0.27548E-03   -0.29348E-03 23211   0.417E-01    0.928E-02
+DAV:   4    -0.912385318755E+02   -0.93140E-04   -0.50519E-03 24840   0.448E-01    0.880E-02
+DAV:   5    -0.912383235155E+02    0.20836E-03   -0.21602E-03 26370   0.281E-01    0.554E-02
+DAV:   6    -0.912383897321E+02   -0.66217E-04   -0.15091E-03 24976   0.243E-01    0.607E-02
+DAV:   7    -0.912383625657E+02    0.27166E-04   -0.66501E-04 24654   0.190E-01    0.547E-02
+DAV:   8    -0.912383153771E+02    0.47189E-04   -0.21143E-04 23464   0.103E-01    0.207E-02
+DAV:   9    -0.912383091707E+02    0.62065E-05   -0.18939E-04 25513   0.113E-01    0.193E-02
+DAV:  10    -0.912383080383E+02    0.11323E-05   -0.11777E-04 22020   0.807E-02    0.156E-02
+DAV:  11    -0.912383091337E+02   -0.10953E-05   -0.25259E-05 22550   0.377E-02    0.123E-02
+DAV:  12    -0.912383082744E+02    0.85926E-06   -0.11350E-05 20813   0.220E-02    0.792E-03
+DAV:  13    -0.912383081357E+02    0.13869E-06   -0.95490E-06 22533   0.264E-02    0.627E-03
+DAV:  14    -0.912383084004E+02   -0.26469E-06   -0.11387E-05 22678   0.300E-02    0.506E-03
+DAV:  15    -0.912383084077E+02   -0.73160E-08   -0.10522E-06 21126   0.894E-03    0.385E-03
+DAV:  16    -0.912383079412E+02    0.46646E-06   -0.24985E-06 19121   0.146E-02    0.185E-03
+DAV:  17    -0.912383079966E+02   -0.55328E-07   -0.48650E-07 17308   0.249E-03
+   4 F= -.97997068E+02 E0= -.97996399E+02  d E =-.244343E-02  mag=    15.0000
+ BRION: g(F)=  0.328E-04 g(S)=  0.000E+00 retain N=  1 mean eig= 2.26
+ eig:   2.257
+ bond charge predicted
+       N       E                     dE             d eps       ncg     rms          rms(c)
+DAV:   1    -0.912383301868E+02   -0.22246E-04   -0.87872E-04 16770   0.656E-02    0.122E-02
+DAV:   2    -0.912383340694E+02   -0.38826E-05   -0.42029E-05 21818   0.242E-02    0.462E-03
+DAV:   3    -0.912383347840E+02   -0.71462E-06   -0.91878E-06 24232   0.277E-02    0.540E-03
+DAV:   4    -0.912383344292E+02    0.35476E-06   -0.12310E-05 19935   0.327E-02    0.347E-03
+DAV:   5    -0.912383341982E+02    0.23106E-06   -0.44282E-06 14487   0.198E-02    0.249E-03
+DAV:   6    -0.912383341963E+02    0.18263E-08   -0.18789E-06 15907   0.158E-02    0.198E-03
+DAV:   7    -0.912383342264E+02   -0.30072E-07   -0.53131E-07 18172   0.489E-03
+   5 F= -.97997099E+02 E0= -.97996430E+02  d E =-.307906E-04  mag=    15.0000
+ BRION: g(F)=  0.286E-04 g(S)=  0.000E+00 retain N=  2 mean eig= 4.76
+ eig:   2.173  7.350
+ reached required accuracy - stopping structural energy minimisation
+Warning: ieee_invalid is signaling
+Warning: ieee_underflow is signaling
+Warning: ieee_inexact is signaling
+FORTRAN STOP
+Warning: ieee_invalid is signaling
+Warning: ieee_underflow is signaling
+Warning: ieee_inexact is signaling
+FORTRAN STOP
+Warning: ieee_invalid is signaling
+Warning: ieee_underflow is signaling
+Warning: ieee_inexact is signaling
+FORTRAN STOP
+Warning: ieee_invalid is signaling
+Warning: ieee_underflow is signaling
+Warning: ieee_inexact is signaling
+FORTRAN STOP
+Warning: ieee_invalid is signaling
+Warning: ieee_underflow is signaling
+Warning: ieee_inexact is signaling
+FORTRAN STOP
+Warning: ieee_invalid is signaling
+Warning: ieee_underflow is signaling
+Warning: ieee_inexact is signaling
+FORTRAN STOP
+Warning: ieee_invalid is signaling
+Warning: ieee_underflow is signaling
+Warning: ieee_inexact is signaling
+FORTRAN STOP
+Warning: ieee_invalid is signaling
+Warning: ieee_underflow is signaling
+Warning: ieee_inexact is signaling
+FORTRAN STOP
+Warning: ieee_invalid is signaling
+Warning: ieee_underflow is signaling
+Warning: ieee_inexact is signaling
+FORTRAN STOP
+Warning: ieee_invalid is signaling
+Warning: ieee_underflow is signaling
+Warning: ieee_inexact is signaling
+FORTRAN STOP
+Warning: ieee_invalid is signaling
+Warning: ieee_underflow is signaling
+Warning: ieee_inexact is signaling
+FORTRAN STOP
+Warning: ieee_invalid is signaling
+Warning: ieee_underflow is signaling
+Warning: ieee_inexact is signaling
+FORTRAN STOP
+Warning: ieee_invalid is signaling
+Warning: ieee_underflow is signaling
+Warning: ieee_inexact is signaling
+FORTRAN STOP
+Warning: ieee_invalid is signaling
+Warning: ieee_underflow is signaling
+Warning: ieee_inexact is signaling
+FORTRAN STOP
+Warning: ieee_invalid is signaling
+Warning: ieee_underflow is signaling
+Warning: ieee_inexact is signaling
+FORTRAN STOP
+Warning: ieee_invalid is signaling
+Warning: ieee_underflow is signaling
+Warning: ieee_inexact is signaling
+FORTRAN STOP

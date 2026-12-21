@@ -192,3 +192,40 @@ Submitted batch job 6275415
 12-21 12:35:32   progress: converged 6/16, running 10
 12-21 12:42:27   progress: converged 6/16, running 10
 12-21 12:49:18   progress: converged 6/16, running 10
+12-21 12:56:09   progress: converged 6/16, running 10
+12-21 13:03:03   progress: converged 6/16, running 10
+12-21 13:10:06   progress: converged 6/16, running 10
+12-21 13:17:04   progress: converged 6/16, running 10
+12-21 13:24:08   progress: converged 6/16, running 10
+12-21 13:31:15   progress: converged 7/16, running 9
+12-21 13:38:29   progress: converged 7/16, running 9
+12-21 13:45:59   progress: converged 7/16, running 9
+12-21 13:51:04   progress: converged 6/16, running 8
+12-21 13:51:13 === submit extra jobs (t2_wave, rprime zrelax x2, fullrelax R/Rprime isif3 x4)
+12-21 13:51:15   submit gsfe/MnIn2Se4_t2_wave:  cp: cannot stat '../gsfe/MnIn2Se4_t0/WAVECAR': No such file or directory
+12-21 13:51:15   FAILED gsfe/MnIn2Se4_t2_wave
+12-21 13:51:26 === submit extra jobs (t2_wave, rprime zrelax x2, fullrelax R/Rprime isif3 x4)
+12-21 13:51:36   submit gsfe/MnIn2Se4_t2_wave: WAVECAR=1082723040 ISTART = 1 ISIF = 2
+Submitted batch job 6275572 
+12-21 13:51:38   JOBMAP extra: job=6275572 dir=$HOME/work/stacking_fault/gsfe/MnIn2Se4_t2_wave squeue="6275572 MnIn2Se4_t2_wave /public/home/wangchao/work/stacking_fault/gsfe/MnIn2Se4_t2_wave"
+12-21 13:51:45   submit rprime/MnIn2Se4_Rprime_zrelax: WAVECAR=1082723040 ISTART = 1 ISIF = 2
+Submitted batch job 6275573 
+12-21 13:51:46   JOBMAP extra: job=6275573 dir=$HOME/work/stacking_fault/rprime/MnIn2Se4_Rprime_zrelax squeue="6275573 MnIn2Se4_Rprime_zrelax /public/home/wangchao/work/stacking_fault/rprime/MnIn2Se4_Rprime_zrelax"
+12-21 13:51:55   submit rprime/Mn2In2Se5_Rprime_zrelax: WAVECAR=1743251328 ISTART = 1 ISIF = 2
+Submitted batch job 6275574 
+12-21 13:51:57   JOBMAP extra: job=6275574 dir=$HOME/work/stacking_fault/rprime/Mn2In2Se5_Rprime_zrelax squeue="6275574 Mn2In2Se5_Rprime_zrelax /public/home/wangchao/work/stacking_fault/rprime/Mn2In2Se5_Rprime_zrelax"
+12-21 13:52:02   submit fullrelax/MnIn2Se4_R_isif3: WAVECAR= ISTART = 0 ISIF = 3
+Submitted batch job 6275575 
+12-21 13:52:04   JOBMAP extra: job=6275575 dir=$HOME/work/stacking_fault/fullrelax/MnIn2Se4_R_isif3 squeue="6275575 MnIn2Se4_R_isif3 /public/home/wangchao/work/stacking_fault/fullrelax/MnIn2Se4_R_isif3"
+12-21 13:52:17   submit fullrelax/Mn2In2Se5_R_isif3: WAVECAR= ISTART = 0 ISIF = 3
+Submitted batch job 6275576 
+12-21 13:52:19   JOBMAP extra: job=6275576 dir=$HOME/work/stacking_fault/fullrelax/Mn2In2Se5_R_isif3 squeue="6275576 Mn2In2Se5_R_isif3 /public/home/wangchao/work/stacking_fault/fullrelax/Mn2In2Se5_R_isif3"
+12-21 13:52:25   submit fullrelax/MnIn2Se4_Rprime_isif3: WAVECAR=1082723040 ISTART = 1 ISIF = 3
+Submitted batch job 6275577 
+12-21 13:52:27   JOBMAP extra: job=6275577 dir=$HOME/work/stacking_fault/fullrelax/MnIn2Se4_Rprime_isif3 squeue="6275577 MnIn2Se4_Rprime_isif3 /public/home/wangchao/work/stacking_fault/fullrelax/MnIn2Se4_Rprime_isif3"
+12-21 13:52:33   submit fullrelax/Mn2In2Se5_Rprime_isif3: WAVECAR=1743251328 ISTART = 1 ISIF = 3
+Submitted batch job 6275578 
+12-21 13:52:34   JOBMAP extra: job=6275578 dir=$HOME/work/stacking_fault/fullrelax/Mn2In2Se5_Rprime_isif3 squeue="6275578 Mn2In2Se5_Rprime_isif3 /public/home/wangchao/work/stacking_fault/fullrelax/Mn2In2Se5_Rprime_isif3"
+12-21 13:52:34 === extra submit done
+12-21 13:52:54 === wait t2_wave (6275572) for t3 restart
+12-21 13:52:58   t2_wave: PENDING (Priority     0:00 DAV= F=
