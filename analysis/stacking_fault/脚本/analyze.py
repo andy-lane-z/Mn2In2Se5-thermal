@@ -21,7 +21,7 @@ EV = 1.602176634e-19
 ANG2 = 1e-20
 FIELDS = ['material', 't_index', 't', 'shift_frac_a1', 'shift_frac_a2', 'shift_A', 'E0_eV',
           'E_minus_E0_eV', 'gamma_mJ_m2', 'mag_uB', 'converged', 'scf_dav_last', 'dav_steps',
-          'nelm_intermediate', 'geom_gap_A', 'geom_SeSe_A', 'geom_ok', 'scf_ok', 'last_line']
+          'nelm_intermediate', 'geom_gap_A', 'geom_SeSe_A', 'exp_SeSe_A', 'geom_ok', 'scf_ok', 'last_line']
 NELM = 300
 
 
@@ -69,8 +69,21 @@ def dav_steps(path):
     return counts
 
 
+def expected_sese(a, gap0, t):
+    '''解析预期: 层错隙跨隙 Se-Se = sqrt(gap0^2 + |offset(t)|^2), offset=(2/3,1/3)*(1+t) 最小像 (用户 2026-12-22 表)'''
+    off = np.array([(2/3)*(1+t), (1/3)*(1+t)])
+    a1 = np.array([a, 0.0]); a2 = np.array([-a/2, a*np.sqrt(3)/2])
+    best = None
+    for n1 in (-2, -1, 0, 1, 2):
+        for n2 in (-2, -1, 0, 1, 2):
+            L = float(np.linalg.norm((off + np.array([n1, n2])) @ np.vstack([a1, a2])))
+            best = L if best is None else min(best, L)
+    return float(np.sqrt(gap0*gap0 + best*best))
+
+
 def geom(path):
-    '''从 POSCAR/CONTCAR 求 vdW 隙宽度 (最大 z 隙, A) 与跨隙 Se-Se 最近距离 (A)'''
+    '''从 POSCAR/CONTCAR 求 3 个 vdW 隙的跨隙 Se-Se, 取最小的那个隙为层错隙;
+    返回 (层错隙宽度 A, 层错隙跨隙 Se-Se A)。(2026-12-22 修: 原来按最大 z 隙选, t6/t7 弛豫后选到了无层错的隙)'''
     if not path.exists() or path.stat().st_size < 200:
         return (None, None)
     try:
@@ -88,20 +101,25 @@ def geom(path):
         return (None, None)
     spec = [x for x, c in zip(sp, cnt) for _ in range(c)]
     c = C[2, 2]; z = frac[:, 2] * c
-    zs = np.sort(z); gaps = np.diff(np.r_[zs, zs[0] + c]); k = int(np.argmax(gaps))
-    zt = zs[k]; zb = zs[(k + 1) % n]; gap = float(gaps[k])
-    A = [i for i in range(n) if spec[i] == 'Se' and abs(((z[i] - zt + c/2) % c) - c/2) < 1.0]
-    B = [i for i in range(n) if spec[i] == 'Se' and abs(((z[i] - zb + c/2) % c) - c/2) < 1.0]
-    best = None
-    for i in A:
-        for j in B:
-            for n1 in (-1, 0, 1):
-                for n2 in (-1, 0, 1):
-                    for n3 in (-1, 0, 1):
-                        d = float(np.linalg.norm((frac[j] - frac[i] + np.array([n1, n2, n3])) @ C))
-                        if best is None or d < best:
-                            best = d
-    return gap, best
+    zs = np.sort(z); gp = np.diff(np.r_[zs, zs[0] + c])
+    res = []
+    for k in np.argsort(gp)[-3:]:          # 3 个最大的 z 隙 = 3 个 vdW 隙
+        zt = zs[k]; zb = zs[(k + 1) % n]; gap = float(gp[k])
+        A = [i for i in range(n) if spec[i] == 'Se' and abs(((z[i] - zt + c/2) % c) - c/2) < 1.0]
+        B = [i for i in range(n) if spec[i] == 'Se' and abs(((z[i] - zb + c/2) % c) - c/2) < 1.0]
+        best = None
+        for i in A:
+            for j in B:
+                for n1 in (-1, 0, 1):
+                    for n2 in (-1, 0, 1):
+                        for n3 in (-1, 0, 1):
+                            d = float(np.linalg.norm((frac[j] - frac[i] + np.array([n1, n2, n3])) @ C))
+                            if best is None or d < best:
+                                best = d
+        res.append((gap, best))
+    res = [r for r in res if r[1] is not None]
+    res.sort(key=lambda r: r[1])          # 层错隙 = 跨隙 Se-Se 最小的那个隙 (t=0/1 三个相等 -> 取 3.816)
+    return res[0]
 
 
 def area_A2(a):
@@ -138,34 +156,15 @@ def curve(mat, dset, a_R, status):
         if not gel.exists() or gel.stat().st_size < 200:
             gel = d / 'POSCAR'
         gg, gs = geom(gel)
+        gap0 = 3.005 if mat == 'MnIn2Se4' else 2.907
+        ee = expected_sese(a_R, gap0, it / 8.0)
+        gok = bool(gs is not None and abs(gs - ee) <= 0.03)  # 用户 2026-12-22: 层错隙 Se-Se 与预期差 <= 0.03 A
         pts[it] = {'E0': e0, 'mag': mag, 'last': last, 'conv': conv, 'dav': dav, 'dav_steps': ds,
                    'nelm_inter': (sum(1 for x in ds[:-1] if x >= NELM) if ds else 0),
-                   'gap': gg, 'sese': gs, 'geom_ok': True,
-                   'scf_ok': bool(conv and dav is not None and dav < NELM)}
+                   'gap': gg, 'sese': gs, 'exp': ee, 'geom_ok': gok,
+                   'scf_ok': bool(conv and dav is not None and dav < NELM and gok)}
     if 0 not in pts:
         return rows, g, pts
-    # 用户 2026-12-22 NELM 门禁: 有效 = 末离子步 SCF 收敛 (DAV<NELM) 且 reached required accuracy;
-    # 若中间离子步撞过 NELM, 再加查几何: vdW 隙与跨隙 Se-Se 要和相邻有效 t 点连续 (线性内插, 容差 0.3 / 0.4 A)
-    base_ok = [k for k in pts if pts[k]['scf_ok']]
-    for k in sorted(pts):
-        if pts[k]['nelm_inter'] > 0:
-            lo = max([j for j in base_ok if j < k], default=None)
-            hi = min([j for j in base_ok if j > k], default=None)
-            if lo is not None and hi is not None:
-                w = (k - lo) / (hi - lo)
-                for key, tol in (('gap', 0.3), ('sese', 0.4)):
-                    if pts[k][key] is not None and pts[lo][key] is not None and pts[hi][key] is not None:
-                        interp = (1 - w) * pts[lo][key] + w * pts[hi][key]
-                        if abs(pts[k][key] - interp) > tol:
-                            pts[k]['geom_ok'] = False
-            # 只有一端邻居时: 与那端差 <= 容差
-            elif lo is not None or hi is not None:
-                j = lo if lo is not None else hi
-                for key, tol in (('gap', 0.3), ('sese', 0.4)):
-                    if pts[k][key] is not None and pts[j][key] is not None and abs(pts[k][key] - pts[j][key]) > tol:
-                        pts[k]['geom_ok'] = False
-    for k in pts:
-        pts[k]['scf_ok'] = bool(pts[k]['scf_ok'] and pts[k]['geom_ok'])
     E0 = pts[0]['E0']
     for it in sorted(pts):
         t = it / 8.0
@@ -184,6 +183,7 @@ def curve(mat, dset, a_R, status):
                      'nelm_intermediate': pts[it]['nelm_inter'],
                      'geom_gap_A': (f"{pts[it]['gap']:.3f}" if pts[it]['gap'] is not None else ''),
                      'geom_SeSe_A': (f"{pts[it]['sese']:.3f}" if pts[it]['sese'] is not None else ''),
+                     'exp_SeSe_A': f"{pts[it]['exp']:.3f}",
                      'geom_ok': int(bool(pts[it]['geom_ok'])),
                      'scf_ok': int(bool(pts[it]['scf_ok'])), 'last_line': pts[it]['last']})
     return rows, g, pts

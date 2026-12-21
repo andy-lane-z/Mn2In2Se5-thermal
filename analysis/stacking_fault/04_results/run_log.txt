@@ -259,3 +259,28 @@ Submitted batch job 6275581
 12-21 14:06:35   wait 215 t2: 6275409        Mn2In2Se5_gsfe_t2   RUNNING      cu30  2:15:02
 12-21 14:06:42   t2_wave: RUNNING      cu38     1:49 DAV=2 F=0
 12-21 14:08:07 === wait t2_wave (6275572) for t7_wave
+12-21 14:09:00   t2_wave: RUNNING      cu38     4:06 DAV=4 F=0
+12-21 14:10:21   wait 215 t2: 6275409        Mn2In2Se5_gsfe_t2   RUNNING      cu30  2:18:49
+12-21 14:11:18   progress: converged 6/16, running 7
+12-21 14:11:18   t2_wave: RUNNING      cu38     6:24 DAV=7 F=0
+12-21 14:13:33   t2_wave: RUNNING      cu38     8:43 DAV=11 F=0
+12-21 14:14:19   wait 215 t2: (not in queue)
+12-21 14:15:51   t2_wave: RUNNING      cu38    11:00 DAV=14 F=0
+12-21 14:16:40   progress: converged 6/16, running 6
+12-21 14:18:02   wait 215 t2: (not in queue)
+12-21 14:18:09   t2_wave: RUNNING      cu38    13:17 DAV=17 F=0
+12-21 14:19:41 === crash fallback (ISTART=0) submit: 124 t8, 215 t3
+12-21 14:19:44   submit MnIn2Se4_t8 (ISTART=0 scratch): WAVECAR_present=0 ISTART = 0 LWAVE  = .TRUE.
+Submitted batch job 6275582 
+12-21 14:19:45   JOBMAP crash-fallback t=8 job=6275582 dir=$HOME/work/stacking_fault/gsfe/MnIn2Se4_t8 squeue="6275582 MnIn2Se4_gsfe_t8 /public/home/wangchao/work/stacking_fault/gsfe/MnIn2Se4_t8"
+12-21 14:19:49   submit Mn2In2Se5_t3 (ISTART=0 scratch): WAVECAR_present=0 ISTART = 0 LWAVE  = .TRUE.
+Submitted batch job 6275583 
+12-21 14:19:51   JOBMAP crash-fallback t=3 job=6275583 dir=$HOME/work/stacking_fault/gsfe/Mn2In2Se5_t3 squeue="6275583 Mn2In2Se5_gsfe_t3 /public/home/wangchao/work/stacking_fault/gsfe/Mn2In2Se5_t3"
+12-21 14:19:51 === crash fallback submit done
+12-21 14:20:17 === crash fallback (ISTART=0) submit: [('Mn2In2Se5', 2)]
+12-21 14:20:20   submit Mn2In2Se5_t2 (ISTART=0 scratch): WAVECAR_present=0 ISTART = 0 LWAVE  = .TRUE.
+Submitted batch job 6275584 
+12-21 14:20:22   JOBMAP crash-fallback t=2 job=6275584 dir=$HOME/work/stacking_fault/gsfe/Mn2In2Se5_t2 squeue="6275584 Mn2In2Se5_gsfe_t2 /public/home/wangchao/work/stacking_fault/gsfe/Mn2In2Se5_t2"
+12-21 14:20:22 === crash fallback submit done
+12-21 14:20:26   t2_wave: RUNNING      cu38    15:34 DAV=20 F=0
+12-21 14:22:02   progress: converged 6/16, running 9
