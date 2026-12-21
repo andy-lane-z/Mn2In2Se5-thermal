@@ -15,13 +15,18 @@ gsfe/Mn2In2Se5_t1 0
 gsfe/Mn2In2Se5_t2 0
 0
 gsfe/Mn2In2Se5_t3 0
-gsfe/Mn2In2Se5_t4 0
-gsfe/Mn2In2Se5_t5 0
-gsfe/Mn2In2Se5_t6 0
-gsfe/Mn2In2Se5_t7 0
-gsfe/Mn2In2Se5_t8 0
-gsfe/MnIn2Se4_t0 0
 0
+gsfe/Mn2In2Se5_t4 0
+0
+gsfe/Mn2In2Se5_t5 0
+0
+gsfe/Mn2In2Se5_t6 0
+0
+gsfe/Mn2In2Se5_t7 0
+0
+gsfe/Mn2In2Se5_t8 0
+0
+gsfe/MnIn2Se4_t0 1
 gsfe/MnIn2Se4_t1 0
 0
 gsfe/MnIn2Se4_t2 0

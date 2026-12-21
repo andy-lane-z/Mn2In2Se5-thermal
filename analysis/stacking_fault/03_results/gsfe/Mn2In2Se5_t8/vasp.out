@@ -1,0 +1,61 @@
+ running   16 mpi-ranks, on    1 nodes
+ distrk:  each k-point on    4 cores,    4 groups
+ distr:  one band on    4 cores,    1 groups
+ vasp.6.4.3 19Mar24 (build Jun  3 2026 23:48:27) complex                         
+ POSCAR found type information on POSCAR MnInSe
+ POSCAR found :  3 types and      27 ions
+ scaLAPACK will be used
+ -----------------------------------------------------------------------------
+|                                                                             |
+|               ----> ADVICE to this user running VASP <----                  |
+|                                                                             |
+|     You have a (more or less) 'large supercell' and for larger cells it     |
+|     might be more efficient to use real-space projection operators.         |
+|     Therefore, try LREAL= Auto in the INCAR file.                           |
+|     Mind: For very accurate calculation, you might also keep the            |
+|     reciprocal projection scheme (i.e. LREAL=.FALSE.).                      |
+|                                                                             |
+ -----------------------------------------------------------------------------
+
+ LDA part: xc-table for (Slater+PW92), standard interpolation
+ -----------------------------------------------------------------------------
+|                                                                             |
+|           W    W    AA    RRRRR   N    N  II  N    N   GGGG   !!!           |
+|           W    W   A  A   R    R  NN   N  II  NN   N  G    G  !!!           |
+|           W    W  A    A  R    R  N N  N  II  N N  N  G       !!!           |
+|           W WW W  AAAAAA  RRRRR   N  N N  II  N  N N  G  GGG   !            |
+|           WW  WW  A    A  R   R   N   NN  II  N   NN  G    G                |
+|           W    W  A    A  R    R  N    N  II  N    N   GGGG   !!!           |
+|                                                                             |
+|     Your reciprocal lattice and k-lattice belong to different lattice       |
+|     classes:                                                                |
+|                                                                             |
+|        The reciprocal lattice is rhombohedral (trigonal),                   |
+|        whereas your k-lattice is base-centered monoclinic.                  |
+|                                                                             |
+|     Results are often still useful ...                                      |
+|                                                                             |
+ -----------------------------------------------------------------------------
+
+ POSCAR, INCAR and KPOINTS ok, starting setup
+ FFT: planning ... GRIDC
+ FFT: planning ... GRID_SOFT
+ FFT: planning ... GRID
+ WAVECAR not read
+ entering main loop
+       N       E                     dE             d eps       ncg     rms          rms(c)
+DAV:   1     0.304319903457E+04    0.30432E+04   -0.11384E+05 22824   0.167E+03
+DAV:   2     0.430309710938E+03   -0.26129E+04   -0.25089E+04 22080   0.472E+02
+DAV:   3    -0.708144034544E+02   -0.50112E+03   -0.46426E+03 24642   0.199E+02
+DAV:   4    -0.124395905936E+03   -0.53582E+02   -0.52471E+02 28704   0.621E+01
+DAV:   5    -0.126625312892E+03   -0.22294E+01   -0.22079E+01 27280   0.139E+01    0.279E+01
+DAV:   6    -0.127080237336E+03   -0.45492E+00   -0.16079E+01 29608   0.244E+01    0.241E+01
+DAV:   7    -0.126374690582E+03    0.70555E+00   -0.73153E+00 30736   0.159E+01    0.199E+01
+DAV:   8    -0.230127347013E+03   -0.10375E+03   -0.67322E+01 34928   0.468E+01    0.679E+01
+DAV:   9    -0.127244729890E+03    0.10288E+03   -0.66487E+02 34424   0.409E+01    0.248E+01
+DAV:  10    -0.126255196317E+03    0.98953E+00   -0.11855E+02 29552   0.170E+01    0.134E+01
+DAV:  11    -0.131663958662E+03   -0.54088E+01   -0.15778E+01 30158   0.196E+01    0.154E+01
+DAV:  12    -0.261909546751E+03   -0.13025E+03   -0.34490E+02 32610   0.449E+01    0.795E+01
+DAV:  13    -0.136110535977E+03    0.12580E+03   -0.21622E+02 30920   0.284E+01    0.176E+01
+DAV:  14    -0.128063753804E+03    0.80468E+01   -0.11919E+02 29472   0.225E+01    0.114E+01
+DAV:  15    -0.127326767932E+03    0.73699E+00   -0.88069E+01 31184   0.220E+01    0.701E+00

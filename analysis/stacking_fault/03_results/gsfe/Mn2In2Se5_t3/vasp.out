@@ -1,0 +1,48 @@
+ running   16 mpi-ranks, on    1 nodes
+ distrk:  each k-point on    4 cores,    4 groups
+ distr:  one band on    4 cores,    1 groups
+ vasp.6.4.3 19Mar24 (build Jun  3 2026 23:48:27) complex                         
+ POSCAR found type information on POSCAR MnInSe
+ POSCAR found :  3 types and      27 ions
+ scaLAPACK will be used
+ -----------------------------------------------------------------------------
+|                                                                             |
+|               ----> ADVICE to this user running VASP <----                  |
+|                                                                             |
+|     You have a (more or less) 'large supercell' and for larger cells it     |
+|     might be more efficient to use real-space projection operators.         |
+|     Therefore, try LREAL= Auto in the INCAR file.                           |
+|     Mind: For very accurate calculation, you might also keep the            |
+|     reciprocal projection scheme (i.e. LREAL=.FALSE.).                      |
+|                                                                             |
+ -----------------------------------------------------------------------------
+
+ LDA part: xc-table for (Slater+PW92), standard interpolation
+ POSCAR, INCAR and KPOINTS ok, starting setup
+ FFT: planning ... GRIDC
+ FFT: planning ... GRID_SOFT
+ FFT: planning ... GRID
+ WAVECAR not read
+ entering main loop
+       N       E                     dE             d eps       ncg     rms          rms(c)
+DAV:   1     0.303531141083E+04    0.30353E+04   -0.11330E+05 22848   0.167E+03
+DAV:   2     0.428969102478E+03   -0.26063E+04   -0.25015E+04 22056   0.472E+02
+DAV:   3    -0.718688496824E+02   -0.50084E+03   -0.46426E+03 24536   0.199E+02
+DAV:   4    -0.125069507790E+03   -0.53201E+02   -0.52077E+02 28648   0.618E+01
+DAV:   5    -0.127332710733E+03   -0.22632E+01   -0.22391E+01 27200   0.139E+01    0.280E+01
+DAV:   6    -0.127811501614E+03   -0.47879E+00   -0.17057E+01 29664   0.274E+01    0.242E+01
+DAV:   7    -0.127208279960E+03    0.60322E+00   -0.78278E+00 30696   0.177E+01    0.198E+01
+DAV:   8    -0.384052030699E+03   -0.25684E+03   -0.60150E+02 35606   0.654E+01    0.886E+01
+DAV:   9    -0.106188780931E+03    0.27786E+03   -0.88096E+02 33762   0.508E+01    0.408E+01
+DAV:  10    -0.128333740315E+03   -0.22145E+02   -0.20773E+02 27496   0.221E+01    0.188E+01
+DAV:  11    -0.140141166732E+03   -0.11807E+02   -0.88271E+01 30524   0.262E+01    0.242E+01
+DAV:  12    -0.348810706038E+03   -0.20867E+03   -0.85857E+02 35116   0.608E+01    0.112E+02
+DAV:  13    -0.190795098964E+03    0.15802E+03   -0.25852E+02 29120   0.316E+01    0.644E+01
+DAV:  14    -0.154907012532E+03    0.35888E+02   -0.64644E+01 28496   0.124E+01    0.386E+01
+DAV:  15    -0.153036317032E+03    0.18707E+01   -0.24674E+02 32312   0.302E+01    0.261E+01
+DAV:  16    -0.126385775803E+03    0.26651E+02   -0.20629E+02 31144   0.294E+01    0.188E+01
+DAV:  17    -0.129434009592E+03   -0.30482E+01   -0.84720E+01 30120   0.228E+01    0.152E+01
+DAV:  18    -0.128571061664E+03    0.86295E+00   -0.31572E+01 30464   0.204E+01    0.136E+01
+DAV:  19    -0.128075000760E+03    0.49606E+00   -0.14078E+01 30936   0.940E+00    0.114E+01
+DAV:  20    -0.128304139938E+03   -0.22914E+00   -0.17427E+00 29584   0.572E+00    0.106E+01
+DAV:  21    -0.128568564001E+03   -0.26442E+00   -0.19329E+00 32600   0.498E+00    0.995E+00

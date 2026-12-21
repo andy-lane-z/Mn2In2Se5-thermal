@@ -76,7 +76,7 @@ def curve(mat, dset, a_R, status):
     for it in sorted(pts):
         t = it / 8.0
         dE = pts[it]['E0'] - E0
-        gm = gamma_mJ_m2(dE, a_R)
+        gm = gamma_mJ_m2(dE, area_A2(a_R))  # A = sqrt(3)/2 a_R^2
         g[it] = gm
         rows.append({'material': mat, 't_index': it, 't': f'{t:.4f}',
                      'shift_frac_a1': f'{t*2/3:.4f}', 'shift_frac_a2': f'{t/3:.4f}',
