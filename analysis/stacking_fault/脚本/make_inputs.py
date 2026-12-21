@@ -121,9 +121,20 @@ def main():
         # --- task 2: GSFE
         ts = [i / 8.0 for i in range(9)]
         for it, t in enumerate(ts):
-            write_job(INP / 'gsfe' / f'{mat}_t{it}', incar_gsfe(n_species3[mat], t, nupdown[mat]), kp1,
+            inc = incar_gsfe(n_species3[mat], t, nupdown[mat])
+            if it == 0:
+                # 验收用: t0 存 WAVECAR (刚性 t=0.125 单点 ISTART=1 从它起算)
+                inc = inc.replace('LWAVE  = .FALSE.', 'LWAVE  = .TRUE.')
+            write_job(INP / 'gsfe' / f'{mat}_t{it}', inc, kp1,
                       d1 / 'GSFE' / f't_{it}' / 'POSCAR', f'{mat}_gsfe_t{it}', f'gsfe/{mat}_t{it}')
             manifest.append({'job': f'{mat}_t{it}', 'kind': 'GSFE z-only relax', 't': t})
+        # 验收: t=0.125 刚性单点 (NSW=0, ISTART=1 从 t0 的 WAVECAR 起算)
+        inc_r = incar_gsfe(n_species3[mat], ts[1], nupdown[mat])
+        inc_r = inc_r.replace('IBRION = 1', 'IBRION = -1').replace('NSW = 80', 'NSW = 0')
+        inc_r = inc_r.replace('ISTART = 0', 'ISTART = 1').replace('ICHARG = 2', 'ICHARG = 2')
+        write_job(INP / 'gsfe_accept' / f'{mat}_t1_rigid', inc_r, kp1,
+                  d1 / 'GSFE' / 't_1' / 'POSCAR', f'{mat}_gsfe_t1_rigid', f'gsfe_accept/{mat}_t1_rigid')
+        manifest.append({'job': f'{mat}_t1_rigid', 'kind': 'GSFE rigid t=0.125 single point (acceptance)', 't': ts[1]})
     (INP / '输入清单.json').write_text(json.dumps(manifest, indent=1, ensure_ascii=False) + '\n')
     print(f'wrote {len(manifest)} jobs under {INP}')
 

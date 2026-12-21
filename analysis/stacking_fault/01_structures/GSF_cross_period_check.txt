@@ -1,0 +1,54 @@
+[GSFE/t_0] t*s=0.0000 A: PASS
+    t=0: 0 jumps OK
+    t=1 across-gap Se-Se = 3.816 A (staggered OK)
+[GSFE/t_1] t*s=0.2940 A: PASS
+    3 jumps, each 0.294 A at dZ~3.005 A (vdW gap) OK
+    t=1 across-gap Se-Se = 3.736 A (staggered OK)
+[GSFE/t_2] t*s=0.5880 A: PASS
+    3 jumps, each 0.588 A at dZ~3.005 A (vdW gap) OK
+    t=1 across-gap Se-Se = 3.677 A (staggered OK)
+[GSFE/t_3] t*s=0.8820 A: PASS
+    3 jumps, each 0.882 A at dZ~3.005 A (vdW gap) OK
+    t=1 across-gap Se-Se = 3.642 A (staggered OK)
+[GSFE/t_4] t*s=1.1760 A: PASS
+    3 jumps, each 1.176 A at dZ~3.005 A (vdW gap) OK
+    t=1 across-gap Se-Se = 3.630 A (staggered OK)
+[GSFE/t_5] t*s=1.4701 A: PASS
+    3 jumps, each 1.470 A at dZ~3.005 A (vdW gap) OK
+    t=1 across-gap Se-Se = 3.642 A (staggered OK)
+[GSFE/t_6] t*s=1.7641 A: PASS
+    3 jumps, each 1.764 A at dZ~3.005 A (vdW gap) OK
+    t=1 across-gap Se-Se = 3.677 A (staggered OK)
+[GSFE/t_7] t*s=2.0581 A: PASS
+    3 jumps, each 2.058 A at dZ~3.005 A (vdW gap) OK
+    t=1 across-gap Se-Se = 3.736 A (staggered OK)
+[GSFE/t_8] t*s=2.3521 A: PASS
+    3 jumps, each 2.352 A at dZ~3.005 A (vdW gap) OK
+    t=1 across-gap Se-Se = 3.816 A (staggered OK)
+[GSFE/t_0] t*s=0.0000 A: PASS
+    t=0: 0 jumps OK
+    t=1 across-gap Se-Se = 3.723 A (staggered OK)
+[GSFE/t_1] t*s=0.2908 A: PASS
+    3 jumps, each 0.291 A at dZ~2.907 A (vdW gap) OK
+    t=1 across-gap Se-Se = 3.723 A (staggered OK)
+[GSFE/t_2] t*s=0.5816 A: PASS
+    3 jumps, each 0.582 A at dZ~2.907 A (vdW gap) OK
+    t=1 across-gap Se-Se = 3.723 A (staggered OK)
+[GSFE/t_3] t*s=0.8725 A: PASS
+    3 jumps, each 0.872 A at dZ~2.907 A (vdW gap) OK
+    t=1 across-gap Se-Se = 3.723 A (staggered OK)
+[GSFE/t_4] t*s=1.1633 A: PASS
+    3 jumps, each 1.163 A at dZ~2.907 A (vdW gap) OK
+    t=1 across-gap Se-Se = 3.723 A (staggered OK)
+[GSFE/t_5] t*s=1.4541 A: PASS
+    3 jumps, each 1.454 A at dZ~2.907 A (vdW gap) OK
+    t=1 across-gap Se-Se = 3.723 A (staggered OK)
+[GSFE/t_6] t*s=1.7449 A: PASS
+    3 jumps, each 1.745 A at dZ~2.907 A (vdW gap) OK
+    t=1 across-gap Se-Se = 3.723 A (staggered OK)
+[GSFE/t_7] t*s=2.0357 A: PASS
+    3 jumps, each 2.036 A at dZ~2.907 A (vdW gap) OK
+    t=1 across-gap Se-Se = 3.723 A (staggered OK)
+[GSFE/t_8] t*s=2.3266 A: PASS
+    3 jumps, each 2.327 A at dZ~2.907 A (vdW gap) OK
+    t=1 across-gap Se-Se = 3.723 A (staggered OK)

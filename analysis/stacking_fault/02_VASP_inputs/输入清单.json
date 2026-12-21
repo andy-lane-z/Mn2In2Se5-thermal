@@ -60,6 +60,11 @@
   "t": 1.0
  },
  {
+  "job": "MnIn2Se4_t1_rigid",
+  "kind": "GSFE rigid t=0.125 single point (acceptance)",
+  "t": 0.125
+ },
+ {
   "job": "Mn2In2Se5_R_static",
   "kind": "R static (7/9 atoms)",
   "materials": "Mn2In2Se5"
@@ -118,5 +123,10 @@
   "job": "Mn2In2Se5_t8",
   "kind": "GSFE z-only relax",
   "t": 1.0
+ },
+ {
+  "job": "Mn2In2Se5_t1_rigid",
+  "kind": "GSFE rigid t=0.125 single point (acceptance)",
+  "t": 0.125
  }
 ]
