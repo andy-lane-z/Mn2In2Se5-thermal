@@ -47,8 +47,12 @@
 
 ## 0.2 重建与跨周期检查（2026-12-21 21:00）
 
-* **gsf_tools.zip 未到本机**（搜过 ~/Downloads、~/.dsh/.dsh-drops、~/.dsh/attachments、workspace、/tmp、/mnt/e/tf_data 均无；请再发一次或给路径）。
-  先用自写的 `脚本/build_gsf.py` + `脚本/check_gsf.py`（纯 numpy，按你给的算法与判据实现；zip 到了再用你的 check_gsf.py 复检）。
+* **gsf_tools.zip 未到本机**（搜过 ~/Downloads、~/.dsh/.dsh-drops、~/.dsh/attachments、workspace、/tmp、/mnt/e/tf_data 两轮均无；请再发一次或给路径）。
+  先用自写的 `脚本/build_gsf.py` + `脚本/check_gsf.py`（纯 numpy，按你给的算法与判据实现）；zip 到了立刻再用你的 check_gsf.py 复检。
+* **旧目录全部改名保留（不删）为 `*_INVALID_boundary_split`**：jzzn 上 `gsfe_INVALID_boundary_split`（作废的 6274531–6274548 批）、
+  `gsfe_se_overlap_INVALID_boundary_split`；repo 里 `01_structures/<mat>/GSFE_INVALID_boundary_split`（作废正确方向构型）、
+  `GSFE_se_overlap_INVALID_boundary_split`、`02_VASP_inputs/gsfe_se_overlap_INVALID_boundary_split`、`03_results/gsfe_INVALID_boundary_split`、
+  `03_results/gsfe_se_overlap_INVALID_boundary_split`、`04_results_INVALID_boundary_split`（旧曲线/表/图）；`analyze.py` 只读新的 `03_results/gsfe`。
 * build_gsf：原点移到某 vdW 隙中点（124: 6.607 Å；215: 8.119 Å）→ 选胞内另一间隙（124: 13.214 Å；215: 16.239 Å）→
   z > z_gap 的**整层**原子笛卡尔平移 t·s（124: 14/21 原子；215: 18/27）→ c → c + t·s；输出已含 F F T。
 * **跨周期检查**（叠 3 周期逐原子；输出 `01_structures/GSF_cross_period_check.txt`）：**18/18 PASS**

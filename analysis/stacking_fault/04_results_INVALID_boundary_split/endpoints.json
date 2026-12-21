@@ -1,0 +1,18 @@
+{
+ "MnIn2Se4": {
+  "across_gap_SeSe_A": {
+   "R_t0": 3.8157,
+   "P_relaxed": 3.716,
+   "GSFE_correct_t1": 3.631,
+   "GSFE_se_overlap_t1": 3.1951
+  }
+ },
+ "Mn2In2Se5": {
+  "across_gap_SeSe_A": {
+   "R_t0": 3.7234,
+   "P_relaxed": 3.7447,
+   "GSFE_correct_t1": 3.5377,
+   "GSFE_se_overlap_t1": 3.106
+  }
+ }
+}

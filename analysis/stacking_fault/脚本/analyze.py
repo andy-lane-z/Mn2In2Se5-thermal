@@ -137,12 +137,7 @@ def main():
                                  'gamma_us_parabolic_mJ_m2': s['gamma_us_parabolic_mJ_m2'],
                                  'all_converged': s['all_converged'], 'n_points': s['n_points'],
                                  'gamma_t_by_t': {f'{k/8.0:.3f}': round(v, 2) for k, v in sorted(g.items())}}
-        rows_o2, g_o, pts_o = curve(mat, 'gsfe_se_overlap', a_R, status)
-        rows_o += rows_o2
-        if g_o:
-            e['gsfe_se_overlap'] = {'gamma_by_t': {f'{k/8.0:.3f}': round(v, 2) for k, v in sorted(g_o.items())},
-                                    'all_converged': all(pts_o[k]['conv'] for k in pts_o),
-                                    'n_points': len(g_o)}
+        # 旧方向 / 旧构型均作废 (INVALID_boundary_split), 不在此输出; 见 04_results_INVALID_boundary_split/
         c = chk.get(mat, {})
         ref = c.get('across_gap_SeSe_ref_A', {})
         ep_chk = {'across_gap_SeSe_A': {
@@ -170,8 +165,6 @@ def main():
         table.append(row)
     with open(OUT / 'gsfe_curve.csv', 'w', newline='') as fh:
         w = csv.DictWriter(fh, fieldnames=FIELDS); w.writeheader(); w.writerows(rows_c)
-    with open(OUT / 'gsfe_curve_se_overlap.csv', 'w', newline='') as fh:
-        w = csv.DictWriter(fh, fieldnames=FIELDS); w.writeheader(); w.writerows(rows_o)
     with open(OUT / 'table.csv', 'w', newline='') as fh:
         w = csv.DictWriter(fh, fieldnames=list(table[0].keys())); w.writeheader(); w.writerows(table)
     (OUT / 'task1_energies.json').write_text(json.dumps(energies, indent=1, ensure_ascii=False) + '\n')
@@ -194,7 +187,7 @@ def main():
         ax.legend(); ax.grid(alpha=0.3)
         fig.tight_layout(); fig.savefig(OUT / fname, dpi=200); plt.close(fig)
     plot(rows_c, 'gsfe_curves.png', 'GSFE along (2/3, 1/3, 0): R->P direction (PBE+U+D3, FM)')
-    plot(rows_o, 'gsfe_curves_se_overlap.png', 'Slip energy along (1/3, 2/3, 0): Se-Se overlap direction (NOT GSFE; reference only)')
+    # 旧方向/旧构型作废, 不再出图
     print('wrote 04_results/*')
     for r in table:
         print(r)
