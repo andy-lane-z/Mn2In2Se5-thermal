@@ -120,3 +120,6 @@ Submitted batch job 6275274
 Submitted batch job 6275275 
 12-21 08:58:55 === wait 215 rigid (6275130) for gate
 12-21 08:59:07 wait rigid 215: RUNNING      cu08  1:21:14 DAV=62
+12-21 09:01:33 wait rigid 215: RUNNING      cu08  1:23:39 DAV=64
+12-21 09:04:13 wait rigid 215: RUNNING      cu08  1:26:21 DAV=67
+12-21 09:06:30 wait rigid 215: RUNNING      cu08  1:28:39 DAV=68

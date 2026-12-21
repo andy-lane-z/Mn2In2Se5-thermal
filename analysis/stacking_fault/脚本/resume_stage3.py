@@ -69,17 +69,39 @@ def gate(m):
         ok = g <= 15.0
     return ok, dE, g
 
+def existing_dirs_jobs():
+    '''squeue 里属于本任务 gsfe 的 (目录 -> 作业号)'''
+    rc, out, _ = sh('squeue -u $USER -t R,PD -h -o "%.12i %.80Z"')
+    d = {}
+    for l in out.splitlines():
+        p = l.split(None, 1)
+        if len(p) == 2 and '/stacking_fault/gsfe/' in p[1]:
+            d[p[1].strip().split('/')[-1]] = p[0].strip()
+    return d
+
 def submit_mat(m):
     log(f'=== submit {m} t1..t8 (ISTART=1 from {m} t0 WAVECAR)')
     ids = []
+    queued = existing_dirs_jobs()
     for k in range(1, 9):
+        dname = f'{m}_t{k}'
+        # 防重复提交: 队列里已有该目录的作业, 或目录已有输出 -> 跳过
+        rc, have, _ = sh(f'cd ~/{REMOTE}/gsfe/{dname} 2>/dev/null && (grep -q "F=" OSZICAR 2>/dev/null || [ -s OUTCAR ]) && echo yes || echo no')
+        if dname in queued or have.strip() == 'yes':
+            log(f'  skip {dname}: already running/queued ({queued.get(dname, "?")}) or has output')
+            if dname in queued:
+                ids.append((m, k, queued[dname]))
+            continue
         src = ROOT / '02_VASP_inputs' / 'gsfe' / f'{m}_t{k}'
         subprocess.run(['rsync', '-az', '-e', 'ssh -o BatchMode=yes', str(src) + '/', f'{HOST}:{REMOTE}/gsfe/{m}_t{k}/'], check=True)
         rc, out, err = sh(f"cd ~/{REMOTE}/gsfe/{m}_t{k} && cp ../{m}_t0/WAVECAR WAVECAR && cp ../{m}_t0/POTCAR POTCAR && echo \"WAVECAR=$(ls -la WAVECAR | awk '{{print $5}}') $(grep -E '^ISTART' INCAR)\" && rm -f OUTCAR OSZICAR CONTCAR vasp.out queue.out queue-*.err && sbatch submit.sh")
         mobj = re.search(r'Submitted batch job (\d+)', out)
         log(f'  submit {m}_t{k}: {out} {err}')
         if not mobj: die(f'sbatch failed {m}_t{k}')
-        ids.append((m, k, mobj.group(1)))
+        jid = mobj.group(1)
+        rc2, q, _ = sh(f"squeue -j {jid} -h -o '%i %j %Z'")
+        log(f'  JOBMAP t={k} job={jid} dir=$HOME/{REMOTE}/gsfe/{dname} squeue="{q.strip()}"')
+        ids.append((m, k, jid))
     return ids
 
 jobs = []

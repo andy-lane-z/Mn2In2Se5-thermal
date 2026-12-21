@@ -91,6 +91,23 @@
 * **124 自洽检查**：弛豫后的 γ(0.125) 应 **≤ 4.80 mJ/m²**（刚性值；`analyze.py` 判据 `relaxed_le_rigid`，容差 0.2 mJ/m²）；不满足会在 `table.csv`/`consistency.json` 标 False 并报告。
 * 215 慢就让它跑，不改混合参数（AMIX 0.2/BMIX 0.0001）。
 
+## 0.6 作业号 → 目录 核对（jzzn 01:13，`squeue -o "%i %j %Z"`）
+
+| 124 的 t | 作业号 | 工作目录（`~/work/stacking_fault/` 下）| 01:13 状态 |
+|---|---:|---|---|
+| t1 | 6275267 | `gsfe/MnIn2Se4_t1` | RUNNING（01:03 起）|
+| t2 | 6275268 | `gsfe/MnIn2Se4_t2` | RUNNING |
+| t3 | 6275269 | `gsfe/MnIn2Se4_t3` | RUNNING |
+| t4 | 6275270 | `gsfe/MnIn2Se4_t4` | PD（Priority，未开始）|
+| t5 | 6275271 | `gsfe/MnIn2Se4_t5` | PD |
+| t6 | 6275272 | `gsfe/MnIn2Se4_t6` | PD |
+| t7 | 6275274 | `gsfe/MnIn2Se4_t7` | PD |
+| t8 | 6275275 | `gsfe/MnIn2Se4_t8` | PD |
+
+* **每个目录只对应一个作业** ✓（8 个作业 ↔ 8 个目录，一一对应；无重复提交，无需 scancel/清目录）。
+* 此前报告把 6275267–6275275 直接当 t1–t8 是编号笔误：实际 **t7 = 6275274**；**6275273 属另一条工作线的 `nep-sp` 作业**（`work/al-cages/active_learning/step1_calibration`），不属本任务。
+* 以后由脚本在 sbatch 后立刻记 `JOBMAP t=<k> job=<id> dir=<绝对路径>`（并用 `squeue -o '%i %j %Z'` 回核）进 `run_log.txt`，不再手工整理；同时 `submit_mat` 加了防重复提交守卫（目录已有输出/队列里已有该目录作业则跳过）。
+
 ## 1. 任务一：ΔE(P−R)（jzzn，已完成）
 
 | 量 | MnIn₂Se₄ | Mn₂In₂Se₅ |
