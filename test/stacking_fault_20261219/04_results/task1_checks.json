@@ -21,45 +21,45 @@
   "NELECT": 63.0
  },
  "gsfe/MnIn2Se4_t0": {
-  "max_force_eV_A": null,
-  "external_pressure_kB": null,
-  "elapsed_s": null,
-  "reached_required_accuracy": false,
+  "max_force_eV_A": 0.01216,
+  "external_pressure_kB": -0.1,
+  "elapsed_s": 1056.475,
+  "reached_required_accuracy": true,
   "NELECT": 189.0
  },
  "gsfe/MnIn2Se4_t1": {
-  "max_force_eV_A": null,
-  "external_pressure_kB": null,
-  "elapsed_s": null,
-  "reached_required_accuracy": false,
+  "max_force_eV_A": 0.821539,
+  "external_pressure_kB": 0.58,
+  "elapsed_s": 5836.345,
+  "reached_required_accuracy": true,
   "NELECT": 189.0
  },
  "gsfe/MnIn2Se4_t2": {
-  "max_force_eV_A": null,
-  "external_pressure_kB": null,
-  "elapsed_s": null,
-  "reached_required_accuracy": false,
+  "max_force_eV_A": 1.24277,
+  "external_pressure_kB": 2.46,
+  "elapsed_s": 9099.952,
+  "reached_required_accuracy": true,
   "NELECT": 189.0
  },
  "gsfe/MnIn2Se4_t3": {
-  "max_force_eV_A": null,
-  "external_pressure_kB": null,
-  "elapsed_s": null,
-  "reached_required_accuracy": false,
+  "max_force_eV_A": 1.15205,
+  "external_pressure_kB": 5.24,
+  "elapsed_s": 17715.489,
+  "reached_required_accuracy": true,
   "NELECT": 189.0
  },
  "gsfe/MnIn2Se4_t4": {
-  "max_force_eV_A": null,
-  "external_pressure_kB": null,
-  "elapsed_s": null,
-  "reached_required_accuracy": false,
+  "max_force_eV_A": 0.952334,
+  "external_pressure_kB": 7.68,
+  "elapsed_s": 24097.7,
+  "reached_required_accuracy": true,
   "NELECT": 189.0
  },
  "gsfe/MnIn2Se4_t5": {
-  "max_force_eV_A": null,
-  "external_pressure_kB": null,
-  "elapsed_s": null,
-  "reached_required_accuracy": false,
+  "max_force_eV_A": 0.718429,
+  "external_pressure_kB": 9.65,
+  "elapsed_s": 25644.192,
+  "reached_required_accuracy": true,
   "NELECT": 189.0
  },
  "task1/Mn2In2Se5_R_static": {
@@ -104,6 +104,13 @@
   "reached_required_accuracy": true,
   "NELECT": 246.0
  },
+ "gsfe/Mn2In2Se5_t3": {
+  "max_force_eV_A": null,
+  "external_pressure_kB": null,
+  "elapsed_s": null,
+  "reached_required_accuracy": false,
+  "NELECT": 246.0
+ },
  "gsfe/Mn2In2Se5_t4": {
   "max_force_eV_A": 0.399971,
   "external_pressure_kB": 7.42,
@@ -119,6 +126,13 @@
   "NELECT": 246.0
  },
  "gsfe/Mn2In2Se5_t6": {
+  "max_force_eV_A": 0.286699,
+  "external_pressure_kB": 11.26,
+  "elapsed_s": null,
+  "reached_required_accuracy": false,
+  "NELECT": 246.0
+ },
+ "gsfe/Mn2In2Se5_t7": {
   "max_force_eV_A": null,
   "external_pressure_kB": null,
   "elapsed_s": null,
@@ -126,8 +140,8 @@
   "NELECT": 246.0
  },
  "gsfe/Mn2In2Se5_t8": {
-  "max_force_eV_A": null,
-  "external_pressure_kB": null,
+  "max_force_eV_A": 0.810844,
+  "external_pressure_kB": 15.02,
   "elapsed_s": null,
   "reached_required_accuracy": false,
   "NELECT": 246.0
