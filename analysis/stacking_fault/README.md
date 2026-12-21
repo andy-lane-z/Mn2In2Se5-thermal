@@ -72,6 +72,16 @@
 * **analyze 检查每点 SCF**：最后离子步 DAV < NELM 且 `reached required accuracy` → `gsfe_curve.csv` 新增列 `scf_dav_last` / `scf_ok`；
   `scf_ok=false` 的点**不计入 γ_us / γ(1)**，并在 `table.csv` 的 `scf_invalid_t` 列出。
 
+## 0.4 验收进展（2026-12-22 00:45 jzzn 时间）
+
+* 新 t0 两个都收敛（`reached required accuracy`，末离子步 DAV = 10 / 11 < NELM=300）：
+  - MnIn₂Se₄：E0 = **−98.016064 eV**（与参考差 **0.00 meV** ✓ ≤3 meV）
+  - Mn₂In₂Se₅：E0 = **−136.60281 eV**（记录；比旧默认混合批 −136.60661 高 3.8 meV，与 124 的 INCAR 差 3.5 meV 同量级）
+* 刚性 t=0.125（从 t0 CONTCAR 重建、check_gsf 对 CONTCAR PASS）：
+  - MnIn₂Se₄：E0 = −98.011757 → **ΔE = +4.307 meV/胞 → γ = 4.80 mJ/m²**（门禁 4–8 meV ✓；FC2 谐波 5.4 meV / 6.0 mJ/m² ✓）
+  - Mn₂In₂Se₅：刚性单点 6275130 仍在跑（1:00 h / DAV 46，线性混合慢）→ 流水线 rigid 等待 60 min 超时停下（**不是门禁失败**）；已用 `脚本/resume_stage3.py` 继续等。
+* 门禁通过后自动提交 t1..t8（16 个，`ISTART=1` from t0 WAVECAR）→ 等收敛 → pull + analyze。
+
 ## 1. 任务一：ΔE(P−R)（jzzn，已完成）
 
 | 量 | MnIn₂Se₄ | Mn₂In₂Se₅ |

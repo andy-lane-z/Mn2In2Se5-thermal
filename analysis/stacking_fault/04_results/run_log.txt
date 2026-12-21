@@ -60,3 +60,35 @@
 12-21 06:34 === 验收补充: 124 t0 通过 (E0=-98.016064, 6 dp = 旧值); 已确认移过原点: first Mn z=0.833333 (R_hex 0.0), 平移 c/6=6.60704 A; 215 t0 不杀不改混合 (DAV approx -127.2595 vs 旧 -127.2621, 差 2.4 meV); Stage0 等待到 jzzn 03:00 + NELM 门禁 (last-step DAV<300); Stage3 16 点 ISTART=1 from t0 WAVECAR; analyze 加 scf_dav_last/scf_ok 列
 12-21 06:36:43 === Stage 0: wait new t0 (deadline jzzn 03:00; idle detection: squeue + status)
 12-21 06:36:57 STOP: jzzn 03:00 deadline reached waiting t0: {'gsfe/Mn2In2Se5_t0': 0, 'gsfe/MnIn2Se4_t0': 1}
+12-21 06:42:26 === Stage 0: wait new t0 (deadline jzzn 03:00; idle detection: squeue + status)
+12-21 06:42:30   Stage 0 deadline = now + 252 min (jzzn 03:00)
+12-21 06:42:41 wait: MnIn2Se4_t0 DAV=43 F=2 | Mn2In2Se5_t0 DAV=133 F=0
+12-21 06:44:59 wait: MnIn2Se4_t0 DAV=43 F=2 | Mn2In2Se5_t0 DAV=135 F=0
+12-21 06:47:17 wait: MnIn2Se4_t0 DAV=43 F=2 | Mn2In2Se5_t0 DAV=137 F=0
+12-21 06:49:48 wait: MnIn2Se4_t0 DAV=43 F=2 | Mn2In2Se5_t0 DAV=139 F=0
+12-21 06:52:18 wait: MnIn2Se4_t0 DAV=43 F=2 | Mn2In2Se5_t0 DAV=140 F=1
+12-21 06:54:39 wait: MnIn2Se4_t0 DAV=43 F=2 | Mn2In2Se5_t0 DAV=141 F=1
+12-21 06:56:57 wait: MnIn2Se4_t0 DAV=43 F=2 | Mn2In2Se5_t0 DAV=143 F=1
+12-21 06:59:17 wait: MnIn2Se4_t0 DAV=43 F=2 | Mn2In2Se5_t0 DAV=145 F=1
+12-21 07:01:39 wait: MnIn2Se4_t0 DAV=43 F=2 | Mn2In2Se5_t0 DAV=147 F=1
+12-21 07:04:03 wait: MnIn2Se4_t0 DAV=43 F=2 | Mn2In2Se5_t0 DAV=149 F=1
+12-21 07:06:19 t0 both converged
+12-21 07:06:19 Stage 1: E0(MnIn2Se4)=-98.016064, E0(Mn2In2Se5)=-136.60281, ref=-98.016064
+12-21 07:06:22   t0 MnIn2Se4: last-ionic-step DAV = 10 (NELM=300); converged flag = 1
+12-21 07:06:31   t0 Mn2In2Se5: last-ionic-step DAV = 11 (NELM=300); converged flag = 1
+12-21 07:06:31   E0(124) - (-98.016064) = +0.00 meV (门禁 |x|<=3 meV)
+12-21 07:06:31 Stage 1 PASS
+12-21 07:06:31 === Stage 2: rigid t=0.125 from t0 CONTCAR
+12-21 07:06:31   build: rigid t=0.1250: z_gap=26.4282 A, shifted_atoms=7/21, |t*s|=0.2940 A -> /home/wangchao/repo_thermal/analysis/stacking_fault/02_VASP_inputs/gsfe_accept/MnIn2Se4_t1_rigid/POSCAR
+12-21 07:06:31   check vs CONTCAR: [gsfe_accept/MnIn2Se4_t1_rigid] t*s=0.2940 A: PASS ; 3 jumps, each 0.294 A at dZ~3.004 A (vdW gap) OK ; t=1 across-gap Se-Se = 3.735 A (staggered OK)
+12-21 07:06:37   submit rigid MnIn2Se4: 1082723040
+Submitted batch job 6275048 
+12-21 07:37:31   rigid E0(MnIn2Se4) = -98.011757
+12-21 07:37:31   rigid dE(MnIn2Se4) = 4.307 meV/cell  -> gamma = 4.80 mJ/m2
+12-21 07:37:31   build: rigid t=0.1250: z_gap=32.4772 A, shifted_atoms=9/27, |t*s|=0.2908 A -> /home/wangchao/repo_thermal/analysis/stacking_fault/02_VASP_inputs/gsfe_accept/Mn2In2Se5_t1_rigid/POSCAR
+12-21 07:37:31   check vs CONTCAR: [gsfe_accept/Mn2In2Se5_t1_rigid] t*s=0.2908 A: PASS ; 3 jumps, each 0.291 A at dZ~2.907 A (vdW gap) OK ; t=1 across-gap Se-Se = 3.643 A (staggered OK)
+12-21 07:37:38   submit rigid Mn2In2Se5: 1743251328
+Submitted batch job 6275130 
+12-21 08:37:53 STOP: rigid timeout Mn2In2Se5
+12-21 08:38:44 === resume: wait rigid Mn2In2Se5 (6275130)
+12-21 08:38:51 wait rigid 215: 6275130   RUNNING      cu08  1:01:00 DAV=46
