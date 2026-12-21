@@ -110,7 +110,7 @@ def main():
     status = read_status()
     chk_path = ROOT / '01_structures' / '结构检查.json'
     chk = json.load(open(chk_path, encoding='utf-8')) if chk_path.exists() else {}
-    table = []; energies = {}; endpoints = {}; rows_c = []; rows_o = []
+    table = []; energies = {}; endpoints = {}; consistencies = {}; rows_c = []; rows_o = []
     for mat in MATS:
         er = read_oszicar(RES / 'task1' / f'{mat}_R_static' / 'OSZICAR')
         ep = read_oszicar(RES / 'task1' / f'{mat}_P_static' / 'OSZICAR')
@@ -151,6 +151,26 @@ def main():
                            'ratio_gamma_t1_over_dE_A': s['gamma_t1_mJ_m2'] / dEA,
                            'gate_ratio_le_2': bool(s['gamma_t1_mJ_m2'] <= 2.0 * dEA)})
         endpoints[mat] = ep_chk
+        # ---------- 自洽检查: 刚性 t=0.125 单点 (gsfe_accept) vs z 弛豫后的 γ(0.125); 磁矩应 = 15/30 uB
+        nup = 15 if mat == 'MnIn2Se4' else 30
+        e_rig = read_oszicar(RES / 'gsfe_accept' / f'{mat}_t1_rigid' / 'OSZICAR')
+        consist = {'nupdown': nup, 'mag_expected_uB': nup}
+        g_relax = g.get(1) if g else None
+        g_rig = None
+        if pts and 0 in pts and e_rig is not None:
+            g_rig = gamma_mJ_m2(e_rig[0] - pts[0]['E0'], area_A2(a_R))
+        if g_relax is not None:
+            consist['gamma_t0.125_relaxed_mJ_m2'] = round(g_relax, 2)
+        if g_rig is not None:
+            consist['gamma_t0.125_rigid_mJ_m2'] = round(g_rig, 2)
+        if g_relax is not None and g_rig is not None:
+            consist['relaxed_le_rigid'] = bool(g_relax <= g_rig + 0.5)
+            consist['relaxed_minus_rigid_mJ_m2'] = round(g_relax - g_rig, 2)
+        mags = [pts[k]['mag'] for k in pts if pts.get(k) and pts[k].get('mag') is not None]
+        if mags:
+            consist['mag_range_uB'] = [round(min(mags), 3), round(max(mags), 3)]
+            consist['mag_ok'] = bool(all(abs(m - nup) <= 0.2 for m in mags))
+        consistencies[mat] = consist
         row = {'material': mat,
                'dE_P_minus_R_meV_per_layer': (f"{e['dE_P_minus_R_meV_per_layer']:.2f}" if 'dE_P_minus_R_meV_per_layer' in e else ''),
                'dE_P_minus_R_over_A_mJ_m2': (f"{e['dE_P_minus_R_mJ_per_m2']:.1f}" if 'dE_P_minus_R_mJ_per_m2' in e else ''),
@@ -161,6 +181,10 @@ def main():
                'gamma_t1_over_dE_A': (f"{ep_chk['ratio_gamma_t1_over_dE_A']:.2f}" if 'ratio_gamma_t1_over_dE_A' in ep_chk else ''),
                'SeSe_P_relaxed_A': ep_chk['across_gap_SeSe_A']['P_relaxed'],
                'SeSe_t1_correct_A': ep_chk['across_gap_SeSe_A']['GSFE_correct_t1'],
+               'gamma_t0.125_rigid_mJ_m2': (f"{consist['gamma_t0.125_rigid_mJ_m2']:.2f}" if 'gamma_t0.125_rigid_mJ_m2' in consist else ''),
+               'gamma_t0.125_relaxed_mJ_m2': (f"{consist['gamma_t0.125_relaxed_mJ_m2']:.2f}" if 'gamma_t0.125_relaxed_mJ_m2' in consist else ''),
+               'relaxed_le_rigid': (str(consist['relaxed_le_rigid']) if 'relaxed_le_rigid' in consist else ''),
+               'mag_ok': (str(consist['mag_ok']) if 'mag_ok' in consist else ''),
                'a_R_A': f'{a_R:.4f}', 'area_m2': f'{area_A2(a_R) * ANG2:.4e}'}
         table.append(row)
     with open(OUT / 'gsfe_curve.csv', 'w', newline='') as fh:
@@ -169,6 +193,7 @@ def main():
         w = csv.DictWriter(fh, fieldnames=list(table[0].keys())); w.writeheader(); w.writerows(table)
     (OUT / 'task1_energies.json').write_text(json.dumps(energies, indent=1, ensure_ascii=False) + '\n')
     (OUT / 'endpoints.json').write_text(json.dumps(endpoints, indent=1, ensure_ascii=False) + '\n')
+    (OUT / 'consistency.json').write_text(json.dumps(consistencies, indent=1, ensure_ascii=False) + '\n')
     def plot(rows, fname, title):
         fig, ax = plt.subplots(figsize=(7.2, 4.8))
         for mat, c in zip(MATS, ('C0', 'C3')):
