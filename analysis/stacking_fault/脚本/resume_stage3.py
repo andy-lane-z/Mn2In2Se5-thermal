@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
-'''续跑: 等 215 刚性 t=0.125 完成 -> 验刚性门禁 -> 提交 t1..t8 (16, ISTART=1 from t0 WAVECAR) -> 等收敛 -> pull + analyze.
-(等价于 run_acceptance_and_gsf.py 的 Stage 2 门禁起 + Stage 3/4; 124 的刚性已 PASS: dE=4.307 meV, gamma=4.80 mJ/m2)
+'''按材料分别走 (用户 2026-12-22 指示):
+  - 124 刚性门禁已通过 (ΔE=4.307 meV/胞, γ=4.80) -> 立即提交 124 的 t1..t8 (8 个, ISTART=1 from 124 t0 WAVECAR);
+  - 215 等刚性单点 6275130 完成 -> 门禁 (γ <= 15 mJ/m2) -> 通过才提交 215 的 t1..t8 (8 个);
+  - 等 16 个全部收敛 -> pull + analyze (含 scf_ok、刚性 vs 弛豫 γ(0.125) 自洽、磁矩)。
 '''
 import subprocess, time, re, sys
 from pathlib import Path
@@ -54,49 +56,22 @@ def gamma_mJ(dE, mat):
 def die(msg, code=2):
     log('STOP: ' + msg); sys.exit(code)
 
-# ---- wait 215 rigid (job 6275130) done & pull
-log('=== resume: wait rigid Mn2In2Se5 (6275130)')
-t0 = time.time()
-while time.time() - t0 < 3 * 3600:
-    pull()
-    er215 = osz(ROOT / '03_results' / 'gsfe_accept' / 'Mn2In2Se5_t1_rigid' / 'OSZICAR')
-    if er215 is not None:
-        log(f'215 rigid done: E0={er215}'); break
-    rc, out, _ = sh("squeue -j 6275130 -h -o '%.10i %.9T %.9R %.8M'")
-    if not out.strip():
-        # job gone; pull once more
-        time.sleep(20); pull()
-        er215 = osz(ROOT / '03_results' / 'gsfe_accept' / 'Mn2In2Se5_t1_rigid' / 'OSZICAR')
-        if er215 is None:
-            die('215 rigid job ended without OSZICAR result')
-        log(f'215 rigid done: E0={er215}'); break
-    rc2, nv, _ = sh('cd ~/' + REMOTE + '/gsfe_accept/Mn2In2Se5_t1_rigid && grep -c "DAV:" vasp.out 2>/dev/null')
-    log(f'wait rigid 215: {out.strip()} DAV={nv.strip()}')
-    time.sleep(120)
-else:
-    die('timeout waiting 215 rigid (3 h)')
-
-# ---- rigid gate
-e0 = {m: osz(ROOT / '03_results' / 'gsfe' / f'{m}_t0' / 'OSZICAR') for m in MATS}
-log(f'=== rigid gate: e0={e0}')
-for m in MATS:
+def gate(m):
+    '''刚性门禁 (按材料): 返回 (ok, dE, gamma); 缺数据返回 (None, None, None)'''
+    e0 = osz(ROOT / '03_results' / 'gsfe' / f'{m}_t0' / 'OSZICAR')
     er = osz(ROOT / '03_results' / 'gsfe_accept' / f'{m}_t1_rigid' / 'OSZICAR')
-    if e0[m] is None or er is None:
-        die(f'missing energy for rigid gate {m}: e0={e0[m]} erig={er}')
-    dE = er - e0[m]; g = gamma_mJ(dE, m)
-    log(f'  rigid {m}: E0={er:.6f} dE={dE*1000:.3f} meV/cell gamma={g:.2f} mJ/m2')
+    if e0 is None or er is None:
+        return None, None, None
+    dE = er - e0; g = gamma_mJ(dE, m)
     if m == 'MnIn2Se4':
-        if not (0.004 <= dE <= 0.008):
-            die(f'rigid dE(124)={dE*1000:.2f} meV not in [4,8]')
+        ok = 0.004 <= dE <= 0.008
     else:
-        if not (g <= 15.0):
-            die(f'rigid gamma(215)={g:.2f} mJ/m2 > 15')
-log('rigid gate PASS')
+        ok = g <= 15.0
+    return ok, dE, g
 
-# ---- Stage 3: submit t1..t8 (16) with t0 WAVECAR
-log('=== submit t1..t8 (16, ISTART=1 from t0 WAVECAR)')
-jobs = []
-for m in MATS:
+def submit_mat(m):
+    log(f'=== submit {m} t1..t8 (ISTART=1 from {m} t0 WAVECAR)')
+    ids = []
     for k in range(1, 9):
         src = ROOT / '02_VASP_inputs' / 'gsfe' / f'{m}_t{k}'
         subprocess.run(['rsync', '-az', '-e', 'ssh -o BatchMode=yes', str(src) + '/', f'{HOST}:{REMOTE}/gsfe/{m}_t{k}/'], check=True)
@@ -104,33 +79,81 @@ for m in MATS:
         mobj = re.search(r'Submitted batch job (\d+)', out)
         log(f'  submit {m}_t{k}: {out} {err}')
         if not mobj: die(f'sbatch failed {m}_t{k}')
-        jobs.append((m, k, mobj.group(1)))
-log(f'submitted {len(jobs)} jobs')
+        ids.append((m, k, mobj.group(1)))
+    return ids
 
-# ---- wait all converged
+jobs = []
+# ---------- 124: gate 已过, 立即提交
+pull()
+ok, dE, g = gate('MnIn2Se4')
+log(f'=== 124 rigid gate: ok={ok} dE={None if dE is None else round(dE*1000,3)} meV/cell gamma={None if g is None else round(g,2)} mJ/m2')
+if not ok:
+    die(f'124 rigid gate not satisfied: dE={dE}, gamma={g}')
+pull()
+st = status()
+if all(st.get(f'gsfe/MnIn2Se4_t{k}') == 1 for k in range(1, 9)):
+    log('124 t1..t8 already converged; skip submit')
+else:
+    jobs += submit_mat('MnIn2Se4')
+
+# ---------- 215: 等刚性 6275130 -> gate -> 提交
+log('=== wait 215 rigid (6275130) for gate')
+t0 = time.time()
+while True:
+    pull()
+    ok, dE, g = gate('Mn2In2Se5')
+    if ok is not None:
+        log(f'215 rigid gate: ok={ok} dE={round(dE*1000,3)} meV/cell gamma={round(g,2)} mJ/m2')
+        if not ok:
+            die(f'215 rigid gate FAIL: gamma={g:.2f} > 15 mJ/m2')
+        break
+    if time.time() - t0 > 3 * 3600:
+        die('timeout waiting 215 rigid (3 h)')
+    rc, out, _ = sh("squeue -j 6275130 -h -o '%.9T %.9R %.8M'")
+    rc2, nv, _ = sh('cd ~/' + REMOTE + '/gsfe_accept/Mn2In2Se5_t1_rigid && grep -c "DAV:" vasp.out 2>/dev/null')
+    log(f'wait rigid 215: {out.strip() or "(job gone)"} DAV={nv.strip()}')
+    if not out.strip():
+        time.sleep(20); pull()
+        ok, dE, g = gate('Mn2In2Se5')
+        if ok is None:
+            die('215 rigid job ended without result')
+        log(f'215 rigid gate: ok={ok} dE={round(dE*1000,3)} meV/cell gamma={round(g,2)} mJ/m2')
+        if not ok: die(f'215 rigid gate FAIL: gamma={g:.2f} > 15')
+        break
+    time.sleep(120)
+pull()
+st = status()
+if all(st.get(f'gsfe/Mn2In2Se5_t{k}') == 1 for k in range(1, 9)):
+    log('215 t1..t8 already converged; skip submit')
+else:
+    jobs += submit_mat('Mn2In2Se5')
+
+# ---------- 等全部收敛
+log(f'=== wait all full-path points ({len(jobs)} submitted this run)')
 t0 = time.time(); lastlog = 0
-while time.time() - t0 < 7 * 3600:
+allwant = [(m, k) for m in MATS for k in range(1, 9)]
+while time.time() - t0 < 8 * 3600:
     st = status()
-    nconv = sum(1 for m, k, _ in jobs if st.get(f'gsfe/{m}_t{k}') == 1)
+    nconv = sum(1 for m, k in allwant if st.get(f'gsfe/{m}_t{k}') == 1)
     rn = running_names()
-    nr = sum(1 for m, k, _ in jobs if f'{m}_gsfe_t{k}' in rn)
+    nr = sum(1 for m, k in allwant if f'{m}_gsfe_t{k}' in rn)
     if time.time() - lastlog > 300:
-        log(f'  progress: converged {nconv}/{len(jobs)}, running {nr}')
+        log(f'  progress: converged {nconv}/{len(allwant)}, running {nr}')
         lastlog = time.time()
-    if nconv == len(jobs):
+    if nconv == len(allwant):
         log('all 16 converged'); break
-    if nr == 0 and nconv < len(jobs):
+    if nr == 0 and nconv < len(allwant):
         time.sleep(120)
-        st = status(); nconv = sum(1 for m, k, _ in jobs if st.get(f'gsfe/{m}_t{k}') == 1)
-        if nconv == len(jobs): break
-        die(f'no running jobs but only {nconv}/{len(jobs)} converged')
+        st = status(); nconv = sum(1 for m, k in allwant if st.get(f'gsfe/{m}_t{k}') == 1)
+        if nconv == len(allwant): break
+        die(f'no running jobs but only {nconv}/{len(allwant)} converged')
     time.sleep(120)
 else:
-    die('timeout waiting 16 points (7 h)')
+    die('timeout waiting 16 points (8 h)')
 
-# ---- Stage 4
+# ---------- Stage 4
 log('=== pull + analyze')
 pull()
 r = subprocess.run([PY, str(ROOT / '脚本' / 'analyze.py')], capture_output=True, text=True)
 log(r.stdout + r.stderr)
-log('=== RESUME PIPELINE DONE ===')
+log('=== RESUME2 PIPELINE DONE ===')

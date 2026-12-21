@@ -92,3 +92,31 @@ Submitted batch job 6275130
 12-21 08:37:53 STOP: rigid timeout Mn2In2Se5
 12-21 08:38:44 === resume: wait rigid Mn2In2Se5 (6275130)
 12-21 08:38:51 wait rigid 215: 6275130   RUNNING      cu08  1:01:00 DAV=46
+12-21 08:41:08 wait rigid 215: 6275130   RUNNING      cu08  1:03:17 DAV=48
+12-21 08:43:26 wait rigid 215: 6275130   RUNNING      cu08  1:05:35 DAV=50
+12-21 08:45:45 wait rigid 215: 6275130   RUNNING      cu08  1:07:53 DAV=52
+12-21 08:48:05 wait rigid 215: 6275130   RUNNING      cu08  1:10:12 DAV=54
+12-21 08:50:24 wait rigid 215: 6275130   RUNNING      cu08  1:12:30 DAV=56
+12-21 08:52:41 wait rigid 215: 6275130   RUNNING      cu08  1:14:48 DAV=57
+12-21 08:55:01 wait rigid 215: 6275130   RUNNING      cu08  1:17:07 DAV=59
+12-21 08:57:21 wait rigid 215: 6275130   RUNNING      cu08  1:19:28 DAV=61
+12-21 08:57:59 === 124 rigid gate: ok=True dE=4.307 meV/cell gamma=4.8 mJ/m2
+12-21 08:58:07 === submit MnIn2Se4 t1..t8 (ISTART=1 from MnIn2Se4 t0 WAVECAR)
+12-21 08:58:12   submit MnIn2Se4_t1: WAVECAR=1082723040 ISTART = 1
+Submitted batch job 6275267 
+12-21 08:58:17   submit MnIn2Se4_t2: WAVECAR=1082723040 ISTART = 1
+Submitted batch job 6275268 
+12-21 08:58:22   submit MnIn2Se4_t3: WAVECAR=1082723040 ISTART = 1
+Submitted batch job 6275269 
+12-21 08:58:27   submit MnIn2Se4_t4: WAVECAR=1082723040 ISTART = 1
+Submitted batch job 6275270 
+12-21 08:58:34   submit MnIn2Se4_t5: WAVECAR=1082723040 ISTART = 1
+Submitted batch job 6275271 
+12-21 08:58:39   submit MnIn2Se4_t6: WAVECAR=1082723040 ISTART = 1
+Submitted batch job 6275272 
+12-21 08:58:50   submit MnIn2Se4_t7: WAVECAR=1082723040 ISTART = 1
+Submitted batch job 6275274 
+12-21 08:58:55   submit MnIn2Se4_t8: WAVECAR=1082723040 ISTART = 1
+Submitted batch job 6275275 
+12-21 08:58:55 === wait 215 rigid (6275130) for gate
+12-21 08:59:07 wait rigid 215: RUNNING      cu08  1:21:14 DAV=62

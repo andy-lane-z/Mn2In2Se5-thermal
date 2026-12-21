@@ -190,7 +190,7 @@ def main():
         if g_rig is not None:
             consist['gamma_t0.125_rigid_mJ_m2'] = round(g_rig, 2)
         if g_relax is not None and g_rig is not None:
-            consist['relaxed_le_rigid'] = bool(g_relax <= g_rig + 0.5)
+            consist['relaxed_le_rigid'] = bool(g_relax <= g_rig + 0.2)  # 数值容差 0.2 mJ/m2; 用户要求: 弛豫 γ(0.125) <= 刚性值 (124: 4.80)
             consist['relaxed_minus_rigid_mJ_m2'] = round(g_relax - g_rig, 2)
         mags = [pts[k]['mag'] for k in pts if pts.get(k) and pts[k].get('mag') is not None]
         if mags:
