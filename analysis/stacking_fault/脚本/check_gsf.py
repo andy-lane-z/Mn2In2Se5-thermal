@@ -112,17 +112,16 @@ def check(p0, p, quiet=False):
                 ok = False; msgs.append(f'jump at dZ={x["dZ"]:.3f} is NOT the vdW gap (expect ~{vdw_expect:.3f}) ({x["sp"]})')
         if ok:
             msgs.append(f'{len(jumps)} jumps, each {full:.3f} A at dZ~{vdw_expect:.3f} A (vdW gap) OK')
-    # t=1: 跨隙最近 Se-Se
+    # 跨隙最近 Se-Se: 对 3 个 vdW 隙各算, 取最小的那个 (2026-12-22 与 analyze.py 一致;
+    #   原来按"最大 z 隙"选 -> 弛豫后三隙宽几乎相等时会选到无层错的隙, 对 CONTCAR 报出 3.816 假值)
     sese = None
-    if abs(full / max(1e-9, float(np.linalg.norm((2/3)*C0[0]+(1/3)*C0[1])))) - 1.0 < 1e-6:
-        # find boundary Se planes (largest gap) in t config
-        zt = rt[:, 2] % az
-        order = np.argsort(zt); zz = zt[order]
-        gaps = np.diff(np.r_[zz, zz[0] + az])
-        k = int(np.argmax(gaps))
-        ztop = zz[k]; zbot = zz[(k + 1) % len(zz)]
-        A = [i for i in range(n) if sp[i] == 'Se' and abs(zt[i] - ztop) < 1e-3]
-        B = [i for i in range(n) if sp[i] == 'Se' and abs(zt[i] - zbot) < 1e-3]
+    _zt = rt[:, 2] % az
+    _zz = np.sort(_zt); _gg = np.diff(np.r_[_zz, _zz[0] + az])
+    per_gap = []
+    for kk in np.argsort(_gg)[-3:]:
+        ztop = _zz[kk]; zbot = _zz[(kk + 1) % len(_zz)]
+        A = [i for i in range(n) if sp[i] == 'Se' and min(abs(_zt[i] - ztop), az - abs(_zt[i] - ztop)) < 1.0]
+        B = [i for i in range(n) if sp[i] == 'Se' and min(abs(_zt[i] - zbot), az - abs(_zt[i] - zbot)) < 1.0]
         best = 99.0
         for i in A:
             for j in B:
@@ -131,11 +130,18 @@ def check(p0, p, quiet=False):
                         for n3 in (-1, 0, 1):
                             dv = (rt[j] + np.array([n1, n2, n3]) @ C - rt[i])
                             best = min(best, float(np.linalg.norm(dv)))
-        sese = best
+        per_gap.append((float(_gg[kk]), best))
+    per_gap = [pg for pg in per_gap if pg[1] < 90]
+    per_gap.sort(key=lambda pg: pg[1])
+    sese = per_gap[0][1] if per_gap else None
+    _tm1 = abs(full / max(1e-9, float(np.linalg.norm((2/3)*C0[0]+(1/3)*C0[1]))) - 1.0) < 1e-6  # 判 t=1 (2026-12-22 修: 原写法 abs(x)-1 对 t<1 恒 True)
+    if _tm1:
         if not (3.4 <= sese <= 4.0):
             ok = False; msgs.append(f't=1 across-gap Se-Se = {sese:.3f} A (expect staggered 3.6-3.8, NOT ~3.0 overlap)')
         else:
             msgs.append(f't=1 across-gap Se-Se = {sese:.3f} A (staggered OK)')
+    else:
+        msgs.append('3 vdW gaps Se-Se (min is the fault gap): ' + ', '.join(f'{g[1]:.3f}(dz {g[0]:.3f})' for g in per_gap))
     if not quiet or not ok:
         print(f'[{Path(p).parent.parent.name}/{Path(p).parent.name}] t*s={full:.4f} A: ' + ('PASS' if ok else 'FAIL'))
         for m in msgs: print('   ', m)

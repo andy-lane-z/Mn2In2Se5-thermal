@@ -284,3 +284,5 @@ Submitted batch job 6275584
 12-21 14:20:22 === crash fallback submit done
 12-21 14:20:26   t2_wave: RUNNING      cu38    15:34 DAV=20 F=0
 12-21 14:22:02   progress: converged 6/16, running 9
+12-21 14:22:43   t2_wave: RUNNING      cu38    17:50 DAV=24 F=0
+12-21 14:25:02   t2_wave: RUNNING      cu38    20:07 DAV=27 F=0
