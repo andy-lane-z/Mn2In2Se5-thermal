@@ -62,12 +62,14 @@ def area(mat):
 def gamma_mJ(dE, mat):
     return dE * EV / (area(mat) * 1e-20) * 1000.0
 
-def jzzn_hm():
+def seconds_to_jzzn_deadline(dl_hhmm=300):
+    '''距下一个 jzzn 03:00 的秒数 (留 1 分钟余量)'''
     rc, out, _ = sh('date +%H%M')
-    try:
-        return int(out.strip()[:4])
-    except Exception:
-        return 0
+    hm = int(out.strip()[:4])
+    mins = (hm // 100) * 60 + hm % 100
+    dl = (dl_hhmm // 100) * 60 + dl_hhmm % 100
+    wait = (dl - mins) * 60 if mins < dl else ((24 * 60 - mins) + dl) * 60
+    return max(60, wait - 60)
 
 def dav_last_step(p):
     """最后一个离子步的 DAV 数 (OSZICAR: 每个 F= 行之前的 DAV 行数)"""
@@ -83,13 +85,16 @@ def dav_last_step(p):
 
 # ---------------- Stage 0: wait t0 (deadline: jzzn 03:00, 覆盖 NELM=300 最坏情况; 用户已授权等待)
 log('=== Stage 0: wait new t0 (deadline jzzn 03:00; idle detection: squeue + status)')
+_w = seconds_to_jzzn_deadline(300)
+log(f'  Stage 0 deadline = now + {_w/60:.0f} min (jzzn 03:00)')
+deadline = time.time() + _w
 fails = 0
 while True:
     st = status()
     done = all(st.get(f'gsfe/{m}_t0') == 1 for m in MATS)
     if done:
         log('t0 both converged'); break
-    if jzzn_hm() >= 300:
+    if time.time() > deadline:
         die('jzzn 03:00 deadline reached waiting t0: ' + str({k: v for k, v in st.items() if 't0' in k}))
     rn = running_names()
     if not (rn & {f'{m}_gsfe_t0' for m in MATS}):

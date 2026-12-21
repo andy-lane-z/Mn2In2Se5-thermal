@@ -58,3 +58,5 @@
 12-21 06:27:35 wait: MnIn2Se4_t0 DAV=43 F=2 | Mn2In2Se5_t0 DAV=120 F=0
 12-21 06:29:53 wait: MnIn2Se4_t0 DAV=43 F=2 | Mn2In2Se5_t0 DAV=123 F=0
 12-21 06:34 === 验收补充: 124 t0 通过 (E0=-98.016064, 6 dp = 旧值); 已确认移过原点: first Mn z=0.833333 (R_hex 0.0), 平移 c/6=6.60704 A; 215 t0 不杀不改混合 (DAV approx -127.2595 vs 旧 -127.2621, 差 2.4 meV); Stage0 等待到 jzzn 03:00 + NELM 门禁 (last-step DAV<300); Stage3 16 点 ISTART=1 from t0 WAVECAR; analyze 加 scf_dav_last/scf_ok 列
+12-21 06:36:43 === Stage 0: wait new t0 (deadline jzzn 03:00; idle detection: squeue + status)
+12-21 06:36:57 STOP: jzzn 03:00 deadline reached waiting t0: {'gsfe/Mn2In2Se5_t0': 0, 'gsfe/MnIn2Se4_t0': 1}
