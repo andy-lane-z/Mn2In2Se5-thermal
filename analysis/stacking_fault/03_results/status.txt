@@ -16,6 +16,7 @@ gsfe/Mn2In2Se5_t8 0
 gsfe/MnIn2Se4_t0 1
 gsfe/MnIn2Se4_t1 1
 gsfe/MnIn2Se4_t2 1
+gsfe/MnIn2Se4_t2_wave 
 gsfe/MnIn2Se4_t3 
 gsfe/MnIn2Se4_t3_INVALID_NELM 1
 gsfe/MnIn2Se4_t4 1

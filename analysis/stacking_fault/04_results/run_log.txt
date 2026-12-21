@@ -229,3 +229,5 @@ Submitted batch job 6275578
 12-21 13:52:34 === extra submit done
 12-21 13:52:54 === wait t2_wave (6275572) for t3 restart
 12-21 13:52:58   t2_wave: PENDING (Priority     0:00 DAV= F=
+12-21 13:55:08 === wait 215 t2 converged (then t2_wave -> t3)
+12-21 13:55:16   t2_wave: PENDING (Priority     0:00 DAV= F=

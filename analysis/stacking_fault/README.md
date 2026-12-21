@@ -167,6 +167,10 @@
 * **判断规则更新（用户）**：γ(1)（层错能）：215 比 124 低 **≥ 10 mJ/m²**（DFT-D3 典型误差）才算「明显更低」；γ_us 仍按 20%；
   都不满足 → 放弃层错线，SI 只写「两者层错能都很小，与 XRD 中 h0l 宽化一致；没有依据说 215 层错更多」；不再引用 119/127 mJ/m²。
 
+* **215 t3 崩溃重算**：作业 6275410（`gsfe/Mn2In2Se5_t3`）在 05:53 因 `WARNING: Sub-Space-Matrix is not hermitian in DAV`（vasp.out 76 MB 全是该警告）后 `MPI_ABORT errorcode 1` 崩溃，OSZICAR 空、OUTCAR 无 F 行 → 无结果。
+  与 124 t3 同一处理：换 **215 t2 的 WAVECAR** 起算（`脚本/wait_215_t3.py`：等 215 t2 收敛 → 跑 215 `t2_wave` 单点 `LWAVE=.TRUE.` → 用其 WAVECAR 提交 215 t3；INCAR 不变）。
+* **124 t8**（t=1.0）：首步 SCF 已到 DAV 265（接近 NELM=300），若撞 NELM 则按题 3 规则看其最后离子步是否收敛（`scf_dav_last<300` 且 `reached required accuracy`）。
+
 ## 1. 任务一：ΔE(P−R)（jzzn，已完成）
 
 > ⚠️ **更正（见 §0.9）**：P 为 **Se 叠 Se 遮挡堆垛**，下表 ΔE(P−R) 是遮挡界面能量，**不是层错能**；层错能 = GSF γ(1)。
