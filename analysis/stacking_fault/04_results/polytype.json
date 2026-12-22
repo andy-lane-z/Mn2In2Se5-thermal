@@ -4,7 +4,7 @@
   "E_gsfe_t8_eV": -98.025569,
   "E_Rprime_zrelax_eV": -98.044192,
   "E_R_isif3_eV": -98.016097,
-  "E_Rprime_isif3_eV": -98.051782,
+  "E_Rprime_isif3_eV": -98.052007,
   "area_A2": 14.373475981830568,
   "converged": {
    "t8": true,
@@ -15,10 +15,10 @@
   "gamma_mJ_m2": {
    "GSF_t8_gamma1": -10.59,
    "Rprime_zrelax_per_interface": -10.45,
-   "Rprime_vs_R_isif3_per_interface": -13.26
+   "Rprime_vs_R_isif3_per_interface": -13.34
   },
   "dE_Rprime_minus_R_zrelax_meV_cell": -28.128,
-  "dE_Rprime_minus_R_isif3_meV_cell": -35.685,
+  "dE_Rprime_minus_R_isif3_meV_cell": -35.91,
   "dE_R_isif3_minus_t0_meV_cell": -0.033
  },
  "Mn2In2Se5": {
@@ -26,7 +26,7 @@
   "E_gsfe_t8_eV": -136.58846,
   "E_Rprime_zrelax_eV": -136.56024,
   "E_R_isif3_eV": -136.60284,
-  "E_Rprime_isif3_eV": -136.56546,
+  "E_Rprime_isif3_eV": -136.56549,
   "area_A2": 14.063084581768468,
   "converged": {
    "t8": true,
@@ -37,10 +37,10 @@
   "gamma_mJ_m2": {
    "GSF_t8_gamma1": 16.35,
    "Rprime_zrelax_per_interface": 16.17,
-   "Rprime_vs_R_isif3_per_interface": 14.2
+   "Rprime_vs_R_isif3_per_interface": 14.18
   },
   "dE_Rprime_minus_R_zrelax_meV_cell": 42.57,
-  "dE_Rprime_minus_R_isif3_meV_cell": 37.38,
+  "dE_Rprime_minus_R_isif3_meV_cell": 37.35,
   "dE_R_isif3_minus_t0_meV_cell": -0.03
  }
 }

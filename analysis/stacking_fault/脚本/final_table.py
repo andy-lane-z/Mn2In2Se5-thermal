@@ -75,10 +75,11 @@ for m in MATS:
     zr=p['gamma_mJ_m2'].get('Rprime_zrelax_per_interface')
     isif=p['gamma_mJ_m2'].get('Rprime_vs_R_isif3_per_interface')
     c=p['converged']
-    isifnote='未收敛, 仅供参考' if not c.get('Rprime_isif3') else '收敛'
+    wr=json.load(open(OUT/'isif3_wrapup.json')) if (OUT/'isif3_wrapup.json').exists() else {}
+    isifnote=('未收敛, '+str(wr.get(m,{}).get('steps','?'))+' 步收尾, 仅供参考') if not c.get('Rprime_isif3') else '收敛'
     L.append(f"| {m} | {p['gamma_mJ_m2']['GSF_t8_gamma1']:.2f} | {zr:.2f} (dE {p['dE_Rprime_minus_R_zrelax_meV_cell']:+.3f} meV/胞) | {isif:.2f} ({isifnote}；dE {p['dE_Rprime_minus_R_isif3_meV_cell']:+.3f} meV/胞) |")
 L.append('')
-L.append('## 4. ISIF=3 当前状态 (c 倾斜漂移; >0.05 A 会说明层滑动)')
+L.append('## 4. ISIF=3 收尾状态 (100 步上限; c 倾斜漂移 >0.05 A 会说明层滑动; 两个 R-prime 均无滑动; 结论只依据 z 弛豫与 gamma(1))')
 L.append('')
 L.append('| 材料 | 离子步 | 收敛 | E(R isif3) eV | E(R-prime isif3) eV | 每界面 mJ/m2 | c 倾斜漂移 (A) |')
 L.append('|---|---:|---|---:|---:|---:|---:|')

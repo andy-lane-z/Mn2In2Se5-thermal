@@ -609,3 +609,22 @@ Submitted batch job 6276445
 12-22 07:27:28 === FINAL TABLE READY (04_results/FINAL_TABLE.md)
 12-22 07:27:41   MnIn2Se4_Rprime_isif3: steps=94 conv=False E=-.98051782E+02 tilt=0.0000 A
 12-22 07:27:43   Mn2In2Se5_Rprime_isif3: steps=29 conv=False E=-.13656546E+03 tilt=0.0000 A
+12-22 07:36:20   MnIn2Se4_Rprime_isif3: steps=95 conv=False E=-.98051841E+02 tilt=0.0000 A
+12-22 07:36:22   Mn2In2Se5_Rprime_isif3: steps=30 conv=False E=-.13656538E+03 tilt=0.0000 A
+12-22 07:45:05   MnIn2Se4_Rprime_isif3: steps=96 conv=False E=-.98051719E+02 tilt=0.0000 A
+12-22 07:45:07   Mn2In2Se5_Rprime_isif3: steps=31 conv=False E=-.13656542E+03 tilt=0.0000 A
+12-22 07:53:49   MnIn2Se4_Rprime_isif3: steps=96 conv=False E=-.98051719E+02 tilt=0.0000 A
+12-22 07:53:52   Mn2In2Se5_Rprime_isif3: steps=32 conv=False E=-.13656560E+03 tilt=0.0000 A
+12-22 08:02:01   MnIn2Se4_Rprime_isif3: steps=97 conv=False E=-.98052002E+02 tilt=0.0000 A
+12-22 08:02:02   Mn2In2Se5_Rprime_isif3: steps=32 conv=False E=-.13656560E+03 tilt=0.0000 A
+12-22 08:10:05   MnIn2Se4_Rprime_isif3: steps=98 conv=False E=-.98052029E+02 tilt=0.0000 A
+12-22 08:10:07   Mn2In2Se5_Rprime_isif3: steps=33 conv=False E=-.13656541E+03 tilt=0.0000 A
+12-22 08:18:16   MnIn2Se4_Rprime_isif3: steps=99 conv=False E=-.98051759E+02 tilt=0.0000 A
+12-22 08:18:17   Mn2In2Se5_Rprime_isif3: steps=33 conv=False E=-.13656541E+03 tilt=0.0000 A
+12-22 08:26:44   MnIn2Se4_Rprime_isif3: steps=99 conv=False E=-.98051759E+02 tilt=0.0000 A
+12-22 08:26:47   Mn2In2Se5_Rprime_isif3: steps=34 conv=False E=-.13656549E+03 tilt=0.0000 A
+12-22 08:35:34   MnIn2Se4_Rprime_isif3: steps=100 conv=False E=-.98052007E+02 tilt=0.0000 A
+12-22 08:35:36   STOP fullrelax/MnIn2Se4_Rprime_isif3: 100 ionic steps not converged -> 
+12-22 08:35:38   Mn2In2Se5_Rprime_isif3: steps=35 conv=False E=-.13656549E+03 tilt=0.0000 A
+12-22 08:35:40   WRAP 215 Rprime isif3 at 35 steps (124 done; 215 ~39 min/step -> 100 steps ~2 days; ISIF=3 辅助验证) E=-.13656549E+03 tilt=0.0000
+12-22 08:35:41 === watch ISIF=3 done
