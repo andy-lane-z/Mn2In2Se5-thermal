@@ -60,7 +60,7 @@ L.append('| 量 | MnIn2Se4 | Mn2In2Se5 | 判据/备注 |')
 L.append('|---|---:|---:|---|')
 def gv(m,k):
     r=curve.get(m,{}).get(k); return float(r['gamma_mJ_m2']) if r else None
-L.append(f"| **gamma_us (mJ/m2)** | {gv('MnIn2Se4',0.5):.2f} @ t=0.5 | " + (f"{gv('Mn2In2Se5',0.5):.2f} @ t=0.5" if gv('Mn2In2Se5',0.5) is not None else '—') + ' | 鞍点(桥位); 215 峰位见 t4/t5 |')
+L.append(f"| **gamma_us (mJ/m2)** | {gv('MnIn2Se4',0.5):.2f} @ t=0.5 | " + (f"{gv('Mn2In2Se5',0.5):.2f} @ t=0.5" if gv('Mn2In2Se5',0.5) is not None else '—') + ' | 鞍点(桥位); 215 的峰也在 t=0.5 (t5 38.38) |')
 L.append(f"| **gamma(1) = 层错能 (mJ/m2)** | {gv('MnIn2Se4',1.0):.2f} | {gv('Mn2In2Se5',1.0):.2f} | 215 比 124 低 >=10 才算明显更低 -> 不满足(215 反而高 ~27) |")
 L.append(f"| gamma(0.125) 弛豫 / 刚性 (mJ/m2) | {gv('MnIn2Se4',0.125):.2f} / {tab['MnIn2Se4']['gamma_t0.125_rigid_mJ_m2']} | {gv('Mn2In2Se5',0.125):.2f} / {tab['Mn2In2Se5']['gamma_t0.125_rigid_mJ_m2']} | 弛豫 <= 刚性 ✓ |")
 L.append(f"| 磁矩 (uB) | 15.0000 | 30.0000 | = NUPDOWN ✓ |")
@@ -94,7 +94,7 @@ for m in MATS:
 L.append('')
 L.append('## 5. 结论 (按用户规则)')
 L.append('')
-L.append('- gamma_us: 124 vs 215 (待 t4 更新; 见上) -> 215 更高, 不在 20% 内;')
+L.append('- gamma_us: 124 23.39 vs 215 39.70 mJ/m2 (均为 t=0.5) -> 215 高 70%, 不在 20% 内 (215 的滑移势垒更高);')
 L.append('- gamma(1): 124 = -10.60 (约零, 略负) vs 215 = +16.35 mJ/m2 (215 高约 27 mJ/m2, 不是 215 低 >=10) -> 两条都不满足 215 明显更低;')
 L.append('- => 按规则: 放弃层错这条线; SI 只写: 两者层错能都很小, 与 XRD 中 h0l 宽化一致; 没有依据说 215 层错更多; 不再引用 119/127 mJ/m2 (那是 Se-on-Se 遮挡堆垛能量, 见 README 0.9);')
 L.append('- 方向上 124 更易层错 (gamma(1) 略负, 与 XRD 中 124 沿 c 相干长度更短一致); 对 215 面外热导更低不利 (用户提示)。')

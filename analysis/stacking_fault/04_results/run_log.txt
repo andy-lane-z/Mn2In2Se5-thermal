@@ -399,3 +399,213 @@ Submitted batch job 6276445
 12-22 02:22:33   Mn2In2Se5_Rprime_isif3: steps=12 conv=False E=-.13656405E+03 tilt=0.0000 A
 12-22 02:30:24 === wait 215 t4 (6276445) converge for FINAL TABLE
 12-22 02:30:27   t4: RUNNING      cu36    51:05 DAV=42 F=0 conv=0 nh=0
+12-22 02:31:19   MnIn2Se4_Rprime_isif3: steps=66 conv=False E=-.98050611E+02 tilt=0.0000 A
+12-22 02:31:21   Mn2In2Se5_Rprime_isif3: steps=12 conv=False E=-.13656405E+03 tilt=0.0000 A
+12-22 02:33:45   t4: RUNNING      cu36    54:24 DAV=45 F=0 conv=0 nh=0
+12-22 02:37:06   t4: RUNNING      cu36    57:44 DAV=48 F=0 conv=0 nh=0
+12-22 02:40:07   MnIn2Se4_Rprime_isif3: steps=66 conv=False E=-.98050611E+02 tilt=0.0000 A
+12-22 02:40:10   Mn2In2Se5_Rprime_isif3: steps=12 conv=False E=-.13656405E+03 tilt=0.0000 A
+12-22 02:40:27   t4: RUNNING      cu36  1:01:04 DAV=50 F=0 conv=0 nh=0
+12-22 02:43:45   t4: RUNNING      cu36  1:04:24 DAV=53 F=0 conv=0 nh=0
+12-22 02:47:08   t4: RUNNING      cu36  1:07:45 DAV=56 F=0 conv=0 nh=0
+12-22 02:48:56   MnIn2Se4_Rprime_isif3: steps=67 conv=False E=-.98049629E+02 tilt=0.0000 A
+12-22 02:48:58   Mn2In2Se5_Rprime_isif3: steps=13 conv=False E=-.13656640E+03 tilt=0.0000 A
+12-22 02:50:29   t4: RUNNING      cu36  1:11:06 DAV=59 F=0 conv=0 nh=0
+12-22 02:53:54   t4: RUNNING      cu36  1:14:30 DAV=61 F=0 conv=0 nh=0
+12-22 02:57:12   t4: RUNNING      cu36  1:17:51 DAV=64 F=0 conv=0 nh=0
+12-22 02:57:44   MnIn2Se4_Rprime_isif3: steps=68 conv=False E=-.98049271E+02 tilt=0.0000 A
+12-22 02:57:47   Mn2In2Se5_Rprime_isif3: steps=13 conv=False E=-.13656640E+03 tilt=0.0000 A
+12-22 03:00:33   t4: RUNNING      cu36  1:21:11 DAV=67 F=0 conv=0 nh=0
+12-22 03:03:51   t4: RUNNING      cu36  1:24:30 DAV=70 F=0 conv=0 nh=0
+12-22 03:06:35   MnIn2Se4_Rprime_isif3: steps=69 conv=False E=-.98049634E+02 tilt=0.0000 A
+12-22 03:06:37   Mn2In2Se5_Rprime_isif3: steps=13 conv=False E=-.13656640E+03 tilt=0.0000 A
+12-22 03:07:17   t4: RUNNING      cu36  1:27:55 DAV=73 F=0 conv=0 nh=0
+12-22 03:10:38   t4: RUNNING      cu36  1:31:15 DAV=75 F=0 conv=0 nh=0
+12-22 03:13:57   t4: RUNNING      cu36  1:34:36 DAV=78 F=0 conv=0 nh=0
+12-22 03:15:25   MnIn2Se4_Rprime_isif3: steps=69 conv=False E=-.98049634E+02 tilt=0.0000 A
+12-22 03:15:27   Mn2In2Se5_Rprime_isif3: steps=14 conv=False E=-.13656405E+03 tilt=0.0000 A
+12-22 03:17:18   t4: RUNNING      cu36  1:37:56 DAV=81 F=0 conv=0 nh=0
+12-22 03:20:40   t4: RUNNING      cu36  1:41:17 DAV=84 F=0 conv=0 nh=0
+12-22 03:24:02   t4: RUNNING      cu36  1:44:37 DAV=86 F=0 conv=0 nh=0
+12-22 03:24:14   MnIn2Se4_Rprime_isif3: steps=70 conv=False E=-.98042862E+02 tilt=0.0000 A
+12-22 03:24:18   Mn2In2Se5_Rprime_isif3: steps=14 conv=False E=-.13656405E+03 tilt=0.0000 A
+12-22 03:27:23   t4: RUNNING      cu36  1:48:00 DAV=90 F=0 conv=0 nh=0
+12-22 03:30:43   t4: RUNNING      cu36  1:51:21 DAV=92 F=0 conv=0 nh=0
+12-22 03:33:05   MnIn2Se4_Rprime_isif3: steps=70 conv=False E=-.98042862E+02 tilt=0.0000 A
+12-22 03:33:06   Mn2In2Se5_Rprime_isif3: steps=14 conv=False E=-.13656405E+03 tilt=0.0000 A
+12-22 03:34:03   t4: RUNNING      cu36  1:54:42 DAV=95 F=0 conv=0 nh=0
+12-22 03:37:34   t4: RUNNING      cu36  1:58:07 DAV=98 F=0 conv=0 nh=0
+12-22 03:41:05   t4: RUNNING      cu36  2:01:39 DAV=101 F=0 conv=0 nh=0
+12-22 03:41:52   MnIn2Se4_Rprime_isif3: steps=71 conv=False E=-.98050739E+02 tilt=0.0000 A
+12-22 03:41:54   Mn2In2Se5_Rprime_isif3: steps=15 conv=False E=-.13656464E+03 tilt=0.0000 A
+12-22 03:44:26   t4: RUNNING      cu36  2:05:04 DAV=104 F=0 conv=0 nh=0
+12-22 03:48:01   t4: RUNNING      cu36  2:08:38 DAV=107 F=0 conv=0 nh=0
+12-22 03:50:33   MnIn2Se4_Rprime_isif3: steps=72 conv=False E=-.98050767E+02 tilt=0.0000 A
+12-22 03:50:36   Mn2In2Se5_Rprime_isif3: steps=16 conv=False E=-.13656481E+03 tilt=0.0000 A
+12-22 03:51:16   t4: RUNNING      cu36  2:11:55 DAV=109 F=0 conv=0 nh=0
+12-22 03:54:43   t4: RUNNING      cu36  2:15:21 DAV=112 F=0 conv=0 nh=0
+12-22 03:58:04   t4: RUNNING      cu36  2:18:41 DAV=115 F=0 conv=0 nh=0
+12-22 03:59:20   MnIn2Se4_Rprime_isif3: steps=73 conv=False E=-.98050803E+02 tilt=0.0000 A
+12-22 03:59:21   Mn2In2Se5_Rprime_isif3: steps=16 conv=False E=-.13656481E+03 tilt=0.0000 A
+12-22 04:01:26   t4: RUNNING      cu36  2:22:02 DAV=118 F=0 conv=0 nh=0
+12-22 04:05:15   t4: RUNNING      cu36  2:25:52 DAV=121 F=0 conv=0 nh=0
+12-22 04:08:06   MnIn2Se4_Rprime_isif3: steps=74 conv=False E=-.98050967E+02 tilt=0.0000 A
+12-22 04:08:08   Mn2In2Se5_Rprime_isif3: steps=17 conv=False E=-.13656476E+03 tilt=0.0000 A
+12-22 04:08:36   t4: RUNNING      cu36  2:29:14 DAV=123 F=0 conv=0 nh=0
+12-22 04:12:03   t4: RUNNING      cu36  2:32:35 DAV=126 F=0 conv=0 nh=0
+12-22 04:15:24   t4: RUNNING      cu36  2:36:02 DAV=129 F=0 conv=0 nh=0
+12-22 04:16:55   MnIn2Se4_Rprime_isif3: steps=76 conv=False E=-.98051015E+02 tilt=0.0000 A
+12-22 04:16:57   Mn2In2Se5_Rprime_isif3: steps=18 conv=False E=-.13656484E+03 tilt=0.0000 A
+12-22 04:18:45   t4: RUNNING      cu36  2:39:22 DAV=130 F=1 conv=0 nh=0
+12-22 04:22:06   t4: RUNNING      cu36  2:42:42 DAV=133 F=1 conv=0 nh=0
+12-22 04:25:24   t4: RUNNING      cu36  2:46:02 DAV=135 F=1 conv=0 nh=0
+12-22 04:25:44   MnIn2Se4_Rprime_isif3: steps=77 conv=False E=-.98050918E+02 tilt=0.0000 A
+12-22 04:25:46   Mn2In2Se5_Rprime_isif3: steps=18 conv=False E=-.13656484E+03 tilt=0.0000 A
+12-22 04:28:43   t4: RUNNING      cu36  2:49:22 DAV=138 F=1 conv=0 nh=0
+12-22 04:32:09   t4: RUNNING      cu36  2:52:42 DAV=140 F=2 conv=0 nh=0
+12-22 04:34:32   MnIn2Se4_Rprime_isif3: steps=77 conv=False E=-.98050918E+02 tilt=0.0000 A
+12-22 04:34:34   Mn2In2Se5_Rprime_isif3: steps=19 conv=False E=-.13656508E+03 tilt=0.0000 A
+12-22 04:35:32   t4: RUNNING      cu36  2:56:12 DAV=143 F=2 conv=0 nh=0
+12-22 04:38:55   t4: RUNNING      cu36  2:59:32 DAV=145 F=2 conv=0 nh=0
+12-22 04:42:12   t4: RUNNING      cu36  3:02:51 DAV=148 F=2 conv=0 nh=0
+12-22 04:43:20   MnIn2Se4_Rprime_isif3: steps=78 conv=False E=-.98051247E+02 tilt=0.0000 A
+12-22 04:43:22   Mn2In2Se5_Rprime_isif3: steps=20 conv=False E=-.13656518E+03 tilt=0.0000 A
+12-22 04:45:36   t4: RUNNING      cu36  3:06:12 DAV=151 F=2 conv=0 nh=0
+12-22 04:48:55   t4: RUNNING      cu36  3:09:33 DAV=154 F=2 conv=0 nh=0
+12-22 04:52:08   MnIn2Se4_Rprime_isif3: steps=78 conv=False E=-.98051247E+02 tilt=0.0000 A
+12-22 04:52:10   Mn2In2Se5_Rprime_isif3: steps=20 conv=False E=-.13656518E+03 tilt=0.0000 A
+12-22 04:52:16   t4: RUNNING      cu36  3:12:54 DAV=156 F=3 conv=0 nh=0
+12-22 04:55:41   t4: RUNNING      cu36  3:16:14 DAV=159 F=3 conv=0 nh=0
+12-22 04:59:01   t4: RUNNING      cu36  3:19:38 DAV=162 F=3 conv=0 nh=0
+12-22 05:00:56   MnIn2Se4_Rprime_isif3: steps=79 conv=False E=-.98051301E+02 tilt=0.0000 A
+12-22 05:00:58   Mn2In2Se5_Rprime_isif3: steps=20 conv=False E=-.13656518E+03 tilt=0.0000 A
+12-22 05:02:21   t4: RUNNING      cu36  3:22:59 DAV=165 F=3 conv=0 nh=0
+12-22 05:05:41   t4: RUNNING      cu36  3:26:19 DAV=167 F=4 conv=0 nh=0
+12-22 05:09:03   t4: RUNNING      cu36  3:29:39 DAV=169 F=4 conv=0 nh=0
+12-22 05:09:43   MnIn2Se4_Rprime_isif3: steps=80 conv=False E=-.98051257E+02 tilt=0.0000 A
+12-22 05:09:45   Mn2In2Se5_Rprime_isif3: steps=21 conv=False E=-.13656515E+03 tilt=0.0000 A
+12-22 05:12:23   t4: RUNNING      cu36  3:33:00 DAV=172 F=4 conv=0 nh=0
+12-22 05:15:47   t4: RUNNING      cu36  3:36:29 DAV=174 F=4 conv=0 nh=0
+12-22 05:18:24   MnIn2Se4_Rprime_isif3: steps=81 conv=False E=-.98051226E+02 tilt=0.0000 A
+12-22 05:18:26   Mn2In2Se5_Rprime_isif3: steps=22 conv=False E=-.13656524E+03 tilt=0.0000 A
+12-22 05:19:04   t4: RUNNING      cu36  3:39:40 DAV=177 F=4 conv=0 nh=0
+12-22 05:22:23   t4: RUNNING      cu36  3:43:01 DAV=179 F=5 conv=0 nh=0
+12-22 05:25:53   t4: RUNNING      cu36  3:46:31 DAV=181 F=5 conv=0 nh=0
+12-22 05:27:11   MnIn2Se4_Rprime_isif3: steps=82 conv=False E=-.98051312E+02 tilt=0.0000 A
+12-22 05:27:18   Mn2In2Se5_Rprime_isif3: steps=22 conv=False E=-.13656524E+03 tilt=0.0000 A
+12-22 05:29:20   t4: RUNNING      cu36  3:49:51 DAV=184 F=5 conv=0 nh=0
+12-22 05:32:35   t4: RUNNING      cu36  3:53:17 DAV=187 F=5 conv=0 nh=0
+12-22 05:35:56   t4: RUNNING      cu36  3:56:33 DAV=189 F=5 conv=0 nh=0
+12-22 05:36:01   MnIn2Se4_Rprime_isif3: steps=82 conv=False E=-.98051312E+02 tilt=0.0000 A
+12-22 05:36:04   Mn2In2Se5_Rprime_isif3: steps=23 conv=False E=-.13656535E+03 tilt=0.0000 A
+12-22 05:39:18   t4: RUNNING      cu36  3:59:55 DAV=191 F=6 conv=0 nh=0
+12-22 05:42:33   t4: RUNNING      cu36  4:03:14 DAV=194 F=6 conv=0 nh=0
+12-22 05:44:29   MnIn2Se4_Rprime_isif3: steps=83 conv=False E=-.98050762E+02 tilt=0.0000 A
+12-22 05:44:30   Mn2In2Se5_Rprime_isif3: steps=24 conv=False E=-.13656534E+03 tilt=0.0000 A
+12-22 05:45:41   t4: RUNNING      cu36  4:06:18 DAV=197 F=6 conv=0 nh=0
+12-22 05:48:45   t4: RUNNING      cu36  4:09:26 DAV=200 F=6 conv=0 nh=0
+12-22 05:51:50   t4: RUNNING      cu36  4:12:31 DAV=201 F=7 conv=0 nh=0
+12-22 05:52:40   MnIn2Se4_Rprime_isif3: steps=83 conv=False E=-.98050762E+02 tilt=0.0000 A
+12-22 05:52:42   Mn2In2Se5_Rprime_isif3: steps=24 conv=False E=-.13656534E+03 tilt=0.0000 A
+12-22 05:55:05   t4: RUNNING      cu36  4:15:44 DAV=204 F=7 conv=0 nh=0
+12-22 05:58:22   t4: RUNNING      cu36  4:18:59 DAV=206 F=7 conv=0 nh=0
+12-22 06:01:15   MnIn2Se4_Rprime_isif3: steps=84 conv=False E=-.98051095E+02 tilt=0.0000 A
+12-22 06:01:18   Mn2In2Se5_Rprime_isif3: steps=25 conv=False E=-.13656544E+03 tilt=0.0000 A
+12-22 06:01:37   t4: RUNNING      cu36  4:22:19 DAV=209 F=7 conv=0 nh=0
+12-22 06:04:45   t4: RUNNING      cu36  4:25:27 DAV=212 F=7 conv=0 nh=0
+12-22 06:07:55   t4: RUNNING      cu36  4:28:31 DAV=215 F=7 conv=0 nh=0
+12-22 06:09:28   MnIn2Se4_Rprime_isif3: steps=85 conv=False E=-.98051315E+02 tilt=0.0000 A
+12-22 06:09:30   Mn2In2Se5_Rprime_isif3: steps=25 conv=False E=-.13656544E+03 tilt=0.0000 A
+12-22 06:11:08   t4: RUNNING      cu36  4:31:45 DAV=217 F=8 conv=0 nh=0
+12-22 06:14:25   t4: RUNNING      cu36  4:35:04 DAV=219 F=8 conv=0 nh=0
+12-22 06:17:45   t4: RUNNING      cu36  4:38:23 DAV=222 F=8 conv=0 nh=0
+12-22 06:18:16   MnIn2Se4_Rprime_isif3: steps=86 conv=False E=-.98051402E+02 tilt=0.0000 A
+12-22 06:18:19   Mn2In2Se5_Rprime_isif3: steps=26 conv=False E=-.13656537E+03 tilt=0.0000 A
+12-22 06:21:02   t4: RUNNING      cu36  4:41:39 DAV=225 F=8 conv=0 nh=0
+12-22 06:24:23   t4: RUNNING      cu36  4:45:00 DAV=228 F=8 conv=0 nh=0
+12-22 06:27:07   MnIn2Se4_Rprime_isif3: steps=87 conv=False E=-.98051368E+02 tilt=0.0000 A
+12-22 06:27:08   Mn2In2Se5_Rprime_isif3: steps=26 conv=False E=-.13656537E+03 tilt=0.0000 A
+12-22 06:27:41   t4: RUNNING      cu36  4:48:19 DAV=230 F=9 conv=0 nh=0
+12-22 06:31:02   t4: RUNNING      cu36  4:51:40 DAV=233 F=9 conv=0 nh=0
+12-22 06:34:25   t4: RUNNING      cu36  4:55:01 DAV=235 F=9 conv=0 nh=0
+12-22 06:35:56   MnIn2Se4_Rprime_isif3: steps=88 conv=False E=-.98051205E+02 tilt=0.0000 A
+12-22 06:35:59   Mn2In2Se5_Rprime_isif3: steps=27 conv=False E=-.13656483E+03 tilt=0.0000 A
+12-22 06:37:46   t4: RUNNING      cu36  4:58:23 DAV=238 F=9 conv=0 nh=0
+12-22 06:41:05   t4: RUNNING      cu36  5:01:43 DAV=241 F=9 conv=0 nh=0
+12-22 06:44:27   t4: RUNNING      cu36  5:05:03 DAV=244 F=9 conv=0 nh=0
+12-22 06:44:42   MnIn2Se4_Rprime_isif3: steps=89 conv=False E=-.98051288E+02 tilt=0.0000 A
+12-22 06:44:48   Mn2In2Se5_Rprime_isif3: steps=27 conv=False E=-.13656483E+03 tilt=0.0000 A
+12-22 06:47:41   t4: RUNNING      cu36  5:08:17 DAV=246 F=9 conv=0 nh=0
+12-22 06:51:03   t4: RUNNING      cu36  5:11:34 DAV=248 F=10 conv=0 nh=0
+12-22 06:53:31   MnIn2Se4_Rprime_isif3: steps=90 conv=False E=-.98051416E+02 tilt=0.0000 A
+12-22 06:53:33   Mn2In2Se5_Rprime_isif3: steps=27 conv=False E=-.13656483E+03 tilt=0.0000 A
+12-22 06:54:28   t4: RUNNING      cu36  5:15:05 DAV=251 F=10 conv=0 nh=0
+12-22 06:57:36   t4: RUNNING      cu36  5:18:18 DAV=253 F=10 conv=0 nh=0
+12-22 07:00:47   t4: RUNNING      cu36  5:21:26 DAV=256 F=10 conv=0 nh=0
+12-22 07:01:56   MnIn2Se4_Rprime_isif3: steps=91 conv=False E=-.98051271E+02 tilt=0.0000 A
+12-22 07:01:57   Mn2In2Se5_Rprime_isif3: steps=28 conv=False E=-.13656524E+03 tilt=0.0000 A
+12-22 07:04:08   t4: RUNNING      cu36  5:24:46 DAV=258 F=11 conv=0 nh=0
+12-22 07:07:28   t4: RUNNING      cu36  5:28:02 DAV=260 F=11 conv=0 nh=0
+12-22 07:10:22   MnIn2Se4_Rprime_isif3: steps=92 conv=False E=-.98051151E+02 tilt=0.0000 A
+12-22 07:10:24   Mn2In2Se5_Rprime_isif3: steps=28 conv=False E=-.13656524E+03 tilt=0.0000 A
+12-22 07:10:33   t4: RUNNING      cu36  5:31:14 DAV=263 F=11 conv=0 nh=0
+12-22 07:13:42   t4: RUNNING      cu36  5:34:20 DAV=265 F=11 conv=0 nh=0
+12-22 07:17:05   t4: RUNNING      cu36  5:37:43 DAV=268 F=11 conv=0 nh=0
+12-22 07:18:55   MnIn2Se4_Rprime_isif3: steps=93 conv=False E=-.98051834E+02 tilt=0.0000 A
+12-22 07:18:57   Mn2In2Se5_Rprime_isif3: steps=29 conv=False E=-.13656546E+03 tilt=0.0000 A
+12-22 07:20:20   t4: RUNNING      cu36  5:40:58 DAV=271 F=11 conv=0 nh=0
+12-22 07:23:42   t4: RUNNING      cu36  5:44:19 DAV=273 F=11 conv=0 nh=0
+12-22 07:26:59   t4: (not in queue) DAV=275 F=12 conv=1 nh=0
+12-22 07:27:16 215 t4 converged -> pull + analyze + final table
+12-22 07:27:23 --- analyze.py rc=0
+12-22 07:27:27 --- analyze_polytype.py rc=0
+12-22 07:27:28 --- final_table.py rc=0
+12-22 07:27:28 # 层错能最终表 (MnIn2Se4 vs Mn2In2Se5, PBE+U 4 eV + D3-BJ)
+
+几何/能量: jzzn, 16 核, ENCUT 540, EDIFF 1e-7, NUPDOWN 15/30, ADDGRID, AMIX 0.2/BMIX 1e-4; 面积 A = sqrt(3)/2*a_R^2; gamma = dE*16021.766/A.
+
+## 1. 广义层错能曲线 gamma(t) (t: (2/3,1/3) 方向, 9 点, z 弛豫 F F T)
+
+| 材料 | 0.000 | 0.125 | 0.250 | 0.375 | 0.500 | 0.625 | 0.750 | 0.875 | 1.000 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| MnIn2Se4 | 0.00 | 4.81 | 14.28 | 21.66 | 23.39 | 17.48 | 6.42 | -5.06 | -10.60 |
+| Mn2In2Se5 | 0.00 | 6.82 | 21.24 | 34.12 | 39.70 | 38.38 | 31.44 | 21.33 | 16.35 |
+
+(* = 该点未通过 scf_ok/geom_ok, 不计入; t=0 即 R 堆垛(原点移到 vdW 隙中点并 z 弛豫后), gamma=0。全部点 mag = 15.0000 / 30.0000 uB; 全部点 scf_dav_last < 300 且 reached required accuracy。)
+
+## 2. 汇总 (结论依据: gamma_us 与 gamma(1); ISIF=3 仅辅助参考)
+
+| 量 | MnIn2Se4 | Mn2In2Se5 | 判据/备注 |
+|---|---:|---:|---|
+| **gamma_us (mJ/m2)** | 23.39 @ t=0.5 | 39.70 @ t=0.5 | 鞍点(桥位); 215 峰位见 t4/t5 |
+| **gamma(1) = 层错能 (mJ/m2)** | -10.60 | 16.35 | 215 比 124 低 >=10 才算明显更低 -> 不满足(215 反而高 ~27) |
+| gamma(0.125) 弛豫 / 刚性 (mJ/m2) | 4.81 / 4.80 | 6.82 / 6.84 | 弛豫 <= 刚性 ✓ |
+| 磁矩 (uB) | 15.0000 | 30.0000 | = NUPDOWN ✓ |
+| scf_ok / geom_ok | 9/9, 9/9 | 9/9, 9/9 | 215 t4 见备注 |
+
+## 3. R vs R-prime 多型 (每界面 mJ/m2 = dE/(3A); R-prime: 第 k 层平移 k*s, 3s=(2,1,0) 晶格矢量, 三个界面都等于 t=1 界面)
+
+| 材料 | GSF gamma(1) | R-prime z 弛豫 (F F T, 同 GSF INCAR) | R / R-prime ISIF=3 (六方胞同 KPOINTS) |
+|---|---:|---:|---|
+| MnIn2Se4 | -10.59 | -10.45 (dE -28.128 meV/胞) | -13.26 (未收敛, 仅供参考；dE -35.685 meV/胞) |
+| Mn2In2Se5 | 16.35 | 16.17 (dE +42.570 meV/胞) | 14.20 (未收敛, 仅供参考；dE +37.380 meV/胞) |
+
+## 4. ISIF=3 当前状态 (c 倾斜漂移; >0.05 A 会说明层滑动)
+
+| 材料 | 离子步 | 收敛 | E(R isif3) eV | E(R-prime isif3) eV | 每界面 mJ/m2 | c 倾斜漂移 (A) |
+|---|---:|---|---:|---:|---:|---:|
+| MnIn2Se4 | 94 | no | -98.016097 | -98.051782 | -13.26 | 0.0026 |
+| Mn2In2Se5 | 29 | no | -136.602840 | -136.565460 | 14.20 | 0.0000 |
+
+## 5. 结论 (按用户规则)
+
+- gamma_us: 124 vs 215 (待 t4 更新; 见上) -> 215 更高, 不在 20% 内;
+- gamma(1): 124 = -10.60 (约零, 略负) vs 215 = +16.35 mJ/m2 (215 高约 27 mJ/m2, 不是 215 低 >=10) -> 两条都不满足 215 明显更低;
+- => 按规则: 放弃层错这条线; SI 只写: 两者层错能都很小, 与 XRD 中 h0l 宽化一致; 没有依据说 215 层错更多; 不再引用 119/127 mJ/m2 (那是 Se-on-Se 遮挡堆垛能量, 见 README 0.9);
+- 方向上 124 更易层错 (gamma(1) 略负, 与 XRD 中 124 沿 c 相干长度更短一致); 对 215 面外热导更低不利 (用户提示)。
+
+
+
+12-22 07:27:28 === FINAL TABLE READY (04_results/FINAL_TABLE.md)
+12-22 07:27:41   MnIn2Se4_Rprime_isif3: steps=94 conv=False E=-.98051782E+02 tilt=0.0000 A
+12-22 07:27:43   Mn2In2Se5_Rprime_isif3: steps=29 conv=False E=-.13656546E+03 tilt=0.0000 A

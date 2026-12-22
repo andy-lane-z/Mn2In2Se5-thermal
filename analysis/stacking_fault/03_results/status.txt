@@ -8,7 +8,7 @@ gsfe/Mn2In2Se5_t0 1
 gsfe/Mn2In2Se5_t1 1
 gsfe/Mn2In2Se5_t2 1
 gsfe/Mn2In2Se5_t3 1
-gsfe/Mn2In2Se5_t4 
+gsfe/Mn2In2Se5_t4 1
 gsfe/Mn2In2Se5_t5 1
 gsfe/Mn2In2Se5_t6 1
 gsfe/Mn2In2Se5_t7 1
