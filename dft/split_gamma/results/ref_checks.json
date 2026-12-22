@@ -1,0 +1,90 @@
+[
+ {
+  "config": "215_l0.0_FM",
+  "energy_eV": -45.43575154,
+  "n_elec_steps": 22,
+  "total_magnetization": 9.9855617,
+  "mn_moments_uB": [
+   4.572,
+   4.572
+  ],
+  "mn1_Fz_eV_A": -0.83594,
+  "mn2_Fz_eV_A": 0.83594,
+  "problems": []
+ },
+ {
+  "config": "215_l0.5_FM",
+  "energy_eV": -45.50923503,
+  "n_elec_steps": 23,
+  "total_magnetization": 9.9843919,
+  "mn_moments_uB": [
+   4.573,
+   4.573
+  ],
+  "mn1_Fz_eV_A": -0.413922,
+  "mn2_Fz_eV_A": 0.413922,
+  "problems": []
+ },
+ {
+  "config": "215_l1.5_FM",
+  "energy_eV": -45.50948312,
+  "n_elec_steps": 23,
+  "total_magnetization": 9.9843715,
+  "mn_moments_uB": [
+   4.572,
+   4.572
+  ],
+  "mn1_Fz_eV_A": 0.403655,
+  "mn2_Fz_eV_A": -0.403655,
+  "problems": []
+ },
+ {
+  "config": "215_l0.5_AFM",
+  "energy_eV": -45.53765613,
+  "n_elec_steps": 22,
+  "total_magnetization": -0.0,
+  "mn_moments_uB": [
+   4.54,
+   -4.54
+  ],
+  "mn1_Fz_eV_A": -0.337254,
+  "mn2_Fz_eV_A": 0.337254,
+  "problems": []
+ },
+ {
+  "config": "124_d0.0000_FM",
+  "energy_eV": -32.67291812,
+  "n_elec_steps": 20,
+  "total_magnetization": 4.9843747,
+  "mn_moments_uB": [
+   4.547
+  ],
+  "mn1_Fz_eV_A": -0.0,
+  "mn2_Fz_eV_A": null,
+  "problems": []
+ },
+ {
+  "config": "124_d0.0589_FM",
+  "energy_eV": -32.66350754,
+  "n_elec_steps": 20,
+  "total_magnetization": 4.9843747,
+  "mn_moments_uB": [
+   4.547
+  ],
+  "mn1_Fz_eV_A": -0.31911,
+  "mn2_Fz_eV_A": null,
+  "problems": []
+ },
+ {
+  "config": "124_d0.1177_FM",
+  "energy_eV": -32.63547041,
+  "n_elec_steps": 20,
+  "total_magnetization": 4.9843746,
+  "mn_moments_uB": [
+   4.546
+  ],
+  "mn1_Fz_eV_A": -0.633399,
+  "mn2_Fz_eV_A": null,
+  "problems": []
+ }
+]

@@ -40,8 +40,34 @@ noise = max splitting of doublets below 3 THz over all structures.
 
 Not matching the predictions is not a failed calculation; imaginary frequencies are reported as they are; no parameter changes.
 
-## Results
+## Results (2026-12-23, first step complete)
 
 See `results/` (`results_split.json`, `analyse_split.log`, `ref_checks.json`, `manifest.json`).
 Work directories: `~/work/split_gamma_run` (runs, on jzzn and copied back for analysis) and `~/work/split_gamma_prev` (λ=1 FM/AFM OUTCARs from `spin_phonon_gamma_run`).
 Only scripts, results JSON, logs and this README are committed; no OUTCAR/WAVECAR/POTCAR.
+
+**Gates.** refs: all 7 PASS (SCF n_el 20–23 < 300, |m(Mn)| > 4 μB with correct signs, M_tot 9.985/4.984/0.0000, Mn1 Fz sign and magnitude within 1.4 % of the reference table, Mn2 = −Mn1, 124 δ=0 |Fz| < 0.001).
+124 δ=0 vs the existing 4×4×2 FC2: modes 2.2438 / 2.8484 / 4.1901 / 5.0065 → 2.2393 / 2.8488, 2.8491 / 4.1906 / 5.0082, **max |diff| 0.20 %** (3 % gate PASS); all 18 optical modes within 1 %.
+No imaginary frequencies (lowest optical 0.669 THz).
+
+**Tracked modes (mean of the doublet branch, THz; S = doublet-subspace overlap):**
+
+| series | λ=0 / δ=0 | λ=0.5 | λ=1 | λ=1.5 |
+|---|---|---|---|---|
+| 215 Eg | **1.7434** (S 0.979) | **1.6529** (0.998) | **1.5354** | **1.4070** (0.999) |
+| 215 Eu | **2.8993** (0.906) | **2.7408** (0.984) | **2.4658** | **2.1173** (0.993) |
+| 215 A1g (singlet) | 1.7467 (0.978) | 1.7453 (1.000) | 1.7360 | 1.7212 (1.000) |
+| 124 Eg | **2.8490** | **2.8132** (S 0.987) | – | **2.7160** (S 0.956 at δ=0.1177) |
+| 215 AFM Eg | – | **1.6077** (S 0.998) | **1.4895** (prev AFM) | – |
+
+Doublet splitting of the tracked modes ≤ 0.0024 THz. noise = max splitting of doublets < 3 THz over all 9 structures = **0.0047 THz** (5×noise = 0.0235 THz).
+At λ=0 the Eg doublet (1.7426/1.7441) and A1g (1.7467) are only 0.003 THz apart: eigenvector tracking still separates them (S 0.979 / 0.978), an index-based match would be ambiguous.
+
+**Criteria (all three 成立):**
+- 215 Eg monotone decreasing λ=0→0.5→1→1.5, adjacent diffs 0.0905 / 0.1175 / 0.1284 THz > 5×noise: **成立** (prediction 1.746/1.659/1.536/1.380: actual 1.7434/1.6529/1.5354/1.4070).
+- 124 Eg monotone decreasing δ=0→0.0589→0.1177, adjacent diffs 0.0358 / 0.0972 THz > 5×noise: **成立** (prediction ~2.85/2.80/2.65: actual 2.8490/2.8132/2.7160).
+- 215 AFM Eg at λ=0.5 (1.6077) > λ=1 (1.4895): **成立**.
+- 215 Eu (report only): 2.8993 / 2.7408 / 2.4658 / 2.1173 (prediction 2.80/2.70/2.47/2.12).
+- ν² vs bond difference (long−short): 215 Eg 3.0394 / 2.7321 / 2.3575 / 1.9796 at d_bond 0 / 0.0620 / 0.1239 / 0.1856 Å; 124 Eg 8.1168 / 7.9141 / 7.3767 at 0 / 0.0584 / 0.1166 Å.
+
+**Cost / anomalies.** 213 core-hours (48 cores/job): refs 7.1, disp 206 (215: 4×44.8–45.0 min; 124: 3×24.4–27.0 min). 6 jobs (3 refs + 3 disp of the 124 series) failed after 4 s on nodes cu96/cu97 (`libquadmath.so.0` missing, exit 127) — resubmitted pinned to cu66 with `--nodelist=cu66`; all completed. No parameter or setting changed.

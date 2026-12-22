@@ -26,6 +26,18 @@ PATH_215 = [("215_l0.0_FM", 0.0), ("215_l0.5_FM", 0.5), ("215_l1.5_FM", 1.5)]   
 PATH_124 = [("124_d0.0000_FM", 0.0), ("124_d0.0589_FM", 0.0589), ("124_d0.1177_FM", 0.1177)]
 
 
+def _mn_se_bonds(cell, mn_index):
+    lat = np.array(cell.cell, float); frac = np.array(cell.scaled_positions, float)
+    d = []
+    for j, s in enumerate(cell.symbols):
+        if s != "Se": continue
+        for n1 in (-1, 0, 1):
+            for n2 in (-1, 0, 1):
+                for n3 in (-1, 0, 1):
+                    d.append(float(np.linalg.norm((frac[j] + np.array([n1, n2, n3]) - frac[mn_index]) @ lat)))
+    return sorted(d)[:6]
+
+
 def _imp(repo):
     sys.path.insert(0, str(repo / "dft" / "spin_phonon_gamma"))
     import analyse as A
@@ -199,23 +211,37 @@ def main():
     if "FM" in cfgs:
         ref = cfgs["FM"]
         w1, e1 = ref["w"], ref["e"]
-        targets = {"Eg": 1.536, "Eu": 2.466, "A1g": 1.738}
-        for tname, tval in targets.items():
-            i0 = nearest_pair(w1, tval)
+        targets = {"Eg": (1.536, True), "Eu": (2.466, True), "A1g": (1.738, False)}
+        for tname, (tval, is_pair) in targets.items():
             P("")
-            P(f"=== 215 {tname} tracked from lambda=1 (prev FM): modes {i0},{i0+1} = {w1[i0]:.4f}, {w1[i0+1]:.4f} THz")
-            row = [{"config": "FM (lambda=1)", "lambda": 1.0, "S": 1.0, "matched": True,
-                    "branches_THz": [round(float(w1[i0]), 4), round(float(w1[i0 + 1]), 4)],
-                    "mean_THz": round(float(0.5 * (w1[i0] + w1[i0 + 1])), 4),
-                    "splitting_THz": round(float(abs(w1[i0 + 1] - w1[i0])), 4)}]
-            for n, lam in PATH_215:
-                tr = track_pair(w1, e1, i0, cfgs[n]["w"], cfgs[n]["e"]); tr.update({"config": n, "lambda": lam})
-                row.append(tr)
-            row.sort(key=lambda r: r["lambda"])
-            track215[tname] = row
-            for r in row:
-                P(f"  lambda={r['lambda']:<4} {r['config']:16s} {r['branches_THz']}  mean={r['mean_THz']:.4f}  split={r['splitting_THz']:.4f}  S={r['S']:.3f} {'OK' if r['matched'] else 'MATCH<0.9'}"
-                  + ("" if r["matched"] else "  candidates: " + str(r.get("candidates"))))
+            if is_pair:
+                i0 = nearest_pair(w1, tval); i1 = i0 + 1
+                P(f"=== 215 {tname} tracked from lambda=1 (prev FM): doublet modes {i0},{i1} = {w1[i0]:.4f}, {w1[i1]:.4f} THz")
+                row = [{"config": "FM (lambda=1)", "lambda": 1.0, "S": 1.0, "matched": True,
+                        "branches_THz": [round(float(w1[i0]), 4), round(float(w1[i1]), 4)],
+                        "mean_THz": round(float(0.5 * (w1[i0] + w1[i1])), 4),
+                        "splitting_THz": round(float(abs(w1[i1] - w1[i0])), 4)}]
+                for n, lam in PATH_215:
+                    tr = track_pair(w1, e1, i0, cfgs[n]["w"], cfgs[n]["e"]); tr.update({"config": n, "lambda": lam})
+                    row.append(tr)
+                row.sort(key=lambda r: r["lambda"])
+                track215[tname] = row
+                for r in row:
+                    P(f"  lambda={r['lambda']:<4} {r['config']:16s} {r['branches_THz']}  mean={r['mean_THz']:.4f}  split={r['splitting_THz']:.4f}  S={r['S']:.3f} {'OK' if r['matched'] else 'MATCH<0.9'}"
+                      + ("" if r["matched"] else "  candidates: " + str(r.get("candidates"))))
+            else:
+                i0 = int(np.argmin(abs(w1 - tval)))
+                P(f"=== 215 {tname} (singlet) tracked from lambda=1 (prev FM): mode {i0} = {w1[i0]:.4f} THz")
+                row = [{"config": "FM (lambda=1)", "lambda": 1.0, "S": 1.0, "matched": True,
+                        "freq_THz": round(float(w1[i0]), 4), "mode": i0}]
+                for n, lam in PATH_215:
+                    tr = track_single(w1, e1, i0, cfgs[n]["w"], cfgs[n]["e"]); tr.update({"config": n, "lambda": lam})
+                    tr["mean_THz"] = tr["freq_THz"]
+                    row.append(tr)
+                row.sort(key=lambda r: r["lambda"])
+                track215[tname] = row
+                for r in row:
+                    P(f"  lambda={r['lambda']:<4} {r['config']:16s} {r['freq_THz']:.4f} THz  S={r['S']:.3f} {'OK' if r['matched'] else 'MATCH<0.9'}  mode={r.get('mode')}")
         # AFM: lambda=1 (prev AFM) -> 0.5
         if "AFM" in cfgs:
             wa = cfgs["AFM"]["w"]; ea = cfgs["AFM"]["e"]
@@ -275,12 +301,17 @@ def main():
     bond = {}
     for n, c in man["configs"].items():
         bond[n] = c["bonds_long_A"][0] - c["bonds_short_A"][0]
+    for n in ("FM", "AFM"):
+        if n in cfgs:
+            d = sorted(float(x) for x in _mn_se_bonds(cfgs[n]["cell"], 0))
+            bond[n] = d[3] - d[0]
     for tname in ("Eg", "Eu", "A1g"):
         if tname not in track215: continue
         P(f" 215 {tname}:")
         for r in track215[tname]:
             n = r["config"].split(" ")[0]; db = bond.get(n)
-            P(f"   lambda={r['lambda']:<4} {r['config']:16s} nu={r['mean_THz']:.4f} THz  nu^2={r['mean_THz']**2:.4f}  d_bond={'' if db is None else f'{db:+.4f}'} A")
+            nu = r.get("mean_THz", r.get("freq_THz")); extra = "" if tname != "A1g" else " (singlet)"
+            P(f"   lambda={r['lambda']:<4} {r['config']:16s} nu={nu:.4f} THz  nu^2={nu**2:.4f}  d_bond={'' if db is None else f'{db:+.4f}'} A{extra}")
     P(" 124 Eg:")
     for r in track124:
         db = bond.get(r["config"])
