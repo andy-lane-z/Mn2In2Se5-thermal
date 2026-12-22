@@ -21,6 +21,9 @@ Two series, lattice and all non-Mn atoms fixed (from the relaxed cells), only Mn
 - `check_refs.py` — checks the 7 reference runs: finished, SCF converged (not NELM), |Mn moment| > 4 μB with the intended sign, total magnetization (215 FM ≈ 10, 124 ≈ 5, AFM ≈ 0), Mn1 z force sign and magnitude (15 %), 215 Mn2 = −Mn1, 124 δ=0 |Fz| < 0.005; AFM group force reported only.
   `python dft/split_gamma/check_refs.py --repo . --work $HOME/work/split_gamma_run`
 - `run_config.sh` — unchanged copy from `dft/spin_phonon_gamma`: `sbatch run_config.sh <dir> ref` then `disp`.
+  **Partition note (user approved A, 2026-12-23)**: `cpu192` was full (~56 free cores, scheduler ETA ~24 h), so the jobs were submitted to `cpu192-mem-64G` with the script unchanged: `sbatch --partition=cpu192-mem-64G [--nodelist=cu66] run_config.sh <dir> ref|disp`.
+  On nodes cu96/cu97 the first 124 ref/disp jobs failed instantly (exit 127, `vasp_std: libquadmath.so.0: cannot open shared object file`); on cu66 the same script runs fine, so the 124 disp jobs were pinned to cu66 (`--nodelist=cu66`). Not a DFT-settings issue.
+  `run_split_pipeline.py` (gated: refs -> check_refs -> disp), `wait_disp_final.py` (waits disp, pulls OUTCARs, runs `analyse_split.py`).
 - `analyse_split.py` — reuses `analyse.py` (`read_outcar`, `check_run`, `gamma_modes`); forces minus the same group's ref forces; modes tracked by eigenvectors via the doublet subspace overlap S = ½ Σ|<e_i|e_j>|² (S < 0.9 lists all candidates, no forced match); 215 tracked from λ=1 FM (Eg 1.536, Eu 2.466, A1g 1.738) and from λ=1 AFM (Eg 1.490); 124 tracked from δ=0 (Eg ≈ 2.85) after checking δ=0 against the existing 4×4×2 FC2 Γ frequencies (2.244, 2.848, 4.190, 5.007 THz; 3 % gate).
   `python dft/split_gamma/analyse_split.py --repo . --work $HOME/work/split_gamma_run --prev-work $HOME/work/split_gamma_prev`
 

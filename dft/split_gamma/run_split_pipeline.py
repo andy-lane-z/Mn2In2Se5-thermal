@@ -18,6 +18,7 @@ def main():
     ap.add_argument('--repo', default=str(ROOT)); ap.add_argument('--remote-work', default=REMOTE)
     ap.add_argument('--local-work', default=str(Path.home()/'work/split_gamma_run'))
     ap.add_argument('--prev-work', default=str(Path.home()/'work/split_gamma_prev'))
+    ap.add_argument('--partition', default='cpu192-mem-64G', help='partition for the disp sbatch (user approved A: cpu192-mem-64G)')
     a=ap.parse_args()
     repo=Path(a.repo); lwork=Path(a.local_work); prev=Path(a.prev_work)
     LOG=lwork/'pipeline_log.txt'
@@ -58,7 +59,7 @@ def main():
     if r.returncode!=0: die('ref checks failed (see above); disp NOT submitted')
     log('=== stage 1: ref checks PASS; submit disp for '+str(cfgs))
     for c in cfgs:
-        rc,out,err=sh(f"cd ~/{a.remote_work} && sbatch --job-name=spdisp_{c} run_config.sh {c} disp")
+        rc,out,err=sh(f"cd ~/{a.remote_work} && sbatch --partition={a.partition} --job-name=spdisp_{c} run_config.sh {c} disp")
         log(f'  disp {c}: {out} {err}')
         m=re.search(r'Submitted batch job (\d+)',out)
         if not m: die(f'disp sbatch failed for {c}: {out} {err}')
