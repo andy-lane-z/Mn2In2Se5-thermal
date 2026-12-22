@@ -389,3 +389,6 @@ Submitted batch job 6275777
 Submitted batch job 6276445 
 12-22 01:30:15   JOBMAP crash-fallback t=4 job=6276445 dir=$HOME/work/stacking_fault/gsfe/Mn2In2Se5_t4 squeue="6276445 Mn2In2Se5_gsfe_t4 /public/home/wangchao/work/stacking_fault/gsfe/Mn2In2Se5_t4"
 12-22 01:30:15 === crash fallback submit done
+12-22 02:07:53 === watch ISIF=3 Rprime jobs (cap 100 steps, tilt drift > 0.05 A -> stop)
+12-22 02:07:56   MnIn2Se4_Rprime_isif3: steps=64 conv=False E=-.98049766E+02 tilt=0.0001 A
+12-22 02:07:58   Mn2In2Se5_Rprime_isif3: steps=11 conv=False E=-.13656374E+03 tilt=0.0000 A
