@@ -392,3 +392,10 @@ Submitted batch job 6276445
 12-22 02:07:53 === watch ISIF=3 Rprime jobs (cap 100 steps, tilt drift > 0.05 A -> stop)
 12-22 02:07:56   MnIn2Se4_Rprime_isif3: steps=64 conv=False E=-.98049766E+02 tilt=0.0001 A
 12-22 02:07:58   Mn2In2Se5_Rprime_isif3: steps=11 conv=False E=-.13656374E+03 tilt=0.0000 A
+12-22 02:13:32 === watch ISIF=3 Rprime jobs (cap 100 steps; tilt>0.05 -> stop; wrap 215 when 124 done)
+12-22 02:13:34   MnIn2Se4_Rprime_isif3: steps=65 conv=False E=-.98048466E+02 tilt=0.0000 A
+12-22 02:13:36   Mn2In2Se5_Rprime_isif3: steps=11 conv=False E=-.13656374E+03 tilt=0.0000 A
+12-22 02:22:31   MnIn2Se4_Rprime_isif3: steps=65 conv=False E=-.98048466E+02 tilt=0.0000 A
+12-22 02:22:33   Mn2In2Se5_Rprime_isif3: steps=12 conv=False E=-.13656405E+03 tilt=0.0000 A
+12-22 02:30:24 === wait 215 t4 (6276445) converge for FINAL TABLE
+12-22 02:30:27   t4: RUNNING      cu36    51:05 DAV=42 F=0 conv=0 nh=0
