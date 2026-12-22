@@ -6,7 +6,11 @@
    "GSFE_correct_t1": 3.816,
    "GSFE_correct_t1_source": "computed from 01_structures/<mat>/GSFE/t_8/POSCAR (t=1.0); old 结构检查 values 3.631/3.5377 VOID (old builder target-geometry check)",
    "GSFE_se_overlap_t1": 3.1951
-  }
+  },
+  "dE_over_A_mJ_m2": 118.89523879733547,
+  "gamma_t1_mJ_m2": -10.594992730041456,
+  "ratio_gamma_t1_over_dE_A": -0.0891120017690641,
+  "gate_ratio_le_2": true
  },
  "Mn2In2Se5": {
   "across_gap_SeSe_A": {

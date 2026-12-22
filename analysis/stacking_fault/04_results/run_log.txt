@@ -286,3 +286,101 @@ Submitted batch job 6275584
 12-21 14:22:02   progress: converged 6/16, running 9
 12-21 14:22:43   t2_wave: RUNNING      cu38    17:50 DAV=24 F=0
 12-21 14:25:02   t2_wave: RUNNING      cu38    20:07 DAV=27 F=0
+12-21 14:26:25 === crash fallback (ISTART=0) submit: [('Mn2In2Se5', 6)]
+12-21 14:26:28   submit Mn2In2Se5_t6 (ISTART=0 scratch): WAVECAR_present=0 ISTART = 0 LWAVE  = .TRUE.
+Submitted batch job 6275587 
+12-21 14:26:30   JOBMAP crash-fallback t=6 job=6275587 dir=$HOME/work/stacking_fault/gsfe/Mn2In2Se5_t6 squeue="6275587 Mn2In2Se5_gsfe_t6 /public/home/wangchao/work/stacking_fault/gsfe/Mn2In2Se5_t6"
+12-21 14:26:30 === crash fallback submit done
+12-21 14:27:17   t2_wave: RUNNING      cu38    22:25 DAV=30 F=0
+12-21 14:29:00   progress: converged 6/16, running 9
+12-21 14:29:35   t2_wave: RUNNING      cu38    24:43 DAV=33 F=0
+12-21 14:31:52   t2_wave: RUNNING      cu38    27:00 DAV=36 F=0
+12-21 14:34:11   t2_wave: RUNNING      cu38    29:18 DAV=40 F=0
+12-21 14:36:02   progress: converged 6/16, running 9
+12-21 14:36:27   t2_wave: RUNNING      cu38    31:35 DAV=43 F=0
+12-21 14:38:44   t2_wave: RUNNING      cu38    33:51 DAV=46 F=0
+12-21 14:40:55   t2_wave: RUNNING      cu38    36:01 DAV=49 F=0
+12-21 14:42:50   progress: converged 6/16, running 9
+12-21 14:43:08   t2_wave: RUNNING      cu38    38:15 DAV=52 F=0
+12-21 14:45:20   t2_wave: RUNNING      cu38    40:29 DAV=55 F=0
+12-21 14:47:35   t2_wave: RUNNING      cu38    42:43 DAV=58 F=0
+12-21 14:49:44   progress: converged 7/16, running 8
+12-21 14:49:49   t2_wave: RUNNING      cu38    44:56 DAV=61 F=0
+12-21 14:52:00   t2_wave: RUNNING      cu38    47:09 DAV=65 F=0
+12-21 14:54:16   t2_wave: RUNNING      cu38    49:25 DAV=68 F=0
+12-21 14:56:31   t2_wave: RUNNING      cu38    51:39 DAV=71 F=0
+12-21 14:56:35   progress: converged 7/16, running 7
+12-21 14:58:46   t2_wave: RUNNING      cu38    53:54 DAV=74 F=0
+12-21 15:01:01   t2_wave: RUNNING      cu38    56:08 DAV=77 F=0
+12-21 15:03:17   t2_wave: RUNNING      cu38    58:22 DAV=80 F=0
+12-21 15:03:26   progress: converged 7/16, running 7
+12-21 15:05:29   t2_wave: RUNNING      cu38  1:00:38 DAV=83 F=0
+12-21 15:07:44   t2_wave: RUNNING      cu38  1:02:52 DAV=86 F=0
+12-21 15:10:00   t2_wave: RUNNING      cu38  1:05:08 DAV=89 F=0
+12-21 15:10:20   progress: converged 7/16, running 7
+12-21 15:12:16   t2_wave: RUNNING      cu38  1:07:23 DAV=93 F=0
+12-21 15:14:32   t2_wave: RUNNING      cu38  1:09:39 DAV=96 F=0
+12-21 15:16:47   t2_wave: RUNNING      cu38  1:11:54 DAV=99 F=0
+12-21 15:17:09   progress: converged 7/16, running 7
+12-21 15:19:00   t2_wave: RUNNING      cu38  1:14:09 DAV=102 F=0
+12-21 15:21:15   t2_wave: RUNNING      cu38  1:16:24 DAV=105 F=0
+12-21 15:23:30   t2_wave: RUNNING      cu38  1:18:38 DAV=108 F=0
+12-21 15:24:04   progress: converged 7/16, running 7
+12-21 15:25:46   t2_wave: RUNNING      cu38  1:20:53 DAV=111 F=0
+12-21 15:28:01   t2_wave: RUNNING      cu38  1:23:08 DAV=114 F=0
+12-21 15:30:17   t2_wave: RUNNING      cu38  1:25:23 DAV=118 F=0
+12-21 15:30:58   progress: converged 7/16, running 7
+12-21 15:32:28   t2_wave: RUNNING      cu38  1:27:37 DAV=121 F=0
+12-21 15:34:41   t2_wave: RUNNING      cu38  1:29:50 DAV=124 F=0
+12-21 15:36:57   t2_wave: RUNNING      cu38  1:32:05 DAV=128 F=0
+12-21 15:37:50   progress: converged 7/16, running 6
+12-21 15:39:12   t2_wave: RUNNING      cu38  1:34:19 DAV=131 F=0
+12-21 15:41:26   t2_wave: RUNNING      cu38  1:36:34 DAV=134 F=0
+12-21 15:43:42   t2_wave: RUNNING      cu38  1:38:50 DAV=138 F=0
+12-21 15:44:49   progress: converged 7/16, running 5
+12-21 15:46:00   t2_wave done: E0=-.98003256E+02  DAV=141 conv=1 WAVECAR=1084581792
+12-21 15:46:06   submit t3 (from t2_wave WAVECAR): WAVECAR=1084581792 ISTART = 1
+Submitted batch job 6275603 
+12-21 15:46:09   JOBMAP t=3 job=6275603 dir=$HOME/work/stacking_fault/gsfe/MnIn2Se4_t3 squeue="6275603 MnIn2Se4_gsfe_t3 /public/home/wangchao/work/stacking_fault/gsfe/MnIn2Se4_t3"
+12-21 15:46:09 === t3 restart submitted
+12-21 15:46:50 === crash fallback (ISTART=0) submit: [('Mn2In2Se5', 5), ('Mn2In2Se5', 7), ('Mn2In2Se5', 8)]
+12-21 15:46:54   submit Mn2In2Se5_t5 (ISTART=0 scratch): WAVECAR_present=0 ISTART = 0 LWAVE  = .TRUE.
+Submitted batch job 6275604 
+12-21 15:47:00   JOBMAP crash-fallback t=5 job=6275604 dir=$HOME/work/stacking_fault/gsfe/Mn2In2Se5_t5 squeue="6275604 Mn2In2Se5_gsfe_t5 /public/home/wangchao/work/stacking_fault/gsfe/Mn2In2Se5_t5"
+12-21 15:47:04   submit Mn2In2Se5_t7 (ISTART=0 scratch): WAVECAR_present=0 ISTART = 0 LWAVE  = .TRUE.
+Submitted batch job 6275605 
+12-21 15:47:07   JOBMAP crash-fallback t=7 job=6275605 dir=$HOME/work/stacking_fault/gsfe/Mn2In2Se5_t7 squeue="6275605 Mn2In2Se5_gsfe_t7 /public/home/wangchao/work/stacking_fault/gsfe/Mn2In2Se5_t7"
+12-21 15:47:12   submit Mn2In2Se5_t8 (ISTART=0 scratch): WAVECAR_present=0 ISTART = 0 LWAVE  = .TRUE.
+Submitted batch job 6275606 
+12-21 15:47:14   JOBMAP crash-fallback t=8 job=6275606 dir=$HOME/work/stacking_fault/gsfe/Mn2In2Se5_t8 squeue="6275606 Mn2In2Se5_gsfe_t8 /public/home/wangchao/work/stacking_fault/gsfe/Mn2In2Se5_t8"
+12-21 15:47:14 === crash fallback submit done
+12-21 15:51:48   progress: converged 7/16, running 9
+12-21 15:58:49   progress: converged 7/16, running 9
+12-21 16:05:41   progress: converged 7/16, running 9
+12-21 16:12:36   progress: converged 7/16, running 9
+12-21 16:19:27   progress: converged 7/16, running 9
+12-21 16:26:16   progress: converged 7/16, running 9
+12-21 16:33:06   progress: converged 7/16, running 9
+12-21 16:39:58   progress: converged 7/16, running 9
+12-21 16:46:50   progress: converged 7/16, running 9
+12-21 16:53:46   progress: converged 8/16, running 8
+12-21 17:00:37   progress: converged 8/16, running 8
+12-21 17:07:30   progress: converged 8/16, running 8
+12-21 17:14:25   progress: converged 8/16, running 8
+12-21 17:21:16   progress: converged 8/16, running 8
+12-21 17:28:09   progress: converged 8/16, running 8
+12-21 17:35:05   progress: converged 8/16, running 8
+12-21 17:42:03   progress: converged 8/16, running 8
+12-21 17:48:58   progress: converged 8/16, running 8
+12-21 17:55:54   progress: converged 8/16, running 8
+12-21 18:02:55   progress: converged 8/16, running 8
+12-21 18:09:46   progress: converged 8/16, running 8
+12-21 18:16:34 STOP: timeout waiting 16 points (8 h)
+12-21 18:18:25 === crash fallback (ISTART=0): 215 Rprime_zrelax, 215 Rprime_isif3
+12-21 18:18:29   submit rprime/Mn2In2Se5_Rprime_zrelax: WAVECAR=0 ISTART = 0 LWAVE  = .TRUE.
+Submitted batch job 6275776 
+12-21 18:18:31   JOBMAP crash-fallback rprime/Mn2In2Se5_Rprime_zrelax job=6275776 squeue="6275776 Mn2In2Se5_Rprime_zrelax /public/home/wangchao/work/stacking_fault/rprime/Mn2In2Se5_Rprime_zrelax"
+12-21 18:18:34   submit fullrelax/Mn2In2Se5_Rprime_isif3: WAVECAR=0 ISTART = 0 LWAVE  = .TRUE.
+Submitted batch job 6275777 
+12-21 18:18:35   JOBMAP crash-fallback fullrelax/Mn2In2Se5_Rprime_isif3 job=6275777 squeue="6275777 Mn2In2Se5_Rprime_isif3 /public/home/wangchao/work/stacking_fault/fullrelax/Mn2In2Se5_Rprime_isif3"
+12-21 18:18:35 === done

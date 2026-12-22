@@ -1,6 +1,5 @@
 SYSTEM = GSFE t=0.2500 z-only relaxation
-
-ISTART = 1
+ISTART = 0
 ICHARG = 2
 GGA    = PE
 IVDW   = 12

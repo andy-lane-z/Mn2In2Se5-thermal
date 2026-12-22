@@ -1,6 +1,5 @@
 SYSTEM = GSFE t=0.8750 z-only relaxation
-
-ISTART = 1
+ISTART = 0
 ICHARG = 2
 GGA    = PE
 IVDW   = 12
@@ -22,7 +21,7 @@ LDAUL    = 2 -1 -1
 LDAUU    = 4 0.0 0.0
 LDAUJ    = 0.0 0.0 0.0
 LDAUPRINT = 1
-LWAVE  = .FALSE.
+LWAVE  = .TRUE.
 LCHARG = .FALSE.
 NCORE  = 4
 MAGMOM = 6*5 6*0 15*0
