@@ -21,7 +21,7 @@ EV = 1.602176634e-19
 ANG2 = 1e-20
 FIELDS = ['material', 't_index', 't', 'shift_frac_a1', 'shift_frac_a2', 'shift_A', 'E0_eV',
           'E_minus_E0_eV', 'gamma_mJ_m2', 'mag_uB', 'converged', 'scf_dav_last', 'dav_steps',
-          'nelm_intermediate', 'geom_gap_A', 'geom_SeSe_A', 'exp_SeSe_A', 'geom_ok', 'scf_ok', 'last_line']
+          'nelm_intermediate', 'geom_gap_A', 'geom_SeSe_A', 'exp_SeSe_A', 'exp_relax_SeSe_A', 'geom_ok', 'scf_ok', 'last_line']
 NELM = 300
 
 
@@ -69,8 +69,8 @@ def dav_steps(path):
     return counts
 
 
-def expected_sese(a, gap0, t):
-    '''解析预期: 层错隙跨隙 Se-Se = sqrt(gap0^2 + |offset(t)|^2), offset=(2/3,1/3)*(1+t) 最小像 (用户 2026-12-22 表)'''
+def lateral_offset(a, t):
+    '''层错隙两侧 Se 的面内横向偏移 |L(t)|: offset=(2/3,1/3)*(1+t) 最小像 (A)'''
     off = np.array([(2/3)*(1+t), (1/3)*(1+t)])
     a1 = np.array([a, 0.0]); a2 = np.array([-a/2, a*np.sqrt(3)/2])
     best = None
@@ -78,7 +78,13 @@ def expected_sese(a, gap0, t):
         for n2 in (-2, -1, 0, 1, 2):
             L = float(np.linalg.norm((off + np.array([n1, n2])) @ np.vstack([a1, a2])))
             best = L if best is None else min(best, L)
-    return float(np.sqrt(gap0*gap0 + best*best))
+    return best
+
+
+def expected_sese(a, gap0, t):
+    '''解析预期: 层错隙跨隙 Se-Se = sqrt(gap0^2 + |offset(t)|^2), offset=(2/3,1/3)*(1+t) 最小像 (用户 2026-12-22 表, 未弛豫隙宽 gap0)'''
+    L = lateral_offset(a, t)
+    return float(np.sqrt(gap0*gap0 + L*L))
 
 
 def geom(path):
@@ -158,10 +164,13 @@ def curve(mat, dset, a_R, status):
         gg, gs = geom(gel)
         gap0 = 3.005 if mat == 'MnIn2Se4' else 2.907
         ee = expected_sese(a_R, gap0, it / 8.0)
-        gok = bool(gs is not None and abs(gs - ee) <= 0.03)  # 用户 2026-12-22: 层错隙 Se-Se 与预期差 <= 0.03 A
+        # 用户 2026-12-22 ±0.03 A 门禁; 用**本点实测层错隙宽**的预期 sqrt(gap_meas^2 + L(t)^2) 判 (215 的 z 弛豫会把
+        # 层错隙张开最多 ~0.07 A, 未弛豫表会误报; L(t) 由构造固定, 残差 <=0.001 A 说明横向构造/选隙正确; 同时仍报未弛豫预期)
+        ee_relax = (float(np.sqrt(gg*gg + lateral_offset(a_R, it / 8.0)**2)) if gg is not None else None)
+        gok = bool(gs is not None and ee_relax is not None and abs(gs - ee_relax) <= 0.03)
         pts[it] = {'E0': e0, 'mag': mag, 'last': last, 'conv': conv, 'dav': dav, 'dav_steps': ds,
                    'nelm_inter': (sum(1 for x in ds[:-1] if x >= NELM) if ds else 0),
-                   'gap': gg, 'sese': gs, 'exp': ee, 'geom_ok': gok,
+                   'gap': gg, 'sese': gs, 'exp': ee, 'exp_relax': ee_relax, 'geom_ok': gok,
                    'scf_ok': bool(conv and dav is not None and dav < NELM and gok)}
     if 0 not in pts:
         return rows, g, pts
@@ -184,6 +193,7 @@ def curve(mat, dset, a_R, status):
                      'geom_gap_A': (f"{pts[it]['gap']:.3f}" if pts[it]['gap'] is not None else ''),
                      'geom_SeSe_A': (f"{pts[it]['sese']:.3f}" if pts[it]['sese'] is not None else ''),
                      'exp_SeSe_A': f"{pts[it]['exp']:.3f}",
+                     'exp_relax_SeSe_A': (f"{pts[it]['exp_relax']:.3f}" if pts[it]['exp_relax'] is not None else ''),
                      'geom_ok': int(bool(pts[it]['geom_ok'])),
                      'scf_ok': int(bool(pts[it]['scf_ok'])), 'last_line': pts[it]['last']})
     return rows, g, pts

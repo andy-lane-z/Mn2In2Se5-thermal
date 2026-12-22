@@ -19,6 +19,10 @@
    "GSFE_correct_t1": 3.723,
    "GSFE_correct_t1_source": "computed from 01_structures/<mat>/GSFE/t_8/POSCAR (t=1.0); old 结构检查 values 3.631/3.5377 VOID (old builder target-geometry check)",
    "GSFE_se_overlap_t1": 3.106
-  }
+  },
+  "dE_over_A_mJ_m2": 126.48605304047963,
+  "gamma_t1_mJ_m2": 16.348642041952772,
+  "ratio_gamma_t1_over_dE_A": 0.12925252744443436,
+  "gate_ratio_le_2": true
  }
 }

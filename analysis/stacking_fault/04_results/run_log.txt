@@ -384,3 +384,8 @@ Submitted batch job 6275776
 Submitted batch job 6275777 
 12-21 18:18:35   JOBMAP crash-fallback fullrelax/Mn2In2Se5_Rprime_isif3 job=6275777 squeue="6275777 Mn2In2Se5_Rprime_isif3 /public/home/wangchao/work/stacking_fault/fullrelax/Mn2In2Se5_Rprime_isif3"
 12-21 18:18:35 === done
+12-22 01:30:08 === crash fallback (ISTART=0) submit: [('Mn2In2Se5', 4)]
+12-22 01:30:13   submit Mn2In2Se5_t4 (ISTART=0 scratch): WAVECAR_present=0 ISTART = 0 LWAVE  = .TRUE.
+Submitted batch job 6276445 
+12-22 01:30:15   JOBMAP crash-fallback t=4 job=6276445 dir=$HOME/work/stacking_fault/gsfe/Mn2In2Se5_t4 squeue="6276445 Mn2In2Se5_gsfe_t4 /public/home/wangchao/work/stacking_fault/gsfe/Mn2In2Se5_t4"
+12-22 01:30:15 === crash fallback submit done
