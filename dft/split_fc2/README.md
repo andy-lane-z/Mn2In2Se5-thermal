@@ -23,6 +23,28 @@ phonons enough to lower κ_in. Step 1 (`../split_gamma/`) showed that removing t
 Bond-length check before writing: all 32 Mn × 6 Mn–Se bonds, tolerance 0.0005 Å → max deviation 0.0000 Å (PASS).
 20 VASP runs total. Work directory `~/work/split_fc2_run/` (outside the repository).
 
+## 1b. Resource note (2026-12-23; user review — memory, partition, time limit)
+
+- **Memory**: the OUTCAR "Maximum memory used (kb): 3905940" is the **per-MPI-rank** peak, not the job total.
+  Measured on cu71 for job 6278641 (144 atoms, 48 ranks): 48 vasp_std ranks × ~3.72 GB ≈ **178.7 GB** total
+  (sum of RSS over the node = 178.68 GB). Node cu71: 251 GB RAM, 0 swap; while our job ran there another job
+  shared the node (used 227 GB, free 20 GB) and at 16:12 the job was **killed by the OOM killer** (rank 44,
+  signal 9; sacct FAILED 1:0, elapsed 21:28). So the 256 GB mem-64G nodes cannot hold the 144-atom job
+  together with other work: **per user rule, back to `cpu192` queue** (no change to cores/KPAR/NCORE).
+  Ref jobs resubmitted on cpu192 (6278765 l0.0, 6278766 l0.5); the failed l0.0/ref outputs were removed
+  (INCAR/KPOINTS/POSCAR/POTCAR kept) so it reruns cleanly.
+- **Time limit**: `run_set.sh` requests 2 days but the job reports TimeLimit=1-00:00:00 (24 h, clamped by the
+  partition/QOS); ref ~5 h fits, disp 9 × ~3.8 h ≈ 34 h needs one time-limit resubmission.
+- **Pipeline hardening**: ssh/squeue return code checked (failed/timed-out query skipped); a job counts as
+  gone only after two consecutive successful queries show it absent; a stopped disp job is resubmitted only
+  when a time-limit stop is confirmed (DUE TO TIME LIMIT / state TIMEOUT), otherwise STOP and report; before
+  resubmitting, a fresh successful query confirms the set has no queued/running job; l0.0 and l0.5 jobs are
+  kept on different nodes; restart-safe (jobs already queued/running are adopted, never resubmitted).
+- **Kappa scattering-rate weight**: `mk0` already contains the q-point weights (κ = Σ mk0 / N); the earlier
+  `wgt = wq * kx * sel` double-counted them. Fixed to `wgt = kx * sel`: 300 K, 1–2 THz, κ_xx-weighted
+  mean 4πΓ: FM_ctl **0.1090 THz (ps⁻¹)**, prod **0.1113 THz** (was 0.1145 / —). The rate table lists prod and
+  keeps direct (vs FM_ctl) and difference (vs prod) methods separate.
+
 ## 2. Gates (ref first, then disp)
 
 | check | l0.0 | l0.5 |

@@ -103,7 +103,8 @@ def main():
     P("\n=== 300 K, 1-2 THz, kappa_xx-weighted mean scattering rate 4*pi*Gamma (THz = ps^-1)")
     rate_rows = {}
     groups = {"lambda=0 (diff)": "diff_l0.0", "lambda=0.5 (diff)": "diff_l0.5", "lambda=1 (FM_ctl)": "FM_ctl",
-              "lambda=0 (direct fit)": "fit_l0.0", "lambda=0.5 (direct fit)": "fit_l0.5"}
+              "lambda=0 (direct fit)": "fit_l0.0", "lambda=0.5 (direct fit)": "fit_l0.5",
+              "prod (reference)": "prod"}
     for label, s in groups.items():
         if s not in B: continue
         b = B[s]
@@ -111,7 +112,9 @@ def main():
         sel = (freq >= 1.0) & (freq <= 2.0)
         kx = b["mk0"][i300, :, :, 0]
         g = b["g0"][i300]
-        wgt = wq[:, None] * kx * sel
+        # mk0 already contains the q-point weights (kappa = sum(mk0)/N, see kappa_extrinsic.py cmd_bases),
+        # so do NOT multiply by the q weights again (user review 2026-12-23: was a double weight)
+        wgt = kx * sel
         den = float(wgt.sum())
         rate = float((wgt * (4 * np.pi * g)).sum() / den) if den > 0 else None
         fmean = float((wgt * freq).sum() / den) if den > 0 else None
