@@ -70,7 +70,6 @@ def main():
     # --- ratios
     if have_fm and have_prod:
         P("\n=== ratios")
-        P("T      R_direct(0.0)  R_direct(0.5)  R_diff(0.0)   R_diff(0.5)   |dR|/R (0.0)  |dR|/R (0.5)   FM_ctl/prod")
         out["ratios"] = {}
         for i, t in enumerate(T):
             r = {}
@@ -82,9 +81,7 @@ def main():
             r["FM_ctl_over_prod"] = float(B["FM_ctl"]["kappa0"][i, 0] / B["prod"]["kappa0"][i, 0])
             out["ratios"][str(int(t))] = r
             def fmt(x): return "   —   " if x is None else f"{x:8.3f}"
-            P(f"{int(t):4d}  {fmt(r['l0.0']['R_direct'])}      {fmt(r['l0.5']['R_direct'])}     {fmt(r['l0.0']['R_diff'])}     {fmt(r['l0.5']['R_diff'])}     "
-              + (fmt(r['l0.0']['rel_gap']) if r['l0.0']['rel_gap'] is not None else "   —   ") + "      "
-              + (fmt(r['l0.5']['rel_gap']) if r['l0.5']['rel_gap'] is not None else "   —   ") + f"     {r['FM_ctl_over_prod']:.3f}")
+            P(f"{int(t):4d}  " + "  ".join(f"{l}: R_direct {fmt(v['R_direct'])} R_diff {fmt(v['R_diff'])} gap {fmt(v['rel_gap'])}" for l, v in r.items() if isinstance(v, dict)) + f"   FM_ctl/prod {r['FM_ctl_over_prod']:.3f}")
     # --- criterion
     if f"fit_l0.5" in B and "FM_ctl" in B:
         r05 = out["ratios"][str(int(T[i300]))]["l0.5"]["R_direct"]

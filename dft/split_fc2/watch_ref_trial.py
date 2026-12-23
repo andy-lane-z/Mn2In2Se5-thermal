@@ -99,6 +99,10 @@ def main():
     ratio = per / FMCTL_PER_ITER_MIN
     log(f"timing window end: {time.strftime('%H:%M:%S')} iters={i2}; {di} iterations in {dt:.1f} min -> {per:.2f} min/iteration "
         f"(FM_ctl ref {FMCTL_PER_ITER_MIN:.2f} -> ratio {ratio:.2f}x) " + ("SLOW (>1.5x)" if ratio > 1.5 else "OK (<=1.5x)"))
+    # test-only projections for the disp job (6 h vs 24 h); the decision is re-made after the ref finishes
+    for t, nm in (("06:00:00", "spfc2t6"), ("24:00:00", "spfc2t24")):
+        rc, out, _ = ssh(f"cd ~/{a.remote_work} && sbatch --test-only --partition=cpu192 --time={t} --job-name={nm} run_set.sh l0.5 disp 2>&1 | tail -1")
+        log(f"test-only time={t}: {out.strip()}")
     log("=== REF TRIAL REPORT READY")
     sys.exit(0)
 

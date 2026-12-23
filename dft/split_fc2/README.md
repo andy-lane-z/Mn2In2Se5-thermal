@@ -80,6 +80,32 @@ Bond-length check before writing: all 32 Mn × 6 Mn–Se bonds, tolerance 0.0005
   the node-memory check covers every node of a job and reports the minimum; κ runs 4 sets:
   prod, FM_ctl, fit_l0.5, diff_l0.5; report R(0.5) (direct and difference methods, within 5 %).
 
+## 1d. v5 changes (2026-12-23, user review): kappa fix, ref no-resubmit, disp split option
+
+- **`kappa_split_fc2.py` crash fixed**: the ratio table header still named R_direct(0.0)/R_diff(0.0) and the row
+  printer read `r['l0.0']` → KeyError with l0.5 only. Header line removed; the row is now built from the
+  `LS` entries present (only l0.5), `r.items() if isinstance(v, dict)`, plus FM_ctl/prod. Fake end-to-end test
+  (temp dir, fit_l0.5 := FM_ctl bases, diff_l0.5 := prod bases; deleted afterwards): R_direct = R_diff = 1.000
+  and gap 0.000 at all six T, criterion and scattering-rate table print normally.
+- **ref is never auto-resubmitted**: if the ref job leaves the queue without finishing, the pipeline logs the
+  iteration count and the last energies and STOPS (report); a time-limit stop is reported the same way.
+- **disp split option**: after the ref passes, the pipeline runs two `sbatch --test-only` projections
+  (`--time=06:00:00` and `--time=24:00:00`, `run_set.sh l0.5 disp`). If the 6 h job starts **≥ 12 h earlier**
+  than the 24 h job, disp is split into **9 frame jobs** (`run_set.sh l0.5 disp disp-01` … `disp-09`, 6 h each,
+  names `spfc2d_l0.5_f01..f09`); otherwise one 24 h job (`spfc2d_l0.5`) as before. Split frames are tracked
+  per frame (no two jobs for one frame), are **not resubmitted**, and a frame that hits its 6 h limit without
+  finishing stops the pipeline and is reported (with iterations/energies). The single 24 h job is resubmitted
+  only on a confirmed time limit. Every disp job gets the node-memory check (all its nodes, minimum; < 20 GB
+  → WARNING recorded). `run_set.sh` (this directory only; `spin_disorder_fc2` untouched) changed one line:
+  `for d in "$D"/disp-*; do` → `for d in "$D"/${3:-disp-*}; do`.
+- **test-only at 2026-12-23 16:39 (jzzn)**: both 6 h and 24 h → `2028-05-29T08:57:26` (identical → currently no
+  advantage; the decision is re-made after the ref finishes, as instructed).
+- **disk**: `l0.5/ref/WAVECAR` = 7,695,114,048 B ≈ 7.70 GB → 9 copies ≈ 69 GB; `/public` has 481 TB available
+  (41 % used), `~/work` uses 144 GB → fits.
+- ref job 6278766 unchanged: TimeLimit 08:00:00; StartTime projection moves with the queue
+  (2026-12-24 16:08 → 2026-12-25 03:52 → 2026-12-25 09:56 at 16:41); SchedNodeList cu46; Reason Priority.
+- `watch_ref_trial.py` (first-report watcher) also records both `--test-only` projections.
+
 ## 2. Gates (ref first, then disp)
 
 | check | l0.0 | l0.5 |

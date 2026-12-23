@@ -35,7 +35,7 @@ case $STAGE in
   ref)  run "$D/ref" ;;
   disp)
     [ -f "$D/ref/WAVECAR" ] || { echo "run the ref stage first"; exit 1; }
-    for d in "$D"/disp-*; do
+    for d in "$D"/${3:-disp-*}; do
       grep -q "General timing" "$d/OUTCAR" 2>/dev/null || cp "$D/ref/WAVECAR" "$d/"
       run "$d"
       rm -f "$d/WAVECAR"
