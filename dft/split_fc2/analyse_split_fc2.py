@@ -35,7 +35,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", required=True); ap.add_argument("--work", required=True)
     ap.add_argument("--step1-work", required=True)
+    ap.add_argument("--sets", nargs="+", default=["l0.5"], help="sets to fit (l0.5 only since 2026-12-23)")
     a = ap.parse_args()
+    sets = list(a.sets)
     repo, work, s1work = Path(a.repo).resolve(), Path(a.work), Path(a.step1_work)
     sys.path.insert(0, str(repo / "dft" / "spin_disorder_fc2"))
     import analyse as A
@@ -61,7 +63,7 @@ def main():
 
     out = {"sets": {}, "problems": []}
     fit_fc, diff_fc = {}, {}
-    for s in SETS:
+    for s in sets:
         d = work / s
         man = json.load(open(d / "displacements.json"))
         spins = np.array(man["spins"], int)

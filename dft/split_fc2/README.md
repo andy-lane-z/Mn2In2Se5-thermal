@@ -62,6 +62,24 @@ Bond-length check before writing: all 32 Mn × 6 Mn–Se bonds, tolerance 0.0005
   mean 4πΓ: FM_ctl **0.1090 THz (ps⁻¹)**, prod **0.1113 THz** (was 0.1145 / —). The rate table lists prod and
   keeps direct (vs FM_ctl) and difference (vs prod) methods separate.
 
+## 1c. Scope change (2026-12-23, user): **only l0.5**; l0.0 cancelled
+
+- **l0.0 is cancelled** (ref job 6278765 cancelled; its generated inputs are kept on disk under
+  `~/work/split_fc2_run/l0.0/`, not deleted). Reason: the decision criterion only needs R(0.5); cancelling l0.0
+  saves ~1900 core-h. The l0.0 entry in `SETS` is unused; all scripts now default to `--sets l0.5`.
+- **Node selection for the ref** (user instruction: dual-node trial on cpu192-mem-64G, nodes with idle ≥ 24 cores
+  and free memory ≥ 130 GB, excluding cu96/cu97): `sinfo -N -p cpu192-mem-64G -o "%N %C %e"` at 2026-12-23 16:31
+  showed **no qualifying node** (40 nodes; closest: cu65 48 idle / 108 GB, cu71 8 idle / 146 GB, cu69 0 idle /
+  144 GB, cu70 0 idle / 131 GB; cu65 has the cores but < 130 GB, the big-memory nodes have no free cores).
+  Therefore the fallback was used: keep job 6278766, `scontrol update JobId=6278766 TimeLimit=08:00:00`
+  (now TimeLimit 08:00:00, **StartTime 2026-12-24 16:08:44**, SchedNodeList cu46, Reason Priority), i.e. cpu192
+  single-node 48 cores, 8 h request. (Before the change it was 24 h, StartTime 2027-01-05 04:53.)
+- **Scripts**: `--sets l0.5` added to `run_split_fc2_pipeline.py`, `check_refs.py`, `analyse_split_fc2.py`;
+  pipeline v4: ref time 08:00:00, disp time 24:00:00; disp and resubmissions use the partition/node settings
+  that the ref actually ran on (cpu192, single-node 48 cores unless `--nodes 2 --ntasks-per-node 24` is passed);
+  the node-memory check covers every node of a job and reports the minimum; κ runs 4 sets:
+  prod, FM_ctl, fit_l0.5, diff_l0.5; report R(0.5) (direct and difference methods, within 5 %).
+
 ## 2. Gates (ref first, then disp)
 
 | check | l0.0 | l0.5 |

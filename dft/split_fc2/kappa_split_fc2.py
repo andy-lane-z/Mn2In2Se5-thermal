@@ -29,7 +29,8 @@ def main():
     ap.add_argument("--out", default=None)
     a = ap.parse_args()
     kwork = Path(a.kwork)
-    sets = ["prod", "FM_ctl", "fit_l0.0", "fit_l0.5", "diff_l0.0", "diff_l0.5"]
+    sets = ["prod", "FM_ctl", "fit_l0.5", "diff_l0.5"]     # lambda=0 cancelled 2026-12-23
+    LS = ["l0.5"]
     B, meta = {}, None
     for s in sets:
         d = kwork / "run" / s
@@ -48,7 +49,7 @@ def main():
 
     P("=== intrinsic RTA kappa (W/mK), mesh 16x16x4, production fc3; T =", list(T))
     P("set        " + "".join(f"{int(t):>10d}" for t in T) + "   (xx / zz)")
-    for s in ["prod", "FM_ctl", "fit_l0.0", "fit_l0.5", "diff_l0.0", "diff_l0.5"]:
+    for s in sets:
         if s not in B: continue
         k = B[s]["kappa0"][:, [0, 2]]
         P(f"{s:10s} " + "".join(f"{k[i,0]:6.3f}/{k[i,1]:4.3f}" for i in range(len(T))))
@@ -73,7 +74,7 @@ def main():
         out["ratios"] = {}
         for i, t in enumerate(T):
             r = {}
-            for l in ("l0.0", "l0.5"):
+            for l in LS:
                 rd = B[f"fit_{l}"]["kappa0"][i, 0] / B["FM_ctl"]["kappa0"][i, 0] if f"fit_{l}" in B else None
                 rf = B[f"diff_{l}"]["kappa0"][i, 0] / B["prod"]["kappa0"][i, 0] if f"diff_{l}" in B else None
                 r[l] = {"R_direct": rd, "R_diff": rf,
@@ -93,7 +94,7 @@ def main():
         P(f"\ncriterion (300 K, direct R(0.5) = {r05:.3f}): {conclusion}")
         out["criteria"]["R_direct_l0.5_300K"] = {"value": float(r05), "conclusion": conclusion}
     # --- checks on the two R methods (both lambda)
-    for l in ("l0.0", "l0.5"):
+    for l in LS:
         if f"fit_{l}" in B and f"diff_{l}" in B and have_fm and have_prod:
             gap = out["ratios"][str(int(T[i300]))][l]["rel_gap"]
             ok = gap is not None and gap <= 0.05
@@ -102,9 +103,8 @@ def main():
     # --- weighted mean scattering rate 1-2 THz (kappa_xx weighted), 300 K
     P("\n=== 300 K, 1-2 THz, kappa_xx-weighted mean scattering rate 4*pi*Gamma (THz = ps^-1)")
     rate_rows = {}
-    groups = {"lambda=0 (diff)": "diff_l0.0", "lambda=0.5 (diff)": "diff_l0.5", "lambda=1 (FM_ctl)": "FM_ctl",
-              "lambda=0 (direct fit)": "fit_l0.0", "lambda=0.5 (direct fit)": "fit_l0.5",
-              "prod (reference)": "prod"}
+    groups = {"lambda=0.5 (diff)": "diff_l0.5", "lambda=1 (FM_ctl)": "FM_ctl",
+              "lambda=0.5 (direct fit)": "fit_l0.5", "prod (reference)": "prod"}
     for label, s in groups.items():
         if s not in B: continue
         b = B[s]

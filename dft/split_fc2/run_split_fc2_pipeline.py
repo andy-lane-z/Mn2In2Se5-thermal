@@ -1,25 +1,41 @@
 #!/usr/bin/env python3
-'''Hardened DFT pipeline for the split_fc2 test (second step). v3 (2026-12-23, user review).
+'''Hardened DFT pipeline for the split_fc2 test. v4 (2026-12-23, user: only l0.5; dual-node trial fallback).
 
-  - --partition default = cpu192; the partition actually used is logged at start;
-  - squeue failure is NOT swallowed: J=$(squeue ...) || exit 8, then names/ids are parsed from $J;
-  - before judging a job gone: sacct state; RUNNING/PENDING -> skip the round;
-  - job counted gone only after TWO consecutive successful queries show it absent;
-  - resubmit ONLY on a confirmed time-limit stop (DUE TO TIME LIMIT / state TIMEOUT); other stops -> STOP;
-    before resubmitting, a fresh successful query confirms no job of that set is queued/running;
-  - same node for l0.0 and l0.5: warning only (allowed on cpu192), no exit, no waiting for node numbers
-    before submitting the second job;
-  - after a job starts and its SCF has done >= 2 iterations: one node-memory check inside the job
-    (free -m via srun --jobid --overlap); logs total/used/available and warns when available < 20 GB;
-  - restart-safe: disp jobs already queued/running are adopted, never re-submitted;
-  - ref checks gate -> disp only if all pass.
+  - --sets default l0.5 (l0.0 cancelled 2026-12-23; its inputs are kept on disk, never waited for);
+  - --partition default cpu192; the actual partition / node / time settings are logged;
+  - ref submission: --time=<ref-time> (default 08:00:00); disp: --time=<disp-time> (default 24:00:00);
+    --nodes/--ntasks-per-node passed only when --nodes > 1 (dual-node trial; run_set.sh uses $SLURM_NTASKS=48);
+  - squeue failure is NOT swallowed (J=$(squeue ...) || exit 8); failed/timed-out query skips the round;
+  - before judging a job gone: sacct state; RUNNING/PENDING/... -> skip round;
+  - job counted gone only after two consecutive successful queries; resubmit ONLY on confirmed time limit;
+  - same-node: warning only (when >1 set);
+  - node-memory check once per job when SCF has >= 2 iterations: all nodes of the job (NodeList expanded),
+    free -m via srun --jobid --overlap -w <node>; logs each node and the minimum; warns if min < 20 GB;
+  - restart-safe adoption of queued/running jobs;
+  - ref checks gate -> disp only if all pass; check_refs.py / analyse_split_fc2.py get --sets.
 '''
 import argparse, json, re, subprocess, sys, time
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent.parent
 HOST = "jzzn"
-SETS = ["l0.0", "l0.5"]
+SETS = ["l0.5"]
 ALIVE = ("RUNNING", "PENDING", "COMPLETING", "CONFIGURING", "SUSPENDED", "REQUEUED", "RESIZING")
+
+
+def expand_nodes(nl):
+    '''"cu46" / "cu46,cu47" / "cu[46-47]" / "cu[46,48]" -> list of node names'''
+    out = []
+    for part in nl.split(","):
+        m = re.match(r"^(.*)\[([0-9,\-]+)\]$", part.strip())
+        if not m:
+            out.append(part.strip()); continue
+        pre, spec = m.group(1), m.group(2)
+        for tok in spec.split(","):
+            if "-" in tok:
+                a, b = tok.split("-"); out += [f"{pre}{i}" for i in range(int(a), int(b) + 1)]
+            else:
+                out.append(f"{pre}{tok}")
+    return [x for x in out if x]
 
 
 def main():
@@ -28,10 +44,17 @@ def main():
     ap.add_argument("--remote-work", default="work/split_fc2_run")
     ap.add_argument("--local-work", default=str(Path.home() / "work/split_fc2_run"))
     ap.add_argument("--step1-work", default=str(Path.home() / "work/split_gamma_run"))
+    ap.add_argument("--sets", nargs="+", default=["l0.5"])
     ap.add_argument("--partition", default="cpu192")
     ap.add_argument("--exclude", default="")
+    ap.add_argument("--nodes", type=int, default=1)
+    ap.add_argument("--ntasks-per-node", type=int, default=0)
+    ap.add_argument("--ref-time", default="08:00:00")
+    ap.add_argument("--disp-time", default="24:00:00")
     ap.add_argument("--max-resubmit", type=int, default=8)
     a = ap.parse_args()
+    global SETS
+    SETS = list(a.sets)
     repo, lwork = Path(a.repo), Path(a.local_work)
     LOG = lwork / "pipeline_log.txt"
     STATE = lwork / "pipeline_state.json"
@@ -93,6 +116,9 @@ def main():
         return m.group(1)
     def job_node(jid):
         return job_field(jid, "NodeList")
+    def job_nodes(jid):
+        n = job_node(jid)
+        return expand_nodes(n) if n else []
     def job_state(jid):
         if not jid: return None
         rc, out, _ = ssh(f"sacct -j {jid} -n -X -o State 2>/dev/null | head -1")
@@ -110,53 +136,63 @@ def main():
         name = ("spfc2_" if kind == "ref" else "spfc2d_") + s
         stage = "ref" if kind == "ref" else "disp"
         exc = f" --exclude={a.exclude}" if a.exclude else ""
-        rc, out, err = ssh(f"cd ~/{a.remote_work} && sbatch --partition={a.partition}{exc} --job-name={name} run_set.sh {s} {stage}")
+        extra = ""
+        if a.nodes > 1:
+            npn = a.ntasks_per_node if a.ntasks_per_node else (48 // a.nodes)
+            extra = f" --nodes={a.nodes} --ntasks=48 --ntasks-per-node={npn}"
+        t = a.ref_time if kind == "ref" else a.disp_time
+        rc, out, err = ssh(f"cd ~/{a.remote_work} && sbatch --partition={a.partition}{exc}{extra} --time={t} --job-name={name} run_set.sh {s} {stage}")
         m = re.search(r"Submitted batch job (\d+)", out or "")
         if rc != 0 or not m:
             die(f"sbatch {kind} {s} failed: rc={rc} out={out!r} err={err!r}")
-        log(f"  submitted {kind} {s}: job {m.group(1)} (partition={a.partition}{' exclude=' + a.exclude if a.exclude else ''})")
+        log(f"  submitted {kind} {s}: job {m.group(1)} (partition={a.partition}{' exclude=' + a.exclude if a.exclude else ''}"
+            f"{' nodes=' + str(a.nodes) + ' ntasks-per-node=' + str(a.ntasks_per_node or 48 // a.nodes) if a.nodes > 1 else ''} time={t})")
         return m.group(1)
     def iters(kind, s):
         pat = f"{s}/ref/OUTCAR" if kind == "ref" else f"{s}/disp-*/OUTCAR"
         rc, out, _ = ssh(f"cat ~/{a.remote_work}/{pat} 2>/dev/null | grep -c 'Iteration' || true")
         try: return int(out.strip() or 0)
         except Exception: return None
-    def node_free(jid):
-        rc, out, _ = ssh(f"srun --jobid={jid} --overlap -n 1 bash -c 'free -m' 2>/dev/null")
+    def node_free_one(jid, node):
+        rc, out, _ = ssh(f"srun --jobid={jid} --overlap -w {node} -n 1 bash -c 'free -m' 2>/dev/null")
         if rc != 0: return None
         m = re.search(r"Mem:\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)", out)
         if not m: return None
         total, used, free, shared, bc, avail = [int(x) for x in m.groups()]
         return {"total_GB": total / 1024, "used_GB": used / 1024, "free_GB": free / 1024, "avail_GB": avail / 1024}
     def maybe_check_mem(kind):
-        '''one node-memory check per job, once its SCF has >= 2 iterations'''
+        '''one node-memory check per job (all nodes of the job; min), once its SCF has >= 2 iterations'''
         key = "spfc2_" if kind == "ref" else "spfc2d_"
         for s in SETS:
             jid = st[kind].get(s)
             if not jid or jid in MEM_DONE: continue
-            node = job_node(jid)
-            if not node: continue
+            nodes = job_nodes(jid)
+            if not nodes: continue
             stt = job_state(jid)
             if stt != "RUNNING": continue
             it = iters(kind, s)
             if it is None or it < 2: continue
-            fr = node_free(jid)
             MEM_DONE.add(jid)
-            if fr is None:
-                log(f"  node memory check ({kind} {s}, job {jid}, node {node}) failed (srun --overlap unavailable)")
+            res = {nd: node_free_one(jid, nd) for nd in nodes}
+            good = {nd: v for nd, v in res.items() if v}
+            if not good:
+                log(f"  node memory check ({kind} {s}, job {jid}, nodes {nodes}) failed (srun --overlap unavailable)")
                 continue
-            log(f"  node memory ({kind} {s}, job {jid}, node {node}, SCF iterations {it}): total {fr['total_GB']:.0f} GB, used {fr['used_GB']:.0f} GB, available {fr['avail_GB']:.0f} GB")
-            if fr["avail_GB"] < 20:
-                log(f"  WARNING: available memory {fr['avail_GB']:.0f} GB < 20 GB for {kind} {s} (job uses ~179 GB) -> report to user")
-                st.setdefault("mem_warn", []).append({"kind": kind, "set": s, "job": jid, "node": node, "avail_GB": fr["avail_GB"]})
+            avail = min(v["avail_GB"] for v in good.values())
+            det = "; ".join(f"{nd}: total {v['total_GB']:.0f} GB, used {v['used_GB']:.0f} GB, available {v['avail_GB']:.0f} GB" for nd, v in good.items())
+            log(f"  node memory ({kind} {s}, job {jid}, SCF iterations {it}): {det} ; min available = {avail:.0f} GB")
+            if avail < 20:
+                log(f"  WARNING: min available memory {avail:.0f} GB < 20 GB for {kind} {s} (job uses ~179 GB) -> report to user")
+                st.setdefault("mem_warn", []).append({"kind": kind, "set": s, "job": jid, "nodes": nodes, "avail_GB": avail})
                 save_state(st)
 
     st = load_state()
     st.setdefault("ref", {}); st.setdefault("disp", {})
-    log(f"=== SPLIT_FC2 pipeline v3 start: partition={a.partition!r} exclude={a.exclude!r} remote=~/{a.remote_work}")
+    log(f"=== SPLIT_FC2 pipeline v4 start: sets={SETS} partition={a.partition!r} exclude={a.exclude!r} "
+        f"nodes={a.nodes} ntasks-per-node={a.ntasks_per_node or '-'} ref_time={a.ref_time} disp_time={a.disp_time} remote=~/{a.remote_work}")
 
     # ---------------- stage 0: refs
-    log("=== stage 0: wait 2 ref runs")
+    log(f"=== stage 0: wait {len(SETS)} ref run(s): {SETS}")
     q = query()
     if q is None: die("initial query failed (ssh/squeue rc != 0)")
     for s in SETS:
@@ -164,10 +200,10 @@ def main():
         if jid: st["ref"][s] = jid
     save_state(st)
     log(f"  ref jobs: {st['ref']}; nodes: " + str({s: job_node(st['ref'].get(s)) for s in SETS}))
-    if st["ref"].get("l0.0") and st["ref"].get("l0.5"):
-        n0, n1 = job_node(st["ref"]["l0.0"]), job_node(st["ref"]["l0.5"])
-        if n0 and n1 and n0 == n1:
-            log(f"  WARNING: both ref jobs on the same node {n0} (allowed on {a.partition}; node memory will be checked)")
+    ns = [job_node(st["ref"].get(s)) for s in SETS]
+    ns = [x for x in ns if x]
+    if len(SETS) > 1 and len(ns) == len(SETS) and len(set(ns)) == 1:
+        log(f"  WARNING: both ref jobs on the same node {ns[0]} (allowed on {a.partition}; node memory will be checked)")
     miss = {s: 0 for s in SETS}
     while True:
         q = query()
@@ -204,7 +240,8 @@ def main():
     for s in SETS:
         subprocess.run(["rsync", "-az", "-e", "ssh -o BatchMode=yes", f"{HOST}:{a.remote_work}/{s}/ref/OUTCAR",
                         str(lwork / s / "ref" / "OUTCAR")], check=True)
-    r = subprocess.run([sys.executable, str(repo / "dft" / "split_fc2" / "check_refs.py"), "--repo", str(repo), "--work", str(lwork)], capture_output=True, text=True)
+    r = subprocess.run([sys.executable, str(repo / "dft" / "split_fc2" / "check_refs.py"),
+                        "--repo", str(repo), "--work", str(lwork), "--sets"] + SETS, capture_output=True, text=True)
     log(r.stdout)
     if r.returncode != 0:
         log(r.stderr[-500:]); die("ref checks failed; disp NOT submitted")
@@ -230,8 +267,9 @@ def main():
     save_state(st)
     nodes = {s: job_node(st["disp"].get(s)) for s in SETS}
     log(f"  disp job nodes: {nodes}")
-    if nodes["l0.0"] and nodes["l0.5"] and nodes["l0.0"] == nodes["l0.5"]:
-        log(f"  WARNING: both disp jobs on the same node {nodes['l0.0']} (allowed on {a.partition}; node memory will be checked)")
+    ns = [x for x in nodes.values() if x]
+    if len(SETS) > 1 and len(ns) == len(SETS) and len(set(ns)) == 1:
+        log(f"  WARNING: both disp jobs on the same node {ns[0]} (allowed on {a.partition}; node memory will be checked)")
 
     # ---------------- stage 3: wait disp
     log("=== stage 2: wait displaced runs (9 frames each; resubmit only on confirmed time limit)")
@@ -277,7 +315,7 @@ def main():
                         f"{HOST}:{a.remote_work}/", str(lwork) + "/"], capture_output=True, text=True)
     log("rsync rc=%d %s" % (r.returncode, r.stderr[-300:]))
     r = subprocess.run([sys.executable, str(repo / "dft" / "split_fc2" / "analyse_split_fc2.py"),
-                        "--repo", str(repo), "--work", str(lwork), "--step1-work", a.step1_work], capture_output=True, text=True)
+                        "--repo", str(repo), "--work", str(lwork), "--step1-work", a.step1_work, "--sets"] + SETS, capture_output=True, text=True)
     log(r.stdout[-8000:])
     if r.returncode != 0:
         log(r.stderr[-1500:]); die("analyse_split_fc2 failed / problems")

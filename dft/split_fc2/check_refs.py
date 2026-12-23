@@ -22,11 +22,13 @@ def _imp(repo):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", required=True); ap.add_argument("--work", required=True)
+    ap.add_argument("--sets", nargs="+", default=["l0.5"], help="sets to check (l0.5 only since 2026-12-23)")
     a = ap.parse_args()
     repo, work = Path(a.repo).resolve(), Path(a.work)
     A = _imp(repo)
     rows = []; ok = True
-    for name, gate in GATES.items():
+    for name in a.sets:
+        gate = GATES[name]
         d = work / name
         lay = json.load(open(d / "displacements.json"))["layer"]
         lay = np.array(lay, int)

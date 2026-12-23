@@ -33,7 +33,7 @@ def main():
     ap.add_argument("--threads", default="8")
     a = ap.parse_args()
     repo, work, kwork = Path(a.repo).resolve(), Path(a.work), Path(a.kwork)
-    sets = ["prod", "FM_ctl", "fit_l0.0", "fit_l0.5", "diff_l0.0", "diff_l0.5"]
+    sets = ["prod", "FM_ctl", "fit_l0.5", "diff_l0.5"]     # lambda=0 cancelled 2026-12-23
     if a.only:
         sets = a.only
     # stage files locally
