@@ -69,6 +69,6 @@ At λ=0 the Eg doublet (1.7426/1.7441) and A1g (1.7467) are only 0.003 THz apart
 - 215 AFM Eg at λ=0.5 (1.6077) > λ=1 (1.4895): **成立**.
 - 215 Eu (report only): 2.8993 / 2.7408 / 2.4658 / 2.1173 (prediction 2.80/2.70/2.47/2.12).
 - ν² vs bond difference (long−short): 215 Eg 3.0394 / 2.7321 / 2.3575 / 1.9796 at d_bond 0 / 0.0620 / 0.1238 / 0.1856 Å; 124 Eg 8.1168 / 7.9141 / 7.3767 at 0 / 0.0584 / 0.1166 Å.
-- **Correction (2026-12-23, user)**: the 215 λ=1 Mn–Se bond lengths are **2.6768 / 2.8006 Å** (d_bond 0.1238 Å). The first-step report's "2.6760 / 2.7999 Å" was wrong; the frequencies, criteria and all other values are unaffected (the tracking used the actual structure).
+- **Correction (2026-12-23, user)**: the 215 λ=1 Mn–Se bond lengths are **2.6768 / 2.8006 Å** (exact 2.67676 / 2.80062; d_bond = 0.1239 Å exact, 0.1238 from the rounded bond lengths). The first-step report's "2.6760 / 2.7999 Å" was wrong; the frequencies, criteria and all other values are unaffected (the tracking used the actual structure).
 
 **Cost / anomalies.** 213 core-hours (48 cores/job): refs 7.1, disp 206 (215: 4×44.8–45.0 min; 124: 3×24.4–27.0 min). 6 jobs (3 refs + 3 disp of the 124 series) failed after 4 s on nodes cu96/cu97 (`libquadmath.so.0` missing, exit 127) — resubmitted pinned to cu66 with `--nodelist=cu66`; all completed. No parameter or setting changed.
