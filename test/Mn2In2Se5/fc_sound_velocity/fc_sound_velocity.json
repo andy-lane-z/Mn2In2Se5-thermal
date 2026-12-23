@@ -1,7 +1,7 @@
 [
  {
-  "label": "MnIn2Se4 4x4x1 (the FC2 that was too soft)",
-  "fc2": "../../MnIn2Se4/fit_cut3_6p45/fc2.hdf5",
+  "label": "MnIn2Se4 4x4x1 (DO_NOT_USE, the FC2 that was too soft)",
+  "fc2": "../../MnIn2Se4/fit_cut3_6p45/fc2_441_DO_NOT_USE.hdf5",
   "poscar": "../../MnIn2Se4/fit/POSCAR",
   "supercell": [
    4,
@@ -74,8 +74,8 @@
   "gamma_point_offset_THz": 3.2e-05
  },
  {
-  "label": "Mn2In2Se5 fit/ 4x4x1 (other revision)",
-  "fc2": "../fit/fc2.hdf5",
+  "label": "Mn2In2Se5 fit/ 4x4x1 (NOT_PRODUCTION, other revision)",
+  "fc2": "../fit/fc2_NOT_PRODUCTION.hdf5",
   "poscar": "../fit/POSCAR",
   "supercell": [
    4,

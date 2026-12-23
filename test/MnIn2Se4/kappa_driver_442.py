@@ -48,7 +48,7 @@ if os.path.exists(os.path.expanduser("~/.no-local-compute")):
 ROOT = os.path.dirname(os.path.abspath(__file__))
 POSCAR = f"{ROOT}/fit/POSCAR"
 FC3 = f"{ROOT}/fit_cut3_6p45/fc3.hdf5"          # 4x4x1, cutoff 6.45 A
-FC2_441 = f"{ROOT}/fit_cut3_6p45/fc2.hdf5"      # 4x4x1 (old, for comparison)
+FC2_441 = f"{ROOT}/fit_cut3_6p45/fc2_441_DO_NOT_USE.hdf5"      # 4x4x1 old, DO_NOT_USE (441-vs-442 control only)
 FC2_442 = f"{ROOT}/fc2_442_phonon/fc2.hdf5"     # 4x4x2 (new)
 
 SUPERCELL_FC3 = [[4, 0, 0], [0, 4, 0], [0, 0, 1]]

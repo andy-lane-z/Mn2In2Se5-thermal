@@ -18,7 +18,7 @@ git push origin master
 If `--ff-only` fails, something new has been pushed to master: stop and report, do not force-push.
 
 After merging, check: the root contains only `Mn2In2Se5/ MnIn2Se4/ experiment/ analysis/ protocol/ README.md .gitignore`;
-and `Mn2In2Se5/data/kappa/kappa_main_T100-800K.csv` has the same md5 as the file of the same name in the original `Mn2In2Se5_441-thermal`.
+and `Mn2In2Se5/data/kappa_INVALID/kappa_main_T100-800K.csv` has the same md5 as the file of the same name in the original `Mn2In2Se5_441-thermal`.
 
 ## 2. Upload the Mn₂In₂Se₅ force constants and DFT inputs (read-only copy; change nothing on the cluster)
 

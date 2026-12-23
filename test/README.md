@@ -26,13 +26,14 @@ MnIn2Se4/
     POSCAR / SPOSCAR              primitive cell / 4×4×1 supercell (112 atoms)
     dataset_disps.npy             training-set displacements (45 frames)
     dataset_forces.npy            training-set forces
-    fc2.hdf5 / fc3.hdf5           force constants in phono3py format (input for the downstream κ)
+    fc2_DO_NOT_USE.hdf5 / fc3_DO_NOT_USE.hdf5   old 4×4×1 fit FORCE CONSTANTS — DO NOT USE
+                                  (production 124: fc2_442_phonon/fc2.hdf5 + fit_cut3_6p45/fc3.hdf5)
   phono3py_disp.yaml              phono3py input (primitive cell + displacement information)
-  shengbte_export/                ShengBTE-format export (converted from the fc2/fc3 above)
+  shengbte_export_INVALID/        ShengBTE-format export — INVALID (incomplete FC3; kept as evidence)
     FORCE_CONSTANTS_2ND/3RD
     POSCAR
-  kappa_shengbte_20x20x5/         production setting: ShengBTE iterative solution @ 20×20×5 (2000 q-points)
-  kappa_shengbte_11x11x11/        same-mesh control: ShengBTE iterative solution @ 11×11×11 (1331 q-points)
+  kappa_shengbte_20x20x5_INVALID/ ShengBTE iterative @ 20×20×5 — INVALID (CONTROL misplaced Mn; see report §8)
+  kappa_shengbte_11x11x11_INVALID/ ShengBTE iterative @ 11×11×11 — INVALID (same FC3 defect)
   kappa_phono3py_lbte_11x11x11/   direct phono3py solution @ 11×11×11 (1331 q-points)
 
 Mn2In2Se5/
@@ -43,10 +44,10 @@ Mn2In2Se5/
     POSCAR / SPOSCAR
     BORN                          dielectric/Born effective charges (NAC=off at this step; for checking only)
     dataset_disps.npy / dataset_forces.npy54 frames
-    fc2.hdf5 / fc3.hdf5
+    fc2_NOT_PRODUCTION.hdf5 / fc3_NOT_PRODUCTION.hdf5   NOT production (production 215: Mn2In2Se5/fc/)
   phono3py_disp.yaml
-  shengbte_export/                ShengBTE format (used by step6)
-  kappa_shengbte_16x16x4/         production result: ShengBTE iterative solution @ 16×16×4
+  shengbte_export_INVALID/        ShengBTE format — INVALID (not used)
+  kappa_shengbte_16x16x4/         production result: ShengBTE iterative @ 16×16×4 (FC3 complete, 9164 triplets)
 ```
 
 Each kappa_* directory contains:

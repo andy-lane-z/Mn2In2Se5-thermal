@@ -41,7 +41,7 @@ All energies in eV, lengths in Å, κ in W m⁻¹ K⁻¹, temperature 300 K unle
 | | |
 |---|---|
 | **Script** | `kappa_driver_442.py` |
-| **Inputs** | `fit_cut3_6p45/fc2.hdf5` (4×4×1, old) or `fc2_442_phonon/fc2.hdf5` (4×4×2, new) |
+| **Inputs** | `fit_cut3_6p45/fc2_441_DO_NOT_USE.hdf5` (4×4×1, old, DO_NOT_USE) or `fc2_442_phonon/fc2.hdf5` (4×4×2, new) |
 | | `fit_cut3_6p45/fc3.hdf5` (FC3, 4×4×1, cutoff 6.45 Å) |
 | | `fit/POSCAR` |
 | **Outputs** | `kappa_results_442.json`, `kappa_results_mn441.json` |
@@ -53,7 +53,7 @@ All energies in eV, lengths in Å, κ in W m⁻¹ K⁻¹, temperature 300 K unle
 | | |
 |---|---|
 | **Script** | `compare_441_vs_442.py` |
-| **Inputs** | `fit/POSCAR`, `fit_cut3_6p45/fc2.hdf5`, `fc2_442_phonon/fc2.hdf5` |
+| **Inputs** | `fit/POSCAR`, `fit_cut3_6p45/fc2_441_DO_NOT_USE.hdf5`, `fc2_442_phonon/fc2.hdf5` |
 | **Output** | `compare_441_vs_442_results.json` |
 | **Result** | 4×4×1: TA 322.9 (−75.87 %); 4×4×2: TA 1348.3 (+0.75 %) |
 
@@ -108,7 +108,7 @@ All energies in eV, lengths in Å, κ in W m⁻¹ K⁻¹, temperature 300 K unle
 | **Writers** | `../../analysis/shengbte_crosscheck/write_fc3_sheng.py` (complete), `write_fc2_sheng.py` |
 | **Inputs** | `fit_cut3_6p45/fc3.hdf5`, `phono3py_disp.yaml` |
 | **Outputs** | `shengbte_corrected/CONTROL_fixed` (Mn at (1,0,1)), `shengbte_corrected/FORCE_CONSTANTS_3RD_complete` (5586 triplets), `shengbte_corrected/triplet_audit.json` |
-| **Findings** | fc3.hdf5 has **5586** non-zero triplets; the old `shengbte_export/FORCE_CONSTANTS_3RD` kept only **3276 (−41.4 %)**; the production `kappa_shengbte_20x20x5/CONTROL` places Mn at **(0,0,0)** instead of **(1,0,1)** (AutoZT [0151]/[0154]) |
+| **Findings** | fc3.hdf5 has **5586** non-zero triplets; the old `shengbte_export_INVALID/FORCE_CONSTANTS_3RD` kept only **3276 (−41.4 %)**; the production `kappa_shengbte_20x20x5_INVALID/CONTROL` places Mn at **(0,0,0)** instead of **(1,0,1)** (AutoZT [0151]/[0154]) |
 | **Consequence** | all ShengBTE κ for MnIn₂Se₄ produced before this fix are invalid |
 | **Why no ShengBTE rerun** | with one unit cell along c, the 4×4×1 FC2 has degenerate minimum images (atom 0–2: both images at 8.1479 Å), so the R-vectors cannot be assigned uniquely |
 
@@ -116,11 +116,11 @@ All energies in eV, lengths in Å, κ in W m⁻¹ K⁻¹, temperature 300 K unle
 
 | Path | Contents |
 |---|---|
-| `fit/` | pheasy FC2+FC3 fit (4×4×1), dataset displacements/forces, fit config and manifest |
-| `fit_cut3_6p45/` | 4×4×1 FC2 + FC3 at cutoff 6.45 Å |
-| `kappa_shengbte_11x11x11/`, `kappa_shengbte_20x20x5/` | ShengBTE runs — **κ invalid** (see §9) |
+| `fit/` | pheasy FC2+FC3 fit (4×4×1), dataset displacements/forces, fit config and manifest — FC2/FC3 renamed `*_DO_NOT_USE` (2026-12-23) |
+| `fit_cut3_6p45/` | 4×4×1 FC2 (`fc2_441_DO_NOT_USE.hdf5`) + FC3 at cutoff 6.45 Å (FC3 = production FC3) |
+| `kappa_shengbte_11x11x11_INVALID/`, `kappa_shengbte_20x20x5_INVALID/` | ShengBTE runs — **κ invalid** (see §9) |
 | `kappa_phono3py_lbte_11x11x11/` | phono3py LBTE output with the *old* 4×4×1 FC2 |
-| `shengbte_export/` | the defective FORCE_CONSTANTS_3RD / CONTROL pair |
+| `shengbte_export_INVALID/` | the defective FORCE_CONSTANTS_3RD / CONTROL pair |
 
 > The 3×3×3 test dataset that originally stood here is documented under
 > `../../MnIn2Se4/` and is superseded by this 4×4×2 work.
@@ -170,11 +170,11 @@ test/MnIn2Se4/
 ├── KAPPA_442_README.md              # §3 narrative
 ├── KAPPA_CUTOFF_SCAN.md             # §5 narrative
 ├── KAPPA_MESH_SCAN.md               # §6 narrative
-├── fit/                             # §10 legacy 4x4x1 fit
-├── fit_cut3_6p45/                   # §10 legacy force constants
+├── fit/                             # §10 legacy 4x4x1 fit (FC2/FC3 *_DO_NOT_USE)
+├── fit_cut3_6p45/                   # §10 legacy (FC2 DO_NOT_USE; FC3 = production FC3)
 ├── kappa_shengbte_*/                # §10 legacy ShengBTE (invalid kappa)
 ├── kappa_phono3py_lbte_11x11x11/    # §10 legacy phono3py (old FC2)
-└── shengbte_export/                 # §10 defective export
+└── shengbte_export_INVALID/         # §10 defective export
 ```
 
 ---

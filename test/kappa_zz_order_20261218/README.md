@@ -26,7 +26,7 @@ the experiment (Para 0.485 vs 0.320) has the opposite order.
 
 ## 1. Rotational-invariance sensitivity
 
-### 1a. Mn₂In₂Se₅ — FC2 swapped to `test/Mn2In2Se5/fit/fc2.hdf5` (4×4×1), FC3 unchanged
+### 1a. Mn₂In₂Se₅ — FC2 swapped to `test/Mn2In2Se5/fit/fc2_NOT_PRODUCTION.hdf5` (4×4×1), FC3 unchanged
 
 The two C44 routes of the 4×4×1 FC2s (q∥c interlayer TA, and in-plane q with the c-polarised TA branch
 identified from the dynamical-matrix eigenvectors, `scripts/c44_generic.py`):
@@ -34,7 +34,7 @@ identified from the dynamical-matrix eigenvectors, `scripts/c44_generic.py`):
 | FC2 | C44(q∥c) | C44(in-plane c-pol) | consistent? |
 |---|---:|---:|---|
 | `Mn2In2Se5/fc/fc2.hdf5` (old production, used for the baseline κ) | 10.269 | 8.479 | no |
-| `test/Mn2In2Se5/fit/fc2.hdf5` (swap) | **9.509** | **9.524** | **yes** |
+| `test/Mn2In2Se5/fit/fc2_NOT_PRODUCTION.hdf5` (swap) | **9.509** | **9.524** | **yes** |
 
 κ with the swapped FC2 (HanHai job 652734, 64 threads, ~318 s) — new vs old:
 

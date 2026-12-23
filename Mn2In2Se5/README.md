@@ -63,7 +63,7 @@ Units W m⁻¹ K⁻¹. At 300 K the in-plane/out-of-plane ratio is about 9.9. Th
 (supercell safe cutoff 6.61 Å); relative fit error 0.415%, 2440 independent parameters; no imaginary frequencies in the phonon spectrum, and the fc2 symmetry breaking over the 12 operations is 1.5×10⁻¹⁴ THz.
 
 **κ (ShengBTE)**: iterative solution (RTA is also written), isotope scattering on (natural abundance), NAC off;
-the cutoff was chosen as 6.51 Å by three criteria — 1-SE, plateau and data volume (`data/kappa/cutoff_scan_S6.json`, `figures/kappa_vs_cutoff.png`).
+the cutoff was chosen as 6.51 Å by three criteria — 1-SE, plateau and data volume (`data/kappa_INVALID/cutoff_scan_S6.json`, `figures/kappa_vs_cutoff.png`).
 
 ## Files
 
@@ -72,7 +72,7 @@ POSCAR                          input structure for S1 (the 9-atom primitive cel
 POSCAR_relaxed                  primitive cell after the S1 relaxation (from fc/phono3py_disp.yaml; the 4×4×1 supercell is generated from it)
 data/dft_inputs/                INCAR, KPOINTS and dft_summary.txt for S1/S2/S4
 config/step6_kappa.step.conf    S6 parameters (solver, mesh, cutoff criteria)
-data/kappa/                     κ(T): CSV, summary JSON, raw ShengBTE BTE.KappaTensorVsT_CONV, cutoff scan
+data/kappa_INVALID/             (superseded/INVALID) κ(T): CSV, summary JSON, raw ShengBTE BTE.KappaTensorVsT_CONV, cutoff scan
 data/phonon/                    phonon_summary.json (stability, fit error), fit_manifest.json, BORN_invalid_not_used
 data/provenance/                fingerprints of the S1–S6 input files (containing internal cluster paths; the repository stays private)
 figures/                        κ(T), anisotropy, cutoff convergence, phonon spectrum (band_nac uses the invalid BORN; ignore it)

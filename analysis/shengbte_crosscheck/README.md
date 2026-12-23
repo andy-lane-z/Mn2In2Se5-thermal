@@ -28,7 +28,7 @@ number alone is not accurate to 10 %.
 
 ## Conclusion
 
-**The ShengBTE κ from S6 on the cluster (`Mn2In2Se5/data/kappa/`) is superseded.** The cause lies neither in ShengBTE nor in the force-constant fit,
+**The ShengBTE κ from S6 on the cluster (`Mn2In2Se5/data/kappa_INVALID/`) is superseded.** The cause lies neither in ShengBTE nor in the force-constant fit,
 but in the format conversion `fc3.hdf5 → FORCE_CONSTANTS_3RD`: AutoZT calls hiphive's `write_to_shengBTE`, which only accepts
 atom pairs that are already the shortest image inside the supercell without wrapping; the 4×4×1 supercell has only one layer along a₃′, so every triplet crossing that boundary is dropped.
 

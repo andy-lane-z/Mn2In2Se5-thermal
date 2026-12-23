@@ -36,7 +36,7 @@ with the results in `analysis/shengbte_crosscheck/README.md`.
 
 ## Reporting and upload
 
-When done, upload to `MnIn2Se4/redo_441/` in this repository following the structure of `Mn2In2Se5/`: `data/kappa`, `data/phonon`, `figures`,
+When done, upload to `MnIn2Se4/redo_441/` in this repository following the structure of `Mn2In2Se5/`: `data/kappa` (note: the old one there is now `data/kappa_INVALID`; the redo should create a fresh `data/kappa`), `data/phonon`, `figures`,
 `fc/` (fc2.hdf5, fc3.hdf5, phono3py_disp.yaml for the selected cutoff).
 Also write a `dft_summary.txt`: the final maximum force of S1, the S2 band gap and total magnetic moment, the S4 equilibrium-frame residual force, the number of frames, and the per-frame magnetic-moment distribution.
 

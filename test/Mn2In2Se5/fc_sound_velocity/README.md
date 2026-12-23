@@ -38,10 +38,10 @@ C₄₄ 9.402 GPa):
 
 | FC2 | interlayer TA | C₄₄ from q ∥ c | vs DFT C₄₄ | verdict |
 |---|---:|---:|---:|---|
-| MnIn₂Se₄ 4×4×1 (the broken one) | 323.2 m/s | 0.55 GPa | **−94.2 %** | reproduces the known 4.2× softening |
+| MnIn₂Se₄ 4×4×1 (DO_NOT_USE, the broken one) | 323.2 m/s | 0.55 GPa | **−94.2 %** | reproduces the known 4.2× softening |
 | MnIn₂Se₄ 4×4×2 (the corrected one) | 1348.1 m/s | 9.54 GPa | **+1.5 %** | reproduces the published result |
 | **Mn₂In₂Se₅ 4×4×1 (`Mn2In2Se5/fc/`, the set the κ runs used)** | **1386.8 m/s** | **10.27 GPa** | — | **normal** |
-| Mn₂In₂Se₅ 4×4×1 (`test/Mn2In2Se5/fit/`, the other revision) | 1334.5 m/s | 9.51 GPa | — | normal |
+| Mn₂In₂Se₅ 4×4×1 (`test/Mn2In2Se5/fit/`, NOT_PRODUCTION revision) | 1334.5 m/s | 9.51 GPa | — | normal |
 
 So the script lands on both established MnIn₂Se₄ values, and Mn₂In₂Se₅'s
 one-layer FC2 comes out where a layered selenide should — not in the collapsed

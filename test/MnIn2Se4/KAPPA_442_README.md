@@ -18,7 +18,7 @@ The same branch from the 4×4×2 fc2 gives **1348.3 m/s** (+0.75%), and the disp
 | solver | phono3py 3.24.0 |
 | fc3 | `fit_cut3_6p45/fc3.hdf5`, **4×4×1 (112 atoms), cutoff 6.45 Å** |
 | fc2 (new) | `fc2_442_phonon/fc2.hdf5`, **4×4×2 (224 atoms)** |
-| fc2 (old, control) | `fit_cut3_6p45/fc2.hdf5`, 4×4×1 |
+| fc2 (old, control, DO_NOT_USE) | `fit_cut3_6p45/fc2_441_DO_NOT_USE.hdf5`, 4×4×1 |
 | mixed supercells | use phono3py's `phonon_supercell_matrix=4×4×2` (fc3 goes through `supercell_matrix=4×4×1`) |
 | primitive-cell matrix | `[[1,1,2],[-1,-2,-1],[1,1,1]]` (consistent with both fits) |
 | mesh | **11×11×11** (isotropic; a 4×4×2 mesh cannot be used with a rhombohedral primitive cell) |

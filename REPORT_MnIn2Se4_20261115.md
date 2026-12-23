@@ -3,6 +3,10 @@
 **Date:** 2026-11-15
 **Scope:** MnIn₂Se₄ (R-3m layered selenide). Mn₂In₂Se₅ results are referenced for comparison.
 
+> **2026-12-23 update:** old force constants and ShengBTE directories in this report were renamed to
+> `*_DO_NOT_USE`, `*_NOT_PRODUCTION` and `*_INVALID` (paths below are updated). Production inputs and their
+> MD5 are listed in `PRODUCTION_INPUTS.md`; check with `python check_production_inputs.py`.
+
 ---
 
 ## 1. Motivation
@@ -821,7 +825,7 @@ All paths are relative to the repository root.
 |---|---|---|---|---|
 | 3 | **FC2 in a 4×4×2 supercell** (7 frames, 0.02 Å) | `test/MnIn2Se4/fc2_442_phonon/frames/disp-0000{1..7}/` (INCAR, KPOINTS, POSCAR, CONTCAR), `fc2_442_phonon/disp_plan.json`, `fc2_442_phonon/POSCAR` | `fc2_442_phonon/fc2.hdf5`, `fc2_442_phonon/FORCE_CONSTANTS`, `fc2_442_phonon/band-dft-cpu.yaml`, `fc2_442_phonon/phonon_summary.json`, `fc2_442_phonon/phonon_fit.log`, `fc2_442_phonon/phonon_band_plot/*.png` | phonopy finite displacement (AutoZT phonon-dft-cpu S1→S3) |
 | 4 | **Interlayer sound velocity / C₄₄** | `test/MnIn2Se4/fc2_442_phonon/fc2.hdf5`, `fc2_442_phonon/POSCAR` | printed table (values in §4 of this report) | `test/MnIn2Se4/fc2_442_phonon/sound_velocity.py` |
-| 5 | **4×4×1 vs 4×4×2** | `test/MnIn2Se4/fit/POSCAR`, `test/MnIn2Se4/fit_cut3_6p45/fc2.hdf5`, `test/MnIn2Se4/fc2_442_phonon/fc2.hdf5` | `test/MnIn2Se4/compare_441_vs_442_results.json` | `test/MnIn2Se4/compare_441_vs_442.py` |
+| 5 | **4×4×1 vs 4×4×2** | `test/MnIn2Se4/fit/POSCAR`, `test/MnIn2Se4/fit_cut3_6p45/fc2_441_DO_NOT_USE.hdf5`, `test/MnIn2Se4/fc2_442_phonon/fc2.hdf5` | `test/MnIn2Se4/compare_441_vs_442_results.json` | `test/MnIn2Se4/compare_441_vs_442.py` |
 | 6.1 | **κ vs FC2 supercell** | the two FC2 files above + `test/MnIn2Se4/fit_cut3_6p45/fc3.hdf5` | `test/MnIn2Se4/kappa_results_442.json`, `test/MnIn2Se4/kappa_results_mn441.json` | `test/MnIn2Se4/kappa_driver_442.py` |
 | 6.2 | **FC3 cutoff scan** (5.60 / 6.23 / 6.45 Å) | `test/MnIn2Se4/fc3_cutoff_variants/fc3_cut5p60.hdf5`, `fc3_cut6p23.hdf5`, `fc3_cut6p45.hdf5` + `fc2_442_phonon/fc2.hdf5` | `test/MnIn2Se4/kappa_cutoff_scan_results.json`, `kappa_cutoff_convergence.png`, `KAPPA_CUTOFF_SCAN.md`; κ_zz cutoff comparison on the converged term: `kappa_zz_scan/c560_m14/`, `c623_m14/` | `test/MnIn2Se4/kappa_cutscan.py` (RTA), `test/MnIn2Se4/kappa_lbte_scan.py` (LBTE), `kappa_zz_scan.sh` |
 | 6.3 | **κ vs q-mesh** (11³ / 14³ / 18³ / 24³ / 30³) and the Γ–Z decomposition | `fc2_442_phonon/fc2.hdf5`, `fit_cut3_6p45/fc3.hdf5` | `kappa_zz_scan/m{11,14,18,24,30}/kappa-m*.hdf5` (raw phono3py output, per-mode κ), `kappa_zz_gamma_line.json`, `kappa_mesh_scan_results.json`, `kappa_mesh_convergence.png`, `KAPPA_MESH_SCAN.md` | `test/MnIn2Se4/kappa_zz_scan.sh` (driver of the whole scan), `kappa_driver_442.py --mesh N N N --rta --write-kappa`, `kappa_zz_decompose.py` (Γ–Z split + finite-grain rebuild) |
@@ -833,12 +837,12 @@ All paths are relative to the repository root.
 
 | Path | Contents | Status |
 |---|---|---|
-| `test/MnIn2Se4/fit/` | pheasy FC2+FC3 fit in the 4×4×1 cell, dataset displacements/forces, fit config and manifest | input provenance |
-| `test/MnIn2Se4/fit_cut3_6p45/` | 4×4×1 FC2 + FC3 at cutoff 6.45 Å | still used as the FC3 of record |
-| `test/MnIn2Se4/kappa_shengbte_11x11x11/`, `kappa_shengbte_20x20x5/` | ShengBTE runs | **κ invalid** — see §8 |
+| `test/MnIn2Se4/fit/` | pheasy FC2+FC3 fit in the 4×4×1 cell, dataset displacements/forces, fit config and manifest | input provenance; FC2/FC3 renamed `*_DO_NOT_USE` (2026-12-23, see `PRODUCTION_INPUTS.md`) |
+| `test/MnIn2Se4/fit_cut3_6p45/` | 4×4×1 FC2 (now `fc2_441_DO_NOT_USE.hdf5`) + FC3 at cutoff 6.45 Å | FC3 still the FC3 of record; FC2 DO_NOT_USE |
+| `test/MnIn2Se4/kappa_shengbte_11x11x11_INVALID/`, `kappa_shengbte_20x20x5_INVALID/` | ShengBTE runs | **κ invalid** — see §8 |
 | `test/MnIn2Se4/kappa_phono3py_lbte_11x11x11/` | phono3py LBTE with the old 4×4×1 FC2 | superseded by §6 |
 | `test/MnIn2Se4/kappa_finite_grain.json` | κ_zz **totals** at 18³ with 10 μm / 1 μm / ∞ boundary | **superseded** — the totals contain the Γ–Z quadrature error; §6.4 now quotes the rest term, stored in `kappa_zz_gamma_line.json` |
-| `test/MnIn2Se4/shengbte_export/` | the defective `FORCE_CONSTANTS_3RD` / `CONTROL` pair | kept as evidence for §8 |
+| `test/MnIn2Se4/shengbte_export_INVALID/` | the defective `FORCE_CONSTANTS_3RD` / `CONTROL` pair | kept as evidence for §8 |
 | `MnIn2Se4/` (repository root) | the original 3×3×3 test dataset (κ ≈ 3.9 / 2.1) | **superseded** by this 4×4×2 work |
 
 ### 11.3 Aggregate numbers

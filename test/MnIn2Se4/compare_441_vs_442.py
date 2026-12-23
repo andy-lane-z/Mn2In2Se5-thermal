@@ -62,7 +62,7 @@ def main():
     d = "."
     uc = read_vasp(f"{d}/fit/POSCAR")
     cases = [
-        ("4x4x1", [[4, 0, 0], [0, 4, 0], [0, 0, 1]], f"{d}/fit_cut3_6p45/fc2.hdf5"),
+        ("4x4x1", [[4, 0, 0], [0, 4, 0], [0, 0, 1]], f"{d}/fit_cut3_6p45/fc2_441_DO_NOT_USE.hdf5"),
         ("4x4x2", [[4, 0, 0], [0, 4, 0], [0, 0, 2]],
          f"{d}/fc2_442_phonon/fc2.hdf5"),
     ]

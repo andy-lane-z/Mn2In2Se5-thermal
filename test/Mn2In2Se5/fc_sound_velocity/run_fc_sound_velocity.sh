@@ -16,8 +16,8 @@ D4=../../MnIn2Se4
 OUT=fc_sound_velocity.json
 rm -f "$OUT"
 
-$S --fc2 $D4/fit_cut3_6p45/fc2.hdf5 --poscar $D4/fit/POSCAR --supercell 4 4 1 \
-     --label "MnIn2Se4 4x4x1 (the FC2 that was too soft)" \
+$S --fc2 $D4/fit_cut3_6p45/fc2_441_DO_NOT_USE.hdf5 --poscar $D4/fit/POSCAR --supercell 4 4 1 \
+     --label "MnIn2Se4 4x4x1 (DO_NOT_USE, the FC2 that was too soft)" \
      --ref-vta 1338.319 --ref-c44 9.402 --json "$OUT"
 
 $S --fc2 $D4/fc2_442_phonon/fc2.hdf5 --poscar $D4/fit/POSCAR --supercell 4 4 2 \
@@ -27,8 +27,8 @@ $S --fc2 $D4/fc2_442_phonon/fc2.hdf5 --poscar $D4/fit/POSCAR --supercell 4 4 2 \
 $S --fc2 ../../../Mn2In2Se5/fc/fc2.hdf5 --poscar ../fit/POSCAR --supercell 4 4 1 \
      --label "Mn2In2Se5 fc/ 4x4x1 (used for the kappa runs)" --json "$OUT"
 
-$S --fc2 ../fit/fc2.hdf5 --poscar ../fit/POSCAR --supercell 4 4 1 \
-     --label "Mn2In2Se5 fit/ 4x4x1 (other revision)" --json "$OUT"
+$S --fc2 ../fit/fc2_NOT_PRODUCTION.hdf5 --poscar ../fit/POSCAR --supercell 4 4 1 \
+     --label "Mn2In2Se5 fit/ 4x4x1 (NOT_PRODUCTION, other revision)" --json "$OUT"
 
 echo
 echo "=== summary (fc_sound_velocity.json)"

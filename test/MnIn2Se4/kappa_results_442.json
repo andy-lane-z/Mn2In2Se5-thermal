@@ -12,7 +12,7 @@
     "inplane": 2.249804816761596,
     "kzz_over_inplane": 0.15592162381063615,
     "seconds": 110.6,
-    "fc2": "/home/wangchao/repo_thermal/test/MnIn2Se4/fit_cut3_6p45/fc2.hdf5"
+    "fc2": "/home/wangchao/repo_thermal/test/MnIn2Se4/fit_cut3_6p45/fc2_441_DO_NOT_USE.hdf5"
   },
   {
     "case": "4x4x2_new",

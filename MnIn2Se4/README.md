@@ -15,9 +15,9 @@ Workflow: determine shells and cutoff → pheasy force-constant fitting (LASSO /
 | `00_report/` | **main report** `MnIn2Se4_report_20260928.md`, RMSE and κ side-by-side table, shell and cutoff table, dynamic stability check, mesh convergence |
 | `01_structures/` | `POSCAR_primitive` (7-atom primitive cell), `SPOSCAR_3x3x3` (189-atom supercell) |
 | `02_dataset/` | `dataset_disps.npy` / `dataset_forces.npy` (46 frames), `disp_matrix.pkl` / `force_matrix.pkl` (45 frames), `dataset_alignment.json`, `ndata_total.txt` |
-| `03_fc_fits/` | **39 fit directories**: OLS / LASSO / ALASSO × 12 cutoffs (2.85–7.00 Å) + symfc × 3. Each contains `POSCAR`, `fc2.hdf5`, `fc3.hdf5`, `run.log` |
+| `03_fc_fits/` | **39 fit directories**: OLS / LASSO / ALASSO × 12 cutoffs (2.85–7.00 Å) + symfc × 3. Each contains `POSCAR`, `fc2.hdf5`, `fc3.hdf5`, `run.log` — **old 3×3×3 fit scan, DO NOT USE (superseded by the 4×4×2 results; see `DO_NOT_USE.md` in the directory)** |
 | `04_kappa_summary/` | κ summary for each cutoff, NU regeneration logs, mesh convergence |
-| `05_kappa_hdf5/` | **39 sets of raw κ output**: one `kappa-m111111.hdf5` per directory (11³ q-mesh, 300 K, RTA, with isotopes) + `POSCAR` + `kappa_run.log` |
+| `05_kappa_hdf5/` | **39 sets of raw κ output**: one `kappa-m111111.hdf5` per directory (11³ q-mesh, 300 K, RTA, with isotopes) + `POSCAR` + `kappa_run.log` — **old, DO NOT USE (superseded by the 4×4×2 results; see `DO_NOT_USE.md` in the directory)** |
 | `06_scripts/` | fit driver, κ solver, symfc script, summary script, official `pheasy_fit.sh`(v6c) and `prepare_dataset.py` |
 | `07_holdout_rmse/` | whole-configuration 5-fold held-out force-prediction RMSE logs (`holdout_c3_*.log`) |
 

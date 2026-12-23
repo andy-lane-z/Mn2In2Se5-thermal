@@ -32,8 +32,8 @@
   "fc3_triplets": {
     "fc3_hdf5_nonzero": 5586,
     "complete_writer": 5586,
-    "shengbte_export_hiphive": 3276,
-    "kappa_shengbte_20x20x5": 5586,
-    "note": "The old shengbte_export is missing 41.4% of the triplets; the 20x20x5 triplets are complete but CONTROL writes the Mn position as (0,0,0) (it should be (1,0,1)) -- exactly the [0151]/[0154] bug, so its kappa is still unusable"
+    "shengbte_export_INVALID_hiphive": 3276,
+    "kappa_shengbte_20x20x5_INVALID": 5586,
+    "note": "The old shengbte_export_INVALID is missing 41.4% of the triplets; the kappa_shengbte_20x20x5_INVALID triplets are complete but CONTROL writes the Mn position as (0,0,0) (it should be (1,0,1)) -- exactly the [0151]/[0154] bug, so its kappa is still unusable"
   }
 }
