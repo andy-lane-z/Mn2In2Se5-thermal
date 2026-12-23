@@ -106,6 +106,26 @@ Bond-length check before writing: all 32 Mn × 6 Mn–Se bonds, tolerance 0.0005
   (2026-12-24 16:08 → 2026-12-25 03:52 → 2026-12-25 09:56 at 16:41); SchedNodeList cu46; Reason Priority.
 - `watch_ref_trial.py` (first-report watcher) also records both `--test-only` projections.
 
+## 1e. Direct split (2026-12-23, user): disp is ALWAYS split into 9 frame jobs
+
+- The "6 h starts ≥ 12 h earlier" test-only rule never fires: for both 6 h and 24 h jobs the scheduler returns
+  the same placeholder date (2028-05-29). Per user decision the disp part is **always split** into 9 frame jobs;
+  no code change — the pipeline is started with `--split-gap-hours=-999999` (with the `=`, so the negative float
+  parses): split = (t6 and t24 and (t24 - t6) >= -999999 h) → true whenever the two `--test-only` calls return
+  dates. If it ever logs `disp mode for l0.5: single`, stop and report.
+- Restart: `bash-7322` stopped; `pipeline_state.json` had `disp_mode: {}` before start; new pipeline
+  `bash-7340` (pid 718285) runs `python3 dft/split_fc2/run_split_fc2_pipeline.py --partition cpu192 --split-gap-hours=-999999`
+  (only one pipeline process); `watch_disp_decision.py` (`bash-7341`) captures the decision line, the
+  submitted `f01..f09` job list and the `squeue` state after the ref passes.
+- **QOS `regular` limits** (`sacctmgr show qos regular format=...`): MaxTRESPerUser **empty (no per-user core
+  limit)**; MaxJobsPerUser **50**; MaxSubmitJobsPerUser **500**; GrpTRES/GrpJobs/GrpSubmit empty; MaxWall
+  **1 day** (confirms the 24 h cap; cpu192 partition MaxTime is UNLIMITED but QOS caps it). Account at 16:49:
+  running 2 jobs / 64 cores, pending 12 jobs / 1252 cores (other worklines). Adding 9 × 48 = 432 cores:
+  running 11 ≤ 50, submitted 21 ≤ 500, no per-user core cap → no quota displacement of other account tasks.
+- **If a frame fails** (6 h limit or killed): the pipeline STOPS and reports the frame, the cause (time limit
+  vs other, with iterations/energies/tail) and the state of the other frames; the other submitted frames are
+  NOT cancelled (the pipeline never scancels) and keep running.
+
 ## 2. Gates (ref first, then disp)
 
 | check | l0.0 | l0.5 |
