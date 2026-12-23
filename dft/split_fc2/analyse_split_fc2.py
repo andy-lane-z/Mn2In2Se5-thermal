@@ -41,7 +41,10 @@ def main():
     import analyse as A
     sys.path.insert(0, str(repo / "dft" / "split_gamma"))
     import analyse_split as S1
-    A1 = S1._imp(Path(repo))          # spin_phonon_gamma.analyse (for the 9-atom step-1 modes)
+    # spin_phonon_gamma/analyse.py under its own module name (avoid the 'analyse' name clash)
+    import importlib.util
+    sp1 = importlib.util.spec_from_file_location("spin_phonon_analyse", repo / "dft" / "spin_phonon_gamma" / "analyse.py")
+    A1 = importlib.util.module_from_spec(sp1); sp1.loader.exec_module(A1)
 
     log = []
     def P(*x):
