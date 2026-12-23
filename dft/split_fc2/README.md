@@ -40,6 +40,23 @@ Bond-length check before writing: all 32 Mn × 6 Mn–Se bonds, tolerance 0.0005
   when a time-limit stop is confirmed (DUE TO TIME LIMIT / state TIMEOUT), otherwise STOP and report; before
   resubmitting, a fresh successful query confirms the set has no queued/running job; l0.0 and l0.5 jobs are
   kept on different nodes; restart-safe (jobs already queued/running are adopted, never resubmitted).
+- **Pipeline v3 (2026-12-23, user review)**:
+  - `--partition` default is now **cpu192** (the value actually used is logged at start; the previous run had
+    been started with `--partition cpu192` explicitly, now it cannot fall back to mem-64G);
+  - `squeue` failure is no longer swallowed: `J=$(squeue …) || exit 8`, names/ids parsed from `$J`; a failed
+    or timed-out query (ssh rc ≠ 0) skips the round without any judgement;
+  - before judging a job gone: `sacct` state — RUNNING/PENDING/… → skip round; state unknown → skip round;
+  - a job counts as gone only after two consecutive successful queries see it absent;
+  - resubmit only on a confirmed time-limit stop (DUE TO TIME LIMIT / state TIMEOUT); other stops → STOP;
+  - same node for l0.0/l0.5: **warning only** on cpu192, no exit and no waiting for node numbers before
+    submitting the second job (other-node exclusion removed);
+  - after a job starts and its SCF has ≥ 2 iterations: one node-memory check inside the job
+    (`srun --jobid --overlap -n 1 bash -c 'free -m'`), logging total/used/available; available < 20 GB is
+    logged as WARNING and recorded in `pipeline_state.json:mem_warn` for the report;
+  - restart-safe adoption of queued/running jobs.
+- **Time limit**: cpu192 jobs also report **TimeLimit=1-00:00:00 (24 h)** (checked on 6278765/6278766), so the
+  24 h cap is cluster-wide (QOS), not mem-64G-specific; ref ~5 h fits, disp 9 × ~3.8 h ≈ 34 h needs one
+  time-limit resubmission.
 - **Kappa scattering-rate weight**: `mk0` already contains the q-point weights (κ = Σ mk0 / N); the earlier
   `wgt = wq * kx * sel` double-counted them. Fixed to `wgt = kx * sel`: 300 K, 1–2 THz, κ_xx-weighted
   mean 4πΓ: FM_ctl **0.1090 THz (ps⁻¹)**, prod **0.1113 THz** (was 0.1145 / —). The rate table lists prod and
