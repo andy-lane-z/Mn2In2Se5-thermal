@@ -1,0 +1,26 @@
+{
+ "TOT": {
+  "inplane": [
+   10.871495545118094
+  ],
+  "kappa_zz": [
+   7.097951569586634
+  ]
+ },
+ "material": "Mn2In2Se5",
+ "mesh": [
+  16,
+  16,
+  16
+ ],
+ "T_K": [
+  100.0
+ ],
+ "isotope": true,
+ "fc2": "/public/home/wangchao/work/fc3_rotfix_jzzn/in/Mn2In2Se5/fc2.hdf5",
+ "fc3": "/public/home/wangchao/work/fc3_rotfix_jzzn/in/Mn2In2Se5/fc3_new.hdf5",
+ "phono3py": "3.24.0",
+ "primitive_matrix": "P",
+ "step": "rta",
+ "seconds": 688.9
+}

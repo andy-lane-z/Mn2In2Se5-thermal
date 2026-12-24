@@ -1,0 +1,382 @@
+{
+ "cases": [
+  {
+   "file": "zz/zz_215_new/m24/kappa-m242424.hdf5",
+   "mesh": [
+    24,
+    24,
+    24
+   ],
+   "n_bz_grid": 13824,
+   "T_K": 300.0,
+   "kappa_zz_stored": 1.8283099268006089,
+   "intrinsic": {
+    "kappa_zz_total": 1.82831,
+    "kappa_zz_first_gamma_z_point": 0.524389,
+    "kappa_zz_rest": 1.303921,
+    "inplane_total": 3.294149
+   },
+   "gamma_z_line": [
+    {
+     "q_reduced": [
+      0.0,
+      0.0,
+      0.041667
+     ],
+     "q_cart_inv_A": 0.002566,
+     "weight": 2,
+     "kappa_zz_star": 0.524389
+    },
+    {
+     "q_reduced": [
+      0.0,
+      0.0,
+      0.083333
+     ],
+     "q_cart_inv_A": 0.005132,
+     "weight": 2,
+     "kappa_zz_star": 0.136649
+    },
+    {
+     "q_reduced": [
+      0.0,
+      0.0,
+      0.125
+     ],
+     "q_cart_inv_A": 0.007698,
+     "weight": 2,
+     "kappa_zz_star": 0.068961
+    },
+    {
+     "q_reduced": [
+      0.0,
+      0.0,
+      0.166667
+     ],
+     "q_cart_inv_A": 0.010264,
+     "weight": 2,
+     "kappa_zz_star": 0.039128
+    },
+    {
+     "q_reduced": [
+      0.0,
+      0.0,
+      0.208333
+     ],
+     "q_cart_inv_A": 0.01283,
+     "weight": 2,
+     "kappa_zz_star": 0.023783
+    },
+    {
+     "q_reduced": [
+      0.0,
+      0.0,
+      0.25
+     ],
+     "q_cart_inv_A": 0.015395,
+     "weight": 2,
+     "kappa_zz_star": 0.017466
+    }
+   ],
+   "finite_grain": {
+    "1_um": {
+     "kappa_zz_total": 1.038404,
+     "kappa_zz_first_gamma_z_point": 0.049773,
+     "kappa_zz_rest": 0.988632,
+     "inplane_total": 3.133604
+    },
+    "10_um": {
+     "kappa_zz_total": 1.511252,
+     "kappa_zz_first_gamma_z_point": 0.267359,
+     "kappa_zz_rest": 1.243893,
+     "inplane_total": 3.274864
+    }
+   },
+   "kappa_zz_outside_sphere": {
+    "0.02": {
+     "outside": 0.708495,
+     "inside_without_first_point": 0.595426
+    },
+    "0.03": {
+     "outside": 0.411597,
+     "inside_without_first_point": 0.892324
+    }
+   }
+  },
+  {
+   "file": "zz/zz_215_new/m28/kappa-m282828.hdf5",
+   "mesh": [
+    28,
+    28,
+    28
+   ],
+   "n_bz_grid": 21952,
+   "T_K": 300.0,
+   "kappa_zz_stored": 1.7821869718838972,
+   "intrinsic": {
+    "kappa_zz_total": 1.782187,
+    "kappa_zz_first_gamma_z_point": 0.461627,
+    "kappa_zz_rest": 1.32056,
+    "inplane_total": 3.357233
+   },
+   "gamma_z_line": [
+    {
+     "q_reduced": [
+      0.0,
+      0.0,
+      0.035714
+     ],
+     "q_cart_inv_A": 0.002199,
+     "weight": 2,
+     "kappa_zz_star": 0.461627
+    },
+    {
+     "q_reduced": [
+      0.0,
+      0.0,
+      0.071429
+     ],
+     "q_cart_inv_A": 0.004399,
+     "weight": 2,
+     "kappa_zz_star": 0.121562
+    },
+    {
+     "q_reduced": [
+      0.0,
+      0.0,
+      0.107143
+     ],
+     "q_cart_inv_A": 0.006598,
+     "weight": 2,
+     "kappa_zz_star": 0.058579
+    },
+    {
+     "q_reduced": [
+      0.0,
+      0.0,
+      0.142857
+     ],
+     "q_cart_inv_A": 0.008797,
+     "weight": 2,
+     "kappa_zz_star": 0.033767
+    },
+    {
+     "q_reduced": [
+      0.0,
+      0.0,
+      0.178571
+     ],
+     "q_cart_inv_A": 0.010997,
+     "weight": 2,
+     "kappa_zz_star": 0.020835
+    },
+    {
+     "q_reduced": [
+      0.0,
+      0.0,
+      0.214286
+     ],
+     "q_cart_inv_A": 0.013196,
+     "weight": 2,
+     "kappa_zz_star": 0.014437
+    }
+   ],
+   "finite_grain": {
+    "1_um": {
+     "kappa_zz_total": 1.015668,
+     "kappa_zz_first_gamma_z_point": 0.032226,
+     "kappa_zz_rest": 0.983443,
+     "inplane_total": 3.174304
+    },
+    "10_um": {
+     "kappa_zz_total": 1.447124,
+     "kappa_zz_first_gamma_z_point": 0.197169,
+     "kappa_zz_rest": 1.249955,
+     "inplane_total": 3.334171
+    }
+   },
+   "kappa_zz_outside_sphere": {
+    "0.02": {
+     "outside": 0.685641,
+     "inside_without_first_point": 0.63492
+    },
+    "0.03": {
+     "outside": 0.408633,
+     "inside_without_first_point": 0.911928
+    }
+   }
+  },
+  {
+   "file": "zz/zz_215_new/m32/kappa-m323232.hdf5",
+   "mesh": [
+    32,
+    32,
+    32
+   ],
+   "n_bz_grid": 32768,
+   "T_K": 300.0,
+   "kappa_zz_stored": 1.7388906058506943,
+   "intrinsic": {
+    "kappa_zz_total": 1.738891,
+    "kappa_zz_first_gamma_z_point": 0.418333,
+    "kappa_zz_rest": 1.320557,
+    "inplane_total": 3.369114
+   },
+   "gamma_z_line": [
+    {
+     "q_reduced": [
+      0.0,
+      0.0,
+      0.03125
+     ],
+     "q_cart_inv_A": 0.001924,
+     "weight": 2,
+     "kappa_zz_star": 0.418333
+    },
+    {
+     "q_reduced": [
+      0.0,
+      0.0,
+      0.0625
+     ],
+     "q_cart_inv_A": 0.003849,
+     "weight": 2,
+     "kappa_zz_star": 0.103449
+    },
+    {
+     "q_reduced": [
+      0.0,
+      0.0,
+      0.09375
+     ],
+     "q_cart_inv_A": 0.005773,
+     "weight": 2,
+     "kappa_zz_star": 0.048939
+    },
+    {
+     "q_reduced": [
+      0.0,
+      0.0,
+      0.125
+     ],
+     "q_cart_inv_A": 0.007698,
+     "weight": 2,
+     "kappa_zz_star": 0.029631
+    },
+    {
+     "q_reduced": [
+      0.0,
+      0.0,
+      0.15625
+     ],
+     "q_cart_inv_A": 0.009622,
+     "weight": 2,
+     "kappa_zz_star": 0.01872
+    },
+    {
+     "q_reduced": [
+      0.0,
+      0.0,
+      0.1875
+     ],
+     "q_cart_inv_A": 0.011547,
+     "weight": 2,
+     "kappa_zz_star": 0.012835
+    }
+   ],
+   "finite_grain": {
+    "1_um": {
+     "kappa_zz_total": 0.997148,
+     "kappa_zz_first_gamma_z_point": 0.021965,
+     "kappa_zz_rest": 0.975183,
+     "inplane_total": 3.17281
+    },
+    "10_um": {
+     "kappa_zz_total": 1.392344,
+     "kappa_zz_first_gamma_z_point": 0.147896,
+     "kappa_zz_rest": 1.244448,
+     "inplane_total": 3.343133
+    }
+   },
+   "kappa_zz_outside_sphere": {
+    "0.02": {
+     "outside": 0.682369,
+     "inside_without_first_point": 0.638188
+    },
+    "0.03": {
+     "outside": 0.4069,
+     "inside_without_first_point": 0.913658
+    }
+   }
+  }
+ ],
+ "estimate": {
+  "intrinsic": {
+   "meshes": [
+    24,
+    28,
+    32
+   ],
+   "rest": [
+    1.303921,
+    1.32056,
+    1.320557
+   ],
+   "first_point_exponent_fit": 0.786,
+   "first_point_exponent_steps": [
+    0.827,
+    0.738
+   ],
+   "status": "converged",
+   "bias_finest_mesh": 0.065521,
+   "kappa_zz_estimate": 1.3861,
+   "uncertainty": 0.0655
+  },
+  "1_um": {
+   "meshes": [
+    24,
+    28,
+    32
+   ],
+   "rest": [
+    0.988632,
+    0.983443,
+    0.975183
+   ],
+   "first_point_exponent_fit": 2.843,
+   "first_point_exponent_steps": [
+    2.82,
+    2.871
+   ],
+   "status": "converged (plateau; falling series, no extrapolation)",
+   "plateau_meshes": [
+    24,
+    28,
+    32
+   ],
+   "kappa_zz_estimate": 0.9824,
+   "uncertainty": 0.0134
+  },
+  "10_um": {
+   "meshes": [
+    24,
+    28,
+    32
+   ],
+   "rest": [
+    1.243893,
+    1.249955,
+    1.244448
+   ],
+   "first_point_exponent_fit": 2.056,
+   "first_point_exponent_steps": [
+    1.976,
+    2.153
+   ],
+   "status": "converged",
+   "bias_finest_mesh": 0.000688,
+   "kappa_zz_estimate": 1.2451,
+   "uncertainty": 0.0061
+  }
+ }
+}

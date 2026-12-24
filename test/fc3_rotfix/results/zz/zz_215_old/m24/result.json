@@ -1,0 +1,29 @@
+{
+ "material": "Mn2In2Se5",
+ "method": "RTA",
+ "mesh": [
+  24,
+  24,
+  24
+ ],
+ "T_K": [
+  300.0
+ ],
+ "isotope": true,
+ "fc2": "/home/zyzhuqgroup/wangchao217/work/fc3_rotfix_20261223/in/Mn2In2Se5/fc2.hdf5",
+ "fc3": "/home/zyzhuqgroup/wangchao217/work/fc3_rotfix_20261223/in/Mn2In2Se5/fc3_old.hdf5",
+ "inplane": [
+  2.987103317327195
+ ],
+ "kappa_xx": [
+  2.987103317327194
+ ],
+ "kappa_yy": [
+  2.9871033173271964
+ ],
+ "kappa_zz": [
+  1.301672867713937
+ ],
+ "seconds": 1637.7,
+ "phono3py": "4.4.0"
+}

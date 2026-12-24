@@ -1,0 +1,98 @@
+{
+ "material": "Mn2In2Se5",
+ "fc3": "old",
+ "mesh": 16,
+ "T_K": [
+  30.0,
+  60.0,
+  100.0,
+  150.0,
+  200.0,
+  300.0,
+  400.0,
+  500.0,
+  700.0
+ ],
+ "note": "in-plane kappa (W/mK); RTA and LBTE from HanHai phono3py 4.4.0; coherence SMM19: jzzn phono3py 3.24.0 for MnIn2Se4 (production choice), HanHai 4.4.0 for Mn2In2Se5; coherence IBDB19: HanHai 4.4.0",
+ "RTA": {
+  "inplane": [
+   52.88335416315023,
+   19.24845292454933,
+   9.798935200312911,
+   6.137181877490104,
+   4.503678063503201,
+   2.959926733640241,
+   2.2107932928667573,
+   1.765997914191922,
+   1.260431878767766
+  ],
+  "kappa_zz_total": [
+   26.046967548565878,
+   9.46288572087261,
+   5.012565245185481,
+   3.183791533877794,
+   2.345147975822213,
+   1.5432337042358164,
+   1.152290038732328,
+   0.9200067564215177,
+   0.6560818517072862
+  ]
+ },
+ "LBTE": {
+  "inplane": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "kappa_zz_total": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "coherence_SMM19_inplane": [
+  null,
+  null,
+  null,
+  null,
+  null,
+  0.14721134176342798,
+  null,
+  null,
+  null
+ ],
+ "coherence_IBDB19_inplane": [
+  null,
+  null,
+  null,
+  null,
+  null,
+  0.14449875034152693,
+  null,
+  null,
+  null
+ ],
+ "LBTE_plus_coherence_SMM19_inplane": [
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null
+ ]
+}

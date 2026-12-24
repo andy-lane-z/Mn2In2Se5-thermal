@@ -1,0 +1,58 @@
+{
+ "TOT": {
+  "inplane": [
+   44.31338809072059
+  ],
+  "kappa_zz": [
+   13.927321768424168
+  ]
+ },
+ "population": {
+  "inplane": [
+   44.23948025215441
+  ],
+  "kappa_zz": [
+   13.924825791443475
+  ]
+ },
+ "coherence": {
+  "inplane": [
+   0.0739078385661891
+  ],
+  "kappa_zz": [
+   0.0024959769806933707
+  ]
+ },
+ "material": "MnIn2Se4",
+ "mesh": [
+  14,
+  14,
+  14
+ ],
+ "T_K": [
+  30.0
+ ],
+ "isotope": true,
+ "fc2": "/home/zyzhuqgroup/wangchao217/work/fc3_rotfix_20261223/in/MnIn2Se4/fc2.hdf5",
+ "fc3": "/home/zyzhuqgroup/wangchao217/work/fc3_rotfix_20261223/in/MnIn2Se4/fc3_old.hdf5",
+ "phono3py": "4.4.0",
+ "primitive_matrix": [
+  [
+   1,
+   1,
+   2
+  ],
+  [
+   -1,
+   -2,
+   -1
+  ],
+  [
+   1,
+   1,
+   1
+  ]
+ ],
+ "step": "coherence_IBDB19",
+ "seconds": 47.3
+}

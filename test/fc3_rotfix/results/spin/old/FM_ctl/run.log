@@ -1,0 +1,6 @@
+[..] primitive Mn2In2Se5, supercell 144 atoms, q mesh [16, 16, 4], 12 temperatures
+[OK] intrinsic RTA done (76 s); max difference between Σ mode_kappa/N and kappa = 0.00e+00
+[OK] B_Mn(3 s)
+[OK] B_In(3 s)
+[OK] B_Se(3 s)
+[DONE] bases.npz; intrinsic κ(300 K) xx/zz = 2.9789 / 1.0238

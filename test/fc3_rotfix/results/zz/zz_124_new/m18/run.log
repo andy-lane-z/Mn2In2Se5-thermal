@@ -1,0 +1,15 @@
+========================== Warning ==========================
+ Phonon frequency of band index 1 at Gamma is calculated to be 0.000719.
+ But this frequency is forced to be zero.
+=============================================================
+========================== Warning ==========================
+ Phonon frequency of band index 2 at Gamma is calculated to be 0.000719.
+ But this frequency is forced to be zero.
+=============================================================
+========================== Warning ==========================
+ Phonon frequency of band index 3 at Gamma is calculated to be 0.000985.
+ But this frequency is forced to be zero.
+=============================================================
+start MnIn2Se4 mesh [18, 18, 18] iso True T [300.0] fc3 /home/zyzhuqgroup/wangchao217/work/fc3_rotfix_20261223/in/MnIn2Se4/fc3_new.hdf5
+result: {"mesh": [18, 18, 18], "T_K": [300.0], "inplane": [4.469376295144254], "kappa_zz": [1.3090144512723074], "seconds": 126.7}
+DONE

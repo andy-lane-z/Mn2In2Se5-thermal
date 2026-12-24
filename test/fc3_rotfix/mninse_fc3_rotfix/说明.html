@@ -1,0 +1,18 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>三阶力常数转动约束修正</title>
+<style>body{font:16px/1.75 "Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;color:#1d2530;background:#fff;max-width:820px;margin:40px auto;padding:0 20px}h1{font-size:24px}h2{font-size:18px;margin-top:32px}.t{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid #dfe4ea;padding:8px 10px;text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}code{font-size:13px;word-break:break-all}</style></head><body>
+<h1>三阶力常数的转动约束修正</h1>
+<p>DFT 数据不变。原来的三阶力常数拟合没有要求"晶体整体转动时能量不变"，这里在离原力常数最近的位置补上这条约束。状态：待用正式网格确认，确认前不替换正式文件。</p>
+<h2>文件</h2>
+<p><code>fc3_MnIn2Se4_rotfix.hdf5</code>，MD5 <code>6c2fefeb427d1ab8a8b6fbdf26aafd8f</code>，替代 <code>test/MnIn2Se4/fit_cut3_6p45/fc3.hdf5</code><br><code>fc3_Mn2In2Se5_rotfix.hdf5</code>，MD5 <code>449055fd3ea8f99ddc5b0bc7f4be444a</code>，替代 <code>Mn2In2Se5/fc/fc3.hdf5</code></p>
+<p>数组格式、超胞和原子顺序与原文件相同，配原来的二阶力常数使用。</p>
+<h2>修正前后</h2><div class="t"><table><tr><th>项目</th><th>MnIn₂Se₄ 前</th><th>后</th><th>Mn₂In₂Se₅ 前</th><th>后</th></tr>
+<tr><td>三阶力常数的相对改动</td><td></td><td>1.6%</td><td></td><td>1.2%</td></tr>
+<tr><td>对 DFT 受力的误差（meV/Å）</td><td>1.05</td><td>1.06</td><td>0.55</td><td>0.56</td></tr>
+<tr><td>转动检验误差，1–2 THz</td><td>0.42</td><td>0.04</td><td>0.25</td><td>0.08</td></tr>
+<tr><td>层法向热膨胀，300 K（10⁻⁶ K⁻¹）</td><td>−2.1</td><td>2.3</td><td>9.8</td><td>10.3</td></tr>
+<tr><td>Mn–Se 键格林艾森参数（Mn₂In₂Se₅ 取长键）</td><td>2.43</td><td>2.44</td><td>4.63</td><td>4.63</td></tr>
+<tr><td>面内热导率，粗网格 A</td><td>2.956</td><td>3.656</td><td>2.868</td><td>3.093</td></tr>
+<tr><td>面内热导率，粗网格 B</td><td>3.338</td><td>4.016</td><td>2.754</td><td>2.970</td></tr>
+<tr><td>层法向热导率（扣除 Γ–Z 首点），粗网格 B</td><td>0.570</td><td>0.838</td><td>0.506</td><td>0.612</td></tr></table></div>
+<p>热导率单位 W m⁻¹ K⁻¹，300 K，弛豫时间近似，含同位素。网格 A：7×7×7 和 8×8×2；网格 B：9×9×9 和 12×12×3。这些数只用来比较修正前后，不能当正式值引用。</p>
+<h2>剩余的不确定性</h2><ul><li>DFT 噪声对 MnIn₂Se₄ 影响较大：合成数据试验中，噪声使重新拟合的面内热导率偏低约 20%；Mn₂In₂Se₅ 约 6%。</li><li>MnIn₂Se₄ 的三阶截断仍未收敛：修正后从 6.23 到 6.45 Å，面内热导率还下降约 11%（粗网格 A）。</li></ul></body></html>
