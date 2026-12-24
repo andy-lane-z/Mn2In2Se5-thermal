@@ -46,6 +46,12 @@ f92a6979bd55e81d6eb8796ebaade912  ./inplane_hanhai/inplane_MnIn2Se4_new_t30/resu
 e3750a3e27f89114f783419a797beb57  ./inplane_hanhai/inplane_MnIn2Se4_new_t300/result_coherence_IBDB19.json
 a6b055167c4c09875466ff7fe89ceef6  ./inplane_hanhai/inplane_MnIn2Se4_new_t300/result_lbte.json
 27ff874fcd14460d490f672435599f64  ./inplane_hanhai/inplane_MnIn2Se4_new_t300/result_rta.json
+39db21421dfc098930c04f9cc9469c05  ./inplane_hanhai/inplane_MnIn2Se4_new_t400/result_coherence_IBDB19.json
+6e77b7e6f5926b7fdb69ce2e5b17c353  ./inplane_hanhai/inplane_MnIn2Se4_new_t400/result_lbte.json
+efedc6f90f028f9e26a0bcbe3574c023  ./inplane_hanhai/inplane_MnIn2Se4_new_t400/result_rta.json
+6094bdf17108c01debf1612b1ccc2dd3  ./inplane_hanhai/inplane_MnIn2Se4_new_t500/result_coherence_IBDB19.json
+7205a6144ff3ad36982893659bb88969  ./inplane_hanhai/inplane_MnIn2Se4_new_t500/result_lbte.json
+3511443d158933529e3af6a9fad2efa0  ./inplane_hanhai/inplane_MnIn2Se4_new_t500/result_rta.json
 b69ded9a666faef2691c10106d1b4c27  ./inplane_hanhai/inplane_MnIn2Se4_new_t60/result_coherence_IBDB19.json
 47f0f0ee1c40fc35cc6891d01bbc89c7  ./inplane_hanhai/inplane_MnIn2Se4_new_t60/result_lbte.json
 3bf2ff76e04711d578c8024f09e261fe  ./inplane_hanhai/inplane_MnIn2Se4_new_t60/result_rta.json
@@ -131,9 +137,10 @@ de127bc73c914ea7fbd5d24f3e255948  ./inplane_jzzn/inplane_MnIn2Se4_old_t500/resul
 73c75b5da984da71c181813e106093a1  ./inplane_jzzn/inplane_MnIn2Se4_old_t500/result_lbte.json
 a03847d6ca09ffbb78c29a3302fdeb20  ./inplane_jzzn/inplane_MnIn2Se4_old_t500/result_rta.json
 bd17877dff40fd95a8da7d10ecb92aa3  ./inplane_jzzn/inplane_MnIn2Se4_old_t700/result_rta.json
+adbecfd64f9b918f289b46f6b5fb404d  ./inplane_jzzn/killed_old_coh/result_rta.json
 811ed564c05eeaf8c24a4062d7954d91  ./kappa_inplane_Mn2In2Se5_new.json
 a3ad565f546173aed54c2e788e1c9122  ./kappa_inplane_Mn2In2Se5_old.json
-b13ffb5a9a0a8cf5e4179e140c14550d  ./kappa_inplane_MnIn2Se4_new.json
+370e7f8a4a7bb12212e3efe79043d444  ./kappa_inplane_MnIn2Se4_new.json
 da205c890d2c0b8af4e905c67c8b18ec  ./kappa_inplane_MnIn2Se4_old.json
 6f68c909d57cbf312b5f87bf61f466e1  ./spin/R_xx_vs_T_new.json
 9b238a0cf300d35a4f37da43181f4081  ./spin/R_xx_vs_T_old.json

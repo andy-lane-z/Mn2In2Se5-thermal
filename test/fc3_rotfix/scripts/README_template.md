@@ -77,19 +77,22 @@ were cancelled at 00:54:35; frames f01-f04 started at 00:55:04, f05-f06 at
 `cpu192-mem-64G` (a separate QOS and partition).
 
 Runtime note: the 16^3 LBTE of Mn2In2Se5 (27 bands) is dominated by a long
-single-threaded phase (the LAPACKE eigh/pinv of the full collision matrix, ~2-3 h
+single-threaded phase (the LAPACKE eigh/pinv of the full collision matrix, >3 h
 for 16^3), exactly the "single-threaded loop" noted in `Mn2In2Se5/lowmesh_m10`
 (the production 16^3 LBTE job 414720 never finished: its log stops at "start
 LBTE"). The 3.24.0 LBTE runs for Mn2In2Se5 on jzzn premium QOS hit the 6 h limit
 at 06:55 (the parallel ph-ph part finished by ~05:30/05:50); the 4.4.0 16^3
 LBTE at 32 threads and one 64-thread job (672299, 10:34) hit HanHai's 4.5 h
-limit, so the 16^3 LBTE+coherence old/new (HanHai 672748/672749, 64 threads,
-8 h limit, started 09:42, plus an A800 mgt copy for the new FC3) was still
-running when this file was written and its rows are to be added when it
-completes. The 215 300 K production correction therefore uses the 10^3
-LBTE/RTA ratio, which is what the published 3.37 used (below). The 3.24.0 and
-4.4.0 LBTE agree to <1e-5 (MnIn2Se4 300 K), so the 4.4.0 population numbers are
-on the same footing.
+limit. The long-limit copies are HanHai 672748 (old) / 672749 (new), 64 threads,
+8 h limit, started 09:42, plus an A800 mgt copy for the new FC3; they were still
+in the single-thread phase when this file was written and their rows are to be
+added when they complete. The 215 kappa(T) bonus: 16 jobs (T = 30, 60, 100, 150,
+200, 400, 500, 700 K, old/new, 64 threads, 8 h limit, HanHai 673689-673704,
+started 14:45) were launched after the first 4.5 h-limit batch was killed by the
+limit at 11:23; they were running when this file was written. The 215 300 K
+production correction therefore uses the 10^3 LBTE/RTA ratio, which is what the
+published 3.37 used (below). The 3.24.0 and 4.4.0 LBTE agree to <1e-5 (MnIn2Se4
+300 K), so the 4.4.0 population numbers are on the same footing.
 
 ## 4. Old vs new (300 K unless stated)
 
@@ -190,10 +193,10 @@ Cluster raw output: HanHai `~/work/fc3_rotfix_20261223/out/`; jzzn
   the cross-checks).
 - The 9-temperature table is a bonus beyond the 300 K production numbers: every
   T that exists on both clusters is compared in the cross-cluster table. Status
-  when this file was written: MnIn2Se4 old 9/9 T complete (LBTE + coherence);
-  MnIn2Se4 new 7/9 T (LBTE at 400/700/...) - 400 K and 500 K LBTE still running
-  on jzzn regular; Mn2In2Se5 has 16^3 RTA and 4.4.0 RTA at 9 T, and LBTE +
-  coherence at 300 K only (16^3 RTA old/new at 9 T and the 300 K numbers with
-  all kappa_zz / spin / gate numbers are complete). The remaining 215
-  LBTE+coherence temperatures need 8 more 4.4.0 16^3 LBTE runs with an 8 h
-  limit (each ~4-5 h at 64 threads).
+  when this file was written: MnIn2Se4 old and new 9/9 T complete (LBTE + RTA;
+  new T = 400 K LBTE 3.8412, 500 K LBTE 3.0680 added from HanHai 672977/672978;
+  SMM19 coherence at 9 T for both from the jzzn coherence-only runs; 4.4.0
+  IBDB19 coherence at 400/500 K is present for the new FC3 only). Mn2In2Se5:
+  16^3 RTA (4.4.0) at 9 T for old and new; 16^3 LBTE + coherence at 300 K
+  (672748/672749) and at the other 8 T (16 jobs 673689-673704) running; the
+  300 K numbers with all kappa_zz / spin / gate numbers are complete.

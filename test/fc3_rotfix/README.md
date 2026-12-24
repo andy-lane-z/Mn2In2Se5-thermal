@@ -77,19 +77,22 @@ were cancelled at 00:54:35; frames f01-f04 started at 00:55:04, f05-f06 at
 `cpu192-mem-64G` (a separate QOS and partition).
 
 Runtime note: the 16^3 LBTE of Mn2In2Se5 (27 bands) is dominated by a long
-single-threaded phase (the LAPACKE eigh/pinv of the full collision matrix, ~2-3 h
+single-threaded phase (the LAPACKE eigh/pinv of the full collision matrix, >3 h
 for 16^3), exactly the "single-threaded loop" noted in `Mn2In2Se5/lowmesh_m10`
 (the production 16^3 LBTE job 414720 never finished: its log stops at "start
 LBTE"). The 3.24.0 LBTE runs for Mn2In2Se5 on jzzn premium QOS hit the 6 h limit
 at 06:55 (the parallel ph-ph part finished by ~05:30/05:50); the 4.4.0 16^3
 LBTE at 32 threads and one 64-thread job (672299, 10:34) hit HanHai's 4.5 h
-limit, so the 16^3 LBTE+coherence old/new (HanHai 672748/672749, 64 threads,
-8 h limit, started 09:42, plus an A800 mgt copy for the new FC3) was still
-running when this file was written and its rows are to be added when it
-completes. The 215 300 K production correction therefore uses the 10^3
-LBTE/RTA ratio, which is what the published 3.37 used (below). The 3.24.0 and
-4.4.0 LBTE agree to <1e-5 (MnIn2Se4 300 K), so the 4.4.0 population numbers are
-on the same footing.
+limit. The long-limit copies are HanHai 672748 (old) / 672749 (new), 64 threads,
+8 h limit, started 09:42, plus an A800 mgt copy for the new FC3; they were still
+in the single-thread phase when this file was written and their rows are to be
+added when they complete. The 215 kappa(T) bonus: 16 jobs (T = 30, 60, 100, 150,
+200, 400, 500, 700 K, old/new, 64 threads, 8 h limit, HanHai 673689-673704,
+started 14:45) were launched after the first 4.5 h-limit batch was killed by the
+limit at 11:23; they were running when this file was written. The 215 300 K
+production correction therefore uses the 10^3 LBTE/RTA ratio, which is what the
+published 3.37 used (below). The 3.24.0 and 4.4.0 LBTE agree to <1e-5 (MnIn2Se4
+300 K), so the 4.4.0 population numbers are on the same footing.
 
 ## 4. Old vs new (300 K unless stated)
 
@@ -211,6 +214,8 @@ on the same footing.
 | 150 | 9.1482 | 10.7360 | 1.1736 | 0.0541 | 10.7900 | 0.0698 |
 | 200 | 6.7289 | 7.8497 | 1.1666 | 0.0679 | 7.9176 | 0.0796 |
 | 300 | 4.4298 | 5.1460 | 1.1617 | 0.0884 | 5.2344 | 0.0961 |
+| 400 | 3.3111 | 3.8412 | 1.1601 | 0.1032 | 3.9444 | 0.1090 |
+| 500 | 2.6462 | 3.0680 | 1.1594 | 0.1147 | 3.1827 | 0.1193 |
 | 700 | 1.8897 | 2.1900 | 1.1589 | 0.1312 | 2.3212 | 0.1346 |
 
 #### Mn2In2Se5 old FC3, mesh 16^3
@@ -310,7 +315,7 @@ Repository: `test/fc3_rotfix/`
 | file | MD5 |
 |---|---|
 | results/kappa_inplane_MnIn2Se4_old.json | da205c890d2c0b8af4e905c67c8b18ec |
-| results/kappa_inplane_MnIn2Se4_new.json | b13ffb5a9a0a8cf5e4179e140c14550d |
+| results/kappa_inplane_MnIn2Se4_new.json | 370e7f8a4a7bb12212e3efe79043d444 |
 | results/kappa_inplane_Mn2In2Se5_old.json | a3ad565f546173aed54c2e788e1c9122 |
 | results/kappa_inplane_Mn2In2Se5_new.json | 811ed564c05eeaf8c24a4062d7954d91 |
 
@@ -399,6 +404,12 @@ Repository: `test/fc3_rotfix/`
 | results/inplane_hanhai/inplane_MnIn2Se4_new_t300/result_coherence_IBDB19.json | e3750a3e27f89114f783419a797beb57 |
 | results/inplane_hanhai/inplane_MnIn2Se4_new_t300/result_lbte.json | a6b055167c4c09875466ff7fe89ceef6 |
 | results/inplane_hanhai/inplane_MnIn2Se4_new_t300/result_rta.json | 27ff874fcd14460d490f672435599f64 |
+| results/inplane_hanhai/inplane_MnIn2Se4_new_t400/result_coherence_IBDB19.json | 39db21421dfc098930c04f9cc9469c05 |
+| results/inplane_hanhai/inplane_MnIn2Se4_new_t400/result_lbte.json | 6e77b7e6f5926b7fdb69ce2e5b17c353 |
+| results/inplane_hanhai/inplane_MnIn2Se4_new_t400/result_rta.json | efedc6f90f028f9e26a0bcbe3574c023 |
+| results/inplane_hanhai/inplane_MnIn2Se4_new_t500/result_coherence_IBDB19.json | 6094bdf17108c01debf1612b1ccc2dd3 |
+| results/inplane_hanhai/inplane_MnIn2Se4_new_t500/result_lbte.json | 7205a6144ff3ad36982893659bb88969 |
+| results/inplane_hanhai/inplane_MnIn2Se4_new_t500/result_rta.json | 3511443d158933529e3af6a9fad2efa0 |
 | results/inplane_hanhai/inplane_MnIn2Se4_new_t60/result_coherence_IBDB19.json | b69ded9a666faef2691c10106d1b4c27 |
 | results/inplane_hanhai/inplane_MnIn2Se4_new_t60/result_lbte.json | 47f0f0ee1c40fc35cc6891d01bbc89c7 |
 | results/inplane_hanhai/inplane_MnIn2Se4_new_t60/result_rta.json | 3bf2ff76e04711d578c8024f09e261fe |
@@ -484,6 +495,7 @@ Repository: `test/fc3_rotfix/`
 | results/inplane_jzzn/inplane_MnIn2Se4_old_t500/result_lbte.json | 73c75b5da984da71c181813e106093a1 |
 | results/inplane_jzzn/inplane_MnIn2Se4_old_t500/result_rta.json | a03847d6ca09ffbb78c29a3302fdeb20 |
 | results/inplane_jzzn/inplane_MnIn2Se4_old_t700/result_rta.json | bd17877dff40fd95a8da7d10ecb92aa3 |
+| results/inplane_jzzn/killed_old_coh/result_rta.json | adbecfd64f9b918f289b46f6b5fb404d |
 
 Cluster raw output: HanHai `~/work/fc3_rotfix_20261223/out/`; jzzn
 `~/work/fc3_rotfix_jzzn/out/`. Fetch with `scripts/pull_results.sh`.
@@ -555,10 +567,10 @@ Cluster raw output: HanHai `~/work/fc3_rotfix_20261223/out/`; jzzn
   the cross-checks).
 - The 9-temperature table is a bonus beyond the 300 K production numbers: every
   T that exists on both clusters is compared in the cross-cluster table. Status
-  when this file was written: MnIn2Se4 old 9/9 T complete (LBTE + coherence);
-  MnIn2Se4 new 7/9 T (LBTE at 400/700/...) - 400 K and 500 K LBTE still running
-  on jzzn regular; Mn2In2Se5 has 16^3 RTA and 4.4.0 RTA at 9 T, and LBTE +
-  coherence at 300 K only (16^3 RTA old/new at 9 T and the 300 K numbers with
-  all kappa_zz / spin / gate numbers are complete). The remaining 215
-  LBTE+coherence temperatures need 8 more 4.4.0 16^3 LBTE runs with an 8 h
-  limit (each ~4-5 h at 64 threads).
+  when this file was written: MnIn2Se4 old and new 9/9 T complete (LBTE + RTA;
+  new T = 400 K LBTE 3.8412, 500 K LBTE 3.0680 added from HanHai 672977/672978;
+  SMM19 coherence at 9 T for both from the jzzn coherence-only runs; 4.4.0
+  IBDB19 coherence at 400/500 K is present for the new FC3 only). Mn2In2Se5:
+  16^3 RTA (4.4.0) at 9 T for old and new; 16^3 LBTE + coherence at 300 K
+  (672748/672749) and at the other 8 T (16 jobs 673689-673704) running; the
+  300 K numbers with all kappa_zz / spin / gate numbers are complete.
