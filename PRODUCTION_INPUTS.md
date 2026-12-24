@@ -8,18 +8,52 @@ python check_production_inputs.py
 ```
 
 It verifies the MD5 of every file below (exit code 0 = all match; non-zero = mismatch reported).
-(Checked 2026-12-23: all six match.)
+(Checked 2026-12-24: all six production inputs match — FC3 = the rotational-constraint (rotfix) set;
+the two superseded old FC3 files are also present and match their recorded MD5.)
 
-## Production files
+## Production files (FC3 = rotational-constraint refit, adopted 2026-12-24)
 
 | material | role | path | MD5 |
 |---|---|---|---|
 | MnIn2Se4 | FC2 (4×4×2, 224 atoms, 7 frames) | `test/MnIn2Se4/fc2_442_phonon/fc2.hdf5` | `9a2b3d55deb306b1313900204cdb613f` |
-| MnIn2Se4 | FC3 (4×4×1, cutoff 6.45 Å) | `test/MnIn2Se4/fit_cut3_6p45/fc3.hdf5` | `d7365ad9b9c99aa537f86adf5264ad83` |
+| MnIn2Se4 | **FC3 (4×4×1, cutoff 6.45 Å, 加转动约束 rotfix)** | `test/fc3_rotfix/mninse_fc3_rotfix/fc3_MnIn2Se4_rotfix.hdf5` | `6c2fefeb427d1ab8a8b6fbdf26aafd8f` |
 | MnIn2Se4 | structure (7-atom primitive cell) | `test/MnIn2Se4/fit/POSCAR` | `52c7cc7d359db1855212c23701f6fee9` |
 | Mn2In2Se5 | FC2 (4×4×1, 144 atoms) | `Mn2In2Se5/fc/fc2.hdf5` | `b611f13939c205627a1ba7ed45559150` |
-| Mn2In2Se5 | FC3 (4×4×1, cutoff 6.51 Å) | `Mn2In2Se5/fc/fc3.hdf5` | `ac7bf6b2477626a0c95ac3c79aa38d74` |
+| Mn2In2Se5 | **FC3 (4×4×1, cutoff 6.51 Å, 加转动约束 rotfix)** | `test/fc3_rotfix/mninse_fc3_rotfix/fc3_Mn2In2Se5_rotfix.hdf5` | `449055fd3ea8f99ddc5b0bc7f4be444a` |
 | Mn2In2Se5 | structure (9-atom primitive cell) | `Mn2In2Se5/POSCAR_relaxed` | `6cb9be6fa196e36bf7c3f5ace8ce5c2a` |
+
+The two rotfix FC3 files are the user's package `mninse_fc3_rotfix.zip` (sha256
+`a75dfb79bc9e455cf29e9bb09ab86c7729a7c96d09211003e5543e4bae602a60`), unzipped under `test/fc3_rotfix/`
+and verified against the package MD5s. They have the same array shapes/dtypes as the old FC3s and were
+used with the unchanged FC2s/structures: gate PASS (RTA 300 K: 2.9490 / 3.6524 and 2.8679 / 3.0972) and
+the full old/new recomputation in `test/fc3_rotfix/` (commit 35fc9b9; README + summary_tables.md there).
+
+## Superseded FC3 — 未加转动约束，已被替换（文件保留，勿用于新计算）
+
+| material | role | path | MD5 |
+|---|---|---|---|
+| MnIn2Se4 | FC3 旧（未加转动约束，已被替换） | `test/MnIn2Se4/fit_cut3_6p45/fc3.hdf5` | `d7365ad9b9c99aa537f86adf5264ad83` |
+| Mn2In2Se5 | FC3 旧（未加转动约束，已被替换） | `Mn2In2Se5/fc/fc3.hdf5` | `ac7bf6b2477626a0c95ac3c79aa38d74` |
+
+The old FC3 files are NOT deleted (kept to reproduce the old values and the old/new comparison); they are
+marked here as "未加转动约束，已被替换". Any script or document that still points at these two paths uses
+the old (no rotational constraint) FC3. The report text/figures and the SI still quote the old values and
+have NOT been updated yet.
+
+## Production values at 300 K (updated 2026-12-24, rotfix FC3)
+
+| material | quantity | value (W/mK) | composition |
+|---|---|---:|---|
+| MnIn2Se4 | in-plane κ | **5.34** | 14^3 LBTE 5.1460 × RTA mesh correction 30^3/14^3 1.0197 + Wigner coherence 14^3 0.0884 (SMM19, phono3py 3.24.0) = 5.3357 |
+| MnIn2Se4 | κ_zz | **1.03** | rest term 0.968 (0.9683, `kappa_zz_decompose.py` estimate, 14–30^3) + coherence κ_zz 0.064 (0.0643, IBDB19, phono3py 4.4.0) = 1.0326 |
+| Mn2In2Se5 | in-plane κ (ordered) | **3.67** | 32^3 RTA 3.3691 × LBTE/RTA(10^3) 1.0417 + 16^3 coherence 0.1576 (SMM19, phono3py 4.4.0) = 3.6672 |
+| Mn2In2Se5 | in-plane κ (spin-disordered) | **3.11** | 3.67 × R_xx(300 K) 0.8493 = 3.1145 |
+| Mn2In2Se5 | κ_zz | **1.43** | rest plateau 24–32^3 1.315 (1.3150) + coherence κ_zz 0.113 (0.1131, SMM19, phono3py 4.4.0) = 1.4281 |
+
+Old values (FC3 without rotational constraint, superseded): MnIn2Se4 in-plane 4.67, κ_zz rest 0.648;
+Mn2In2Se5 in-plane 3.37 (spin-disordered 2.89), κ_zz rest 0.977. Full old/new tables, checks and the κ
+files: `test/fc3_rotfix/results/summary_tables.md` (commit 35fc9b9). The report text and the SI still
+quote these old values and are not yet updated.
 
 ## Naming rules for old / superseded data (2026-12-23)
 
