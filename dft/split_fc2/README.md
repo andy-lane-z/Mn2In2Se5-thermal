@@ -148,26 +148,75 @@ Writes the fitted FC2 (`fc2_l0.0.hdf5`, `fc2_l0.5.hdf5`) and the difference FC2
 
 ## 4. Kappa
 
-`run_kappa_split_fc2.py` runs `analysis/extrinsic/kappa_extrinsic.py bases --poscar … --dim 4 4 1 --mesh 16 16 4
---fc3 Mn2In2Se5/fc/fc3.hdf5` on A800 (phono3py 4.4.0, `~/miniconda3/envs/mace`, env of the previous κ runs):
-`prod`, `FM_ctl`, `fit_l0.0`, `fit_l0.5`, `diff_l0.0`, `diff_l0.5`; `--poscar` = step-1 `215_l0.0_FM/ref/POSCAR`, `215_l0.5_FM/ref/POSCAR`,
-`Mn2In2Se5/POSCAR_relaxed` for λ=1. `kappa_split_fc2.py` makes the tables:
-- R_direct(λ) = κ_xx(fit λ) / κ_xx(FM_ctl);
-- R_diff(λ) = κ_xx(diff λ) / κ_xx(production);
-- 300 K κ_xx-weighted mean 4πΓ over 1–2 THz modes (λ=0, 0.5, 1).
+`run_kappa_split_fc2.py` runs 8 × `analysis/extrinsic/kappa_extrinsic.py bases --poscar … --dim 4 4 1 --mesh 16 16 4`
+on A800 (phono3py 4.4.0, `~/miniconda3/envs/mace`, env of the previous κ runs), all in parallel
+(`OMP_NUM_THREADS=4` each):
+- FC2 sets: `prod`, `FM_ctl`, `fit_l0.5`, `diff_l0.5`; `--poscar` = `POSCAR_relaxed` for prod/FM_ctl and step-1
+  `215_l0.5_FM/ref/POSCAR` (9-atom primitive, `--dim 4 4 1`) for fit_l0.5/diff_l0.5;
+- **both FC3**: `old` = `Mn2In2Se5/fc/fc3.hdf5` (未加转动约束) and `new` = `test/fc3_rotfix/mninse_fc3_rotfix/fc3_Mn2In2Se5_rotfix.hdf5`
+  (rotfix; see `PRODUCTION_INPUTS.md`); output dirs `run/<set>_<old|new>`; `--temps 100 200 300 400 500 600`.
 
-Checks: FM_ctl κ_xx(300 K) = 2.979 ±1 %; the two R of each λ within 5 %. Decision (pre-set, 300 K, R_direct(0.5)):
-≥ 1.15 成立 (splitting significantly lowers κ_in); 1.05–1.15 intermediate; < 1.05 not supported.
-FC3 extrapolation predicted R(0.5) ≈ 1.40, R(0) ≈ 1.46 (reference only).
-κ_zz is listed as numbers only (FM_ctl κ_zz is 22 % above production; this method cannot resolve it).
+`kappa_split_fc2.py` makes the tables:
+- R_direct(0.5) = κ_xx(fit_l0.5) / κ_xx(FM_ctl);
+- R_diff(0.5) = κ_xx(diff_l0.5) / κ_xx(prod);
+- 300 K κ_xx-weighted mean 4πΓ over 1–2 THz modes (all sets, both FC3).
+
+Gates (user 2026-12-24): FM_ctl κ_xx(300 K) = **2.979 (old FC3)** and **3.255 (new FC3)**, each ±1 %; for each
+FC3 |R_direct − R_diff| / R_direct ≤ 5 % at 300 K. Decision (pre-set, 300 K, **new FC3**, R_direct(0.5)):
+≥ 1.15 成立 (splitting significantly lowers κ_in); 1.05–1.15 停下报告; < 1.05 不支持; old and new FC3 in
+different regions → 停下报告. FC3 extrapolation predicted R(0.5) ≈ 1.40, R(0) ≈ 1.46 (reference only).
+κ_zz is listed as numbers only (FM_ctl κ_zz is ~22 % above production; this method cannot resolve it).
 
 ## 5. Files
 
 `prepare_split_fc2.py`, `check_refs.py`, `analyse_split_fc2.py`, `kappa_split_fc2.py`, `run_kappa_split_fc2.py`,
 `run_split_fc2_pipeline.py`, `run_set.sh` (original), `results/` (ref_checks.json, results_split_fc2.json,
-analyse_split_fc2.log, kappa_split_fc2.json, fc2_*.hdf5), `README.md`.
-Not committed: OUTCAR, WAVECAR, POTCAR, bases.npz (regenerate with the command above).
+analyse_split_fc2.log, kappa_split_fc2.json, **fc2_l0.5.hdf5**, **fc2_diff_l0.5.hdf5**, MD5SUMS.txt), `README.md`.
+Committed results (2026-12-24): the two λ=0.5 FC2 files — `fc2_l0.5.hdf5` MD5 `ff099ab6f137389ad76cc03ea6d13610`,
+`fc2_diff_l0.5.hdf5` MD5 `b2ea8b5bbc8bba2e5b9aad141be2d339` — and the JSON/log outputs; full list in
+`results/MD5SUMS.txt`. Not committed: OUTCAR, WAVECAR, POTCAR, bases.npz (regenerate with the command above).
 
 ## 6. Results
 
-(filled when the runs finish)
+**DFT / fit** (λ=0.5, 2026-12-24): ref 6278766 gate PASS (E −728.168676 vs gate −728.148; M_tot 159.7503;
+Fz(layer0) −0.4140 vs −0.414; min|m(Mn)| 4.573); 9 frames 6279658–6279666 COMPLETED; fit residual 1.84 %,
+even/odd 2.20 %; Eg step1 1.6529 → fit 1.6524 THz (−0.03 %, S = 1.000); Eu 2.7408 → 2.7407 (−0.00 %);
+lowest optical Γ 0.6700 THz; problems = []. Fitted and difference FC2 committed (MD5 above).
+
+**κ check** (intrinsic RTA, mesh 16×16×4, A800, T = 100–600 K; four sets × both FC3). 300 K, W/mK:
+
+| set | old FC3 κ_xx | new FC3 κ_xx | old FC3 κ_zz | new FC3 κ_zz |
+|---|---:|---:|---:|---:|
+| prod | 3.011 | 3.282 | 0.841 | 1.064 |
+| FM_ctl | 2.979 | 3.255 | 1.024 | 1.311 |
+| fit_l0.5 | 4.263 | 4.695 | 1.249 | 1.586 |
+| diff_l0.5 | 4.231 | 4.648 | 1.016 | 1.290 |
+
+κ_xx at 100/200/300/400/500/600 K (W/mK): old — prod 10.175 4.605 3.011 2.242 1.788 1.488; FM_ctl 10.068 4.556
+2.979 2.219 1.769 1.472; fit_l0.5 14.758 6.549 4.263 3.171 2.527 2.101; diff_l0.5 14.618 6.497 4.231 3.147 2.508
+2.086. new — prod 11.277 5.034 3.282 2.442 1.947 1.619; FM_ctl 11.187 4.993 3.255 2.422 1.931 1.606; fit_l0.5
+16.590 7.236 4.695 3.487 2.777 2.309; diff_l0.5 16.387 7.162 4.648 3.453 2.750 2.287.
+
+| check | value | gate | result |
+|---|---:|---|---|
+| FM_ctl κ_xx(300 K), old FC3 | 2.9789 | 2.979 ± 1 % | −0.00 % PASS |
+| FM_ctl κ_xx(300 K), new FC3 | 3.2554 | 3.255 ± 1 % | +0.01 % PASS |
+| |R_direct − R_diff| / R_direct, old FC3, 300 K | 1.80 % | ≤ 5 % | PASS |
+| |R_direct − R_diff| / R_direct, new FC3, 300 K | 1.80 % | ≤ 5 % | PASS |
+
+**R(0.5) at 300 K**: R_direct = **1.431 (old FC3) / 1.442 (new FC3)**; R_diff = 1.405 / 1.416. Per T:
+R_direct 1.466 → 1.427 (old) and 1.483 → 1.438 (new) from 100 → 600 K; the R_direct−R_diff gap is
+1.77–2.02 % at all six T.
+
+**Decision**: on the new FC3, R_direct(0.5) = **1.442 ≥ 1.15 → 成立**（劈裂显著压低 κ_in）; the old FC3
+R_direct(0.5) = 1.431 is in the same region (≥ 1.15), so no old/new region conflict. Reference: FC3
+extrapolation predicted R(0.5) ≈ 1.40.
+
+**Scattering rate** (300 K, 1–2 THz, κ_xx-weighted mean 4πΓ, THz = ps⁻¹): old FC3 — prod 0.1113, FM_ctl
+0.1090, fit_l0.5 0.0754, diff_l0.5 0.0780; new FC3 — prod 0.1038, FM_ctl 0.1018, fit_l0.5 0.0696, diff_l0.5
+0.0720. The l0.5 FC2 lowers the 1–2 THz scattering rate by ~30 % (fit_l0.5 vs FM_ctl), which is where the
+κ_xx increase comes from.
+
+**κ_zz** (numbers only, no conclusion): 300 K, W/mK — old FC3 prod 0.841, FM_ctl 1.024, fit_l0.5 1.249,
+diff_l0.5 1.016; new FC3 prod 1.064, FM_ctl 1.311, fit_l0.5 1.586, diff_l0.5 1.290 (full T table in
+`results/kappa_split_fc2.json`). FM_ctl κ_zz is ~22 % above prod, so this method cannot resolve κ_zz.
