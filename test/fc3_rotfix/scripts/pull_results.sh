@@ -42,8 +42,11 @@ done
 echo "== inplane (jzzn)"
 "${RS[@]}" "jzzn:$ZB/" "$R/inplane_jzzn/" 2>/dev/null || echo "  missing jzzn inplane"
 echo "== inplane (HanHai)"
-"${RS[@]}" --include='inplane_*/' --include='inplane_*/**' --exclude='*' \
+"${RS[@]}" --include='inplane_*/' --include='inplane_*/**' --include='coh215_*/' \
+    --include='coh215_*/**' --exclude='*' \
     "hanhai25:$HB/" "$R/inplane_hanhai/" 2>/dev/null || echo "  missing HanHai inplane"
+# a killed, discarded old-coherence run on jzzn; not a result
+rm -rf "$R/inplane_jzzn/killed_old_coh"
 # keep only the JSON results; drop per-mode kappa hdf5 of the RTA step and combined result.json
 for d in "$R/inplane_jzzn" "$R/inplane_hanhai"; do
   find "$d" -name 'kappa-m*.hdf5' -delete 2>/dev/null || true

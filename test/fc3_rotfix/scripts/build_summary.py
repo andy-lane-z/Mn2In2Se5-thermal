@@ -55,7 +55,7 @@ def merge_inplane():
                     continue
                 dirs = [d for d in sorted(base.glob(f"inplane_{mat}_{fc3}_*"))
                         if d.is_dir() and not d.name.endswith("_coh")
-                        and not d.name.endswith("_m10")]
+                        and "_m10" not in d.name]
                 dirs += [d for d in sorted(base.glob(f"coh_{mat}_{fc3}")) if d.is_dir()]
                 if mat == "Mn2In2Se5":
                     dirs += [d for d in sorted(base.glob(f"coh215_{fc3}_*")) if d.is_dir()]
@@ -102,6 +102,64 @@ def merge_inplane():
     return out, cross
 
 
+def fallback_215(inpl):
+    """Mn2In2Se5 temperatures where the direct 16^3 LBTE + coherence run hit the
+    8 h limit (or was cancelled) and, per the agreed rule, was not resubmitted.
+    Fallback (marked * in the 9-T table): LBTE = 16^3 RTA(T) x
+    [10^3 LBTE/RTA(T, isotopes off)] + 16^3 SMM19 coherence(T).  Returns
+    {fc3: {T_int: record}}."""
+    out = {}
+    base = RES / "inplane_hanhai"
+    for fc3 in FC3S:
+        v = inpl[("Mn2In2Se5", fc3)]
+        s = v["steps"]
+        fb = {}
+        for i, T in enumerate(v["T_K"]):
+            if gv(s, "lbte", "population_LBTE", "inplane", i) is not None:
+                continue
+            Ti = int(round(T))
+            d10 = base / f"inplane_Mn2In2Se5_{fc3}_m10_t{Ti}"
+            fr, fl = d10 / "result_rta.json", d10 / "result_lbte.json"
+            fc_ = base / f"coh215_{fc3}_{Ti}" / "result_coherence_SMM19.json"
+            if not (fr.is_file() and fl.is_file() and fc_.is_file()):
+                continue
+            r10, l10, c16 = load(fr), load(fl), load(fc_)
+            rta16 = gv(s, "rta", "TOT", "inplane", i)
+            rta16_zz = gv(s, "rta", "TOT", "kappa_zz", i)
+            coh = c16["coherence"]["inplane"][0]
+            coh_zz = c16["coherence"]["kappa_zz"][0]
+            ratio = l10["population_LBTE"]["inplane"][0] / r10["TOT"]["inplane"][0]
+            ratio_zz = l10["population_LBTE"]["kappa_zz"][0] / r10["TOT"]["kappa_zz"][0]
+            lbte_fb = rta16 * ratio
+            fb[Ti] = {
+                "T_K": float(T),
+                "rta_16cube_inplane": rta16,
+                "rta_16cube_kappa_zz": rta16_zz,
+                "rta_10cube_inplane": r10["TOT"]["inplane"][0],
+                "lbte_10cube_inplane": l10["population_LBTE"]["inplane"][0],
+                "lbte_over_rta_10cube_inplane": ratio,
+                "lbte_over_rta_10cube_kappa_zz": ratio_zz,
+                "lbte_16cube_estimate_inplane": lbte_fb,
+                "coherence_SMM19_inplane": coh,
+                "lbte_plus_coherence_estimate_inplane": lbte_fb + coh,
+                "lbte_16cube_estimate_kappa_zz": rta16_zz * ratio_zz,
+                "coherence_SMM19_kappa_zz": coh_zz,
+                "lbte_plus_coherence_estimate_kappa_zz": rta16_zz * ratio_zz + coh_zz,
+                "method": f"16^3 RTA({Ti} K, isotopes on) x [10^3 LBTE/RTA({Ti} K, isotopes off)] "
+                          f"+ 16^3 SMM19 coherence({Ti} K, isotopes on); the direct 16^3 LBTE + "
+                          f"coherence run at {Ti} K hit the 8 h limit (or was cancelled) and was "
+                          f"not resubmitted",
+                "sources": {
+                    "rta_16cube": f"results/inplane_hanhai/inplane_Mn2In2Se5_{fc3}_t{Ti}/result_rta.json",
+                    "rta_10cube": f"results/inplane_hanhai/inplane_Mn2In2Se5_{fc3}_m10_t{Ti}/result_rta.json",
+                    "lbte_10cube": f"results/inplane_hanhai/inplane_Mn2In2Se5_{fc3}_m10_t{Ti}/result_lbte.json",
+                    "coherence_SMM19": f"results/inplane_hanhai/coh215_{fc3}_{Ti}/result_coherence_SMM19.json",
+                },
+            }
+        out[fc3] = fb
+    return out
+
+
 def main():
     summary = {"gate": []}
     for mat in MATS:
@@ -116,6 +174,8 @@ def main():
                 "pass_1pct": abs(val / exp - 1) <= 0.01})
 
     inpl, cross = merge_inplane()
+    fb215 = fallback_215(inpl)
+    summary["fallback_215"] = fb215
     summary["inplane_steps"] = {f"{mat}_{fc3}": v for (mat, fc3), v in inpl.items()}
     summary["cross_cluster"] = cross
 
@@ -334,6 +394,15 @@ def main():
         rec["LBTE_plus_coherence_SMM19_inplane"] = [
             (a + b) if (a is not None and b is not None) else None
             for a, b in zip(rec["LBTE"]["inplane"], rec["coherence_SMM19_inplane"])]
+        if mat == "Mn2In2Se5" and fb215.get(fc3):
+            rec["fallback_T"] = {str(T): r for T, r in sorted(fb215[fc3].items())}
+            est = []
+            for i, t in enumerate(T):
+                v0 = rec["LBTE_plus_coherence_SMM19_inplane"][i]
+                if v0 is None and int(round(t)) in fb215[fc3]:
+                    v0 = fb215[fc3][int(round(t))]["lbte_plus_coherence_estimate_inplane"]
+                est.append(v0)
+            rec["LBTE_plus_coherence_SMM19_inplane_estimate"] = est
         with open(RES / f"kappa_inplane_{mat}_{fc3}.json", "w") as f:
             json.dump(rec, f, indent=1)
 
@@ -384,18 +453,45 @@ def main():
             lines.append("")
             lines.append("| T (K) | RTA | LBTE | LBTE/RTA | coherence SMM19 | LBTE+coh | coherence IBDB19 |")
             lines.append("|---:|---:|---:|---:|---:|---:|---:|")
+            fb = fb215.get(fc3, {}) if mat == "Mn2In2Se5" else {}
             for i, t in enumerate(T):
                 rta = gv(s, "rta", "TOT", "inplane", i)
                 lbte = gv(s, "lbte", "population_LBTE", "inplane", i)
                 coh = gv(s, "coherence_SMM19", "coherence", "inplane", i)
                 cohi = gv(s, "coherence_IBDB19", "coherence", "inplane", i)
+                star = ""
+                ratio_txt = None
+                f = fb.get(int(round(t)))
+                if lbte is None and f is not None:
+                    lbte = f["lbte_16cube_estimate_inplane"]
+                    coh = f["coherence_SMM19_inplane"]
+                    ratio_txt = "%.4f" % f["lbte_over_rta_10cube_inplane"]
+                    star = "*"
                 if rta is None or lbte is None:
                     continue
-                lines.append("| %.0f | %.4f | %.4f | %.4f | %s | %s | %s |" % (
-                    t, rta, lbte, lbte / rta,
+                lines.append("| %.0f | %.4f | %.4f%s | %s%s | %s | %s%s | %s |" % (
+                    t, rta, lbte, star,
+                    ratio_txt if ratio_txt else "%.4f" % (lbte / rta), star,
                     "-" if coh is None else "%.4f" % coh,
-                    "-" if coh is None else "%.4f" % (lbte + coh),
+                    "-" if coh is None else "%.4f" % (lbte + coh), star,
                     "-" if cohi is None else "%.4f" % cohi))
+            if fb:
+                lines.append("")
+                parts = []
+                for T, f in sorted(fb.items()):
+                    parts.append(
+                        "%d K: %.4f x %.4f + %.4f = %.4f (10^3 RTA %.4f, LBTE %.4f, ratio %.4f)"
+                        % (T, f["rta_16cube_inplane"], f["lbte_over_rta_10cube_inplane"],
+                           f["coherence_SMM19_inplane"],
+                           f["lbte_plus_coherence_estimate_inplane"],
+                           f["rta_10cube_inplane"], f["lbte_10cube_inplane"],
+                           f["lbte_over_rta_10cube_inplane"]))
+                lines.append(
+                    "\\* Fallback temperatures: the direct 16^3 LBTE + coherence run hit the "
+                    "8 h limit or was cancelled and, per the agreed rule, was not resubmitted. "
+                    "LBTE = 16^3 RTA(T) x [10^3 LBTE/RTA(T, isotopes off)] + 16^3 SMM19 "
+                    "coherence(T, isotopes on); the LBTE/RTA entry is the 10^3 ratio and the "
+                    "coherence is direct 16^3 SMM19. " + "; ".join(parts) + ".")
     lines.append("")
     lines.append("## Per-temperature: spin disorder R_xx = kappa_xx(PM)/kappa_xx(FM_ctl)")
     lines.append("")

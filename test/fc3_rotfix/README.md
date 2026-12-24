@@ -84,12 +84,19 @@ LBTE"). The 3.24.0 LBTE runs for Mn2In2Se5 on jzzn premium QOS hit the 6 h limit
 at 06:55 (the parallel ph-ph part finished by ~05:30/05:50); the 4.4.0 16^3
 LBTE at 32 threads and one 64-thread job (672299, 10:34) hit HanHai's 4.5 h
 limit. The long-limit copies are HanHai 672748 (old) / 672749 (new), 64 threads,
-8 h limit, started 09:42, plus an A800 mgt copy for the new FC3; they were still
-in the single-thread phase when this file was written and their rows are to be
-added when they complete. The 215 kappa(T) bonus: 16 jobs (T = 30, 60, 100, 150,
-200, 400, 500, 700 K, old/new, 64 threads, 8 h limit, HanHai 673689-673704,
-started 14:45) were launched after the first 4.5 h-limit batch was killed by the
-limit at 11:23; they were running when this file was written. The 215 300 K
+8 h limit, started 09:42; they completed in 7:41 / 7:57. The A800 mgt copy of the
+new FC3 300 K 16^3 LBTE + coherence also completed and agrees with HanHai to
+<2e-6 relative (RTA 3.231652 vs 3.231647, LBTE 3.371694 vs 3.371693, SMM19
+coherence 0.157628 vs 0.157628; `results/inplane_a800/215_new_300/`). The 215
+kappa(T) bonus: 14 jobs (T = 30, 60, 100, 150, 200, 400, 500 K, old/new,
+64 threads, 8 h limit, HanHai 673689-673702) were launched at 14:45 after the
+first 4.5 h-limit batch was killed by the limit at 11:23. Completed within the
+8 h limit: old FC3 at 30, 60, 100, 150, 200, 300 K (673689/673691/673693/
+673695/673697 and 672748); new FC3 at 30, 60, 150, 200, 300 K (673690/673692/
+673696/673698 and 672749). TIMEOUT at 8 h: new-100 (673694), old/new 400 K
+(673699/673700), old/new 500 K (673701/673702); the 700 K jobs (673703/673704)
+were cancelled by the scheduler before they ran. Per the agreed rule none of
+these was resubmitted; the missing T use the fallback formula below. The 215 300 K
 production correction therefore uses the 10^3 LBTE/RTA ratio, which is what the
 published 3.37 used (below). The 3.24.0 and 4.4.0 LBTE agree to <1e-5 (MnIn2Se4
 300 K), so the 4.4.0 population numbers are on the same footing.
@@ -121,8 +128,11 @@ published 3.37 used (below). The 3.24.0 and 4.4.0 LBTE agree to <1e-5 (MnIn2Se4
 | item | old | new | change | unit | note |
 |---|---:|---:|---:|---|---|
 | RTA 16^3 in-plane (isotopes on) | 2.9599 | 3.2316 | +9.18 % | W/mK |  |
+| LBTE 16^3 in-plane (population) | 3.1365 | 3.3717 | +7.50 % | W/mK |  |
+| LBTE / RTA (in-plane) | 1.0596 | 1.0433 | -1.54 % |  |  |
 | coherence 16^3 in-plane (SMM19, phono3py 4.4.0) | 0.1472 | 0.1576 | +7.08 % | W/mK | old reproduces published 0.1466 (+0.4 %) |
 | coherence 16^3 in-plane (IBDB19, phono3py 4.4.0) | 0.1445 | 0.1549 | +7.19 % | W/mK |  |
+| LBTE + coherence at 16^3 (no mesh correction) | 3.2837 | 3.5293 | +7.48 % | W/mK |  |
 
 #### MnIn2Se4 in-plane, 300 K (production composition)
 
@@ -150,6 +160,7 @@ published 3.37 used (below). The 3.24.0 and 4.4.0 LBTE agree to <1e-5 (MnIn2Se4
 | item | old | new | change | unit | note |
 |---|---:|---:|---:|---|---|
 | RTA(32^3) x LBTE/RTA(10^3) + coherence(16^3) | 3.3751 | 3.6672 | +8.65 % | W/mK | published old 3.37 = 3.048 x 1.059 + 0.1466 |
+| RTA(32^3) x LBTE/RTA(16^3) + coherence(16^3) | 3.3776 | 3.6727 | +8.74 % | W/mK | 16^3 LBTE direct (never completed in production) |
 
 #### Mn2In2Se5 in-plane, 300 K (quoted, spin-disordered)
 
@@ -222,11 +233,33 @@ published 3.37 used (below). The 3.24.0 and 4.4.0 LBTE agree to <1e-5 (MnIn2Se4
 
 | T (K) | RTA | LBTE | LBTE/RTA | coherence SMM19 | LBTE+coh | coherence IBDB19 |
 |---:|---:|---:|---:|---:|---:|---:|
+| 30 | 52.8834 | 63.0788 | 1.1928 | 0.1692 | 63.2481 | 0.1690 |
+| 60 | 19.2485 | 21.1819 | 1.1004 | 0.0993 | 21.2812 | 0.0988 |
+| 100 | 9.7989 | 10.5280 | 1.0744 | 0.1026 | 10.6306 | 0.1017 |
+| 150 | 6.1372 | 6.5382 | 1.0653 | 0.1174 | 6.6555 | 0.1160 |
+| 200 | 4.5037 | 4.7830 | 1.0620 | 0.1298 | 4.9128 | 0.1281 |
+| 300 | 2.9599 | 3.1365 | 1.0596 | 0.1472 | 3.2837 | 0.1445 |
+| 400 | 2.2108 | 2.3388* | 1.0579* | 0.1588 | 2.4976* | 0.1553 |
+| 500 | 1.7660 | 1.8675* | 1.0575* | 0.1671 | 2.0346* | 0.1627 |
+| 700 | 1.2604 | 1.3324* | 1.0571* | 0.1786 | 1.5111* | 0.1727 |
+
+\* Fallback temperatures: the direct 16^3 LBTE + coherence run hit the 8 h limit or was cancelled and, per the agreed rule, was not resubmitted. LBTE = 16^3 RTA(T) x [10^3 LBTE/RTA(T, isotopes off)] + 16^3 SMM19 coherence(T, isotopes on); the LBTE/RTA entry is the 10^3 ratio and the coherence is direct 16^3 SMM19. 400 K: 2.2108 x 1.0579 + 0.1588 = 2.4976 (10^3 RTA 2.1017, LBTE 2.2234, ratio 1.0579); 500 K: 1.7660 x 1.0575 + 0.1671 = 2.0346 (10^3 RTA 1.6760, LBTE 1.7723, ratio 1.0575); 700 K: 1.2604 x 1.0571 + 0.1786 = 1.5111 (10^3 RTA 1.1937, LBTE 1.2619, ratio 1.0571).
 
 #### Mn2In2Se5 new FC3, mesh 16^3
 
 | T (K) | RTA | LBTE | LBTE/RTA | coherence SMM19 | LBTE+coh | coherence IBDB19 |
 |---:|---:|---:|---:|---:|---:|---:|
+| 30 | 64.8968 | 74.0872 | 1.1416 | 0.4890 | 74.5762 | 0.4889 |
+| 60 | 21.9095 | 23.5308 | 1.0740 | 0.1884 | 23.7192 | 0.1880 |
+| 100 | 10.8726 | 11.4546* | 1.0535* | 0.1430 | 11.5977* | 0.1422 |
+| 150 | 6.7439 | 7.0648 | 1.0476 | 0.1410 | 7.2058 | 0.1396 |
+| 200 | 4.9307 | 5.1531 | 1.0451 | 0.1465 | 5.2996 | 0.1449 |
+| 300 | 3.2316 | 3.3717 | 1.0433 | 0.1576 | 3.5293 | 0.1549 |
+| 400 | 2.4113 | 2.5102* | 1.0410* | 0.1662 | 2.6765* | 0.1629 |
+| 500 | 1.9253 | 2.0036* | 1.0407* | 0.1728 | 2.1765* | 0.1685 |
+| 700 | 1.3735 | 1.4291* | 1.0404* | 0.1825 | 1.6115* | 0.1765 |
+
+\* Fallback temperatures: the direct 16^3 LBTE + coherence run hit the 8 h limit or was cancelled and, per the agreed rule, was not resubmitted. LBTE = 16^3 RTA(T) x [10^3 LBTE/RTA(T, isotopes off)] + 16^3 SMM19 coherence(T, isotopes on); the LBTE/RTA entry is the 10^3 ratio and the coherence is direct 16^3 SMM19. 100 K: 10.8726 x 1.0535 + 0.1430 = 11.5977 (10^3 RTA 10.4552, LBTE 11.0149, ratio 1.0535); 400 K: 2.4113 x 1.0410 + 0.1662 = 2.6765 (10^3 RTA 2.2606, LBTE 2.3533, ratio 1.0410); 500 K: 1.9253 x 1.0407 + 0.1728 = 2.1765 (10^3 RTA 1.8018, LBTE 1.8751, ratio 1.0407); 700 K: 1.3735 x 1.0404 + 0.1825 = 1.6115 (10^3 RTA 1.2829, LBTE 1.3347, ratio 1.0404).
 
 ### Per-temperature: spin disorder R_xx = kappa_xx(PM)/kappa_xx(FM_ctl)
 
@@ -285,8 +318,10 @@ Repository: `test/fc3_rotfix/`
 | path | contents |
 |---|---|
 | `results/gate/gate_<material>_<old\|new>/result.json` | gate runs (RTA, 300 K, isotopes on) |
-| `results/inplane_hanhai/inplane_<material>_<old\|new>_<chunk>/result_{rta,lbte,coherence_IBDB19,SMM19}.json` | phono3py 4.4.0 in-plane runs (chunk a/b/t<T>/s30/p300/t300i/t300j...) |
-| `results/inplane_hanhai/coh215_<old\|new>_300/result_coherence_{SMM19,IBDB19}.json` | Mn2In2Se5 16^3 4.4.0 Wigner coherence at 300 K |
+| `results/inplane_hanhai/inplane_<material>_<old\|new>_<chunk>/result_{rta,lbte,coherence_IBDB19,SMM19}.json` | phono3py 4.4.0 in-plane runs (chunk a/b/t<T>/s30/p300/t300i/t300j/t300m/t300n...) |
+| `results/inplane_hanhai/inplane_Mn2In2Se5_<old\|new>_t<T>/result_{rta,lbte,coherence_*}.json` | Mn2In2Se5 16^3 per-temperature LBTE + coherence runs, T = 30-500 K, 4.4.0, isotopes on (300 K: `_t300m` old / `_t300n` new) |
+| `results/inplane_hanhai/coh215_<old\|new>_<T>/result_coherence_{SMM19,IBDB19}.json` | Mn2In2Se5 16^3 4.4.0 Wigner coherence, T = 300 and 700 K (700 K: fallback ingredient) |
+| `results/inplane_hanhai/inplane_Mn2In2Se5_<old\|new>_m10_t700/result_{rta,lbte}.json` | Mn2In2Se5 10^3 LBTE/RTA ratio at 700 K, 4.4.0, isotopes off (700 K fallback ingredient) |
 | `results/inplane_hanhai/inplane_Mn2In2Se5_<old\|new>_m10/result_{rta,lbte}.json` | Mn2In2Se5 10^3 LBTE/RTA ratio (the published correction mesh), 4.4.0, isotopes off, 300 K |
 | `results/inplane_a800/215_new_300/result_{rta,lbte,coherence_*}.json` | Mn2In2Se5 new-FC3 16^3 300 K LBTE on A800 (4.4.0, 32 threads) |
 | `results/inplane_jzzn/inplane_<material>_<old\|new>_<chunk>/result_{rta,lbte,coherence_SMM19}.json`, `coh_<material>_<old\|new>/result_coherence_SMM19.json` | phono3py 3.24.0 in-plane runs (SMM19 coherence) |
@@ -316,8 +351,8 @@ Repository: `test/fc3_rotfix/`
 |---|---|
 | results/kappa_inplane_MnIn2Se4_old.json | da205c890d2c0b8af4e905c67c8b18ec |
 | results/kappa_inplane_MnIn2Se4_new.json | 370e7f8a4a7bb12212e3efe79043d444 |
-| results/kappa_inplane_Mn2In2Se5_old.json | a3ad565f546173aed54c2e788e1c9122 |
-| results/kappa_inplane_Mn2In2Se5_new.json | 811ed564c05eeaf8c24a4062d7954d91 |
+| results/kappa_inplane_Mn2In2Se5_old.json | 8a1ed390f253102368fb73caf6bd6685 |
+| results/kappa_inplane_Mn2In2Se5_new.json | b3f33c588b13e8f4a060ef19d1911682 |
 
 **kappa_zz: decomposition JSON (rest term per mesh + estimate)**
 
@@ -360,33 +395,102 @@ Repository: `test/fc3_rotfix/`
 
 | file | MD5 |
 |---|---|
+| results/inplane_hanhai/coh215_new_100/result_coherence_IBDB19.json | 60474f924a5c454298475fee5e618c2c |
+| results/inplane_hanhai/coh215_new_100/result_coherence_SMM19.json | f808a4a5f91540ae84ab45563e570692 |
+| results/inplane_hanhai/coh215_new_200/result_coherence_IBDB19.json | 21a5db3bb9627c2bcdc752c3580678cf |
+| results/inplane_hanhai/coh215_new_200/result_coherence_SMM19.json | 551e046999d4284122a85c37cacac957 |
 | results/inplane_hanhai/coh215_new_300/result_coherence_IBDB19.json | 92f1b78311f37f9371cc2ac61e428cf4 |
 | results/inplane_hanhai/coh215_new_300/result_coherence_SMM19.json | 6c5e13f32f015aea76b8e2355626300d |
+| results/inplane_hanhai/coh215_new_400/result_coherence_IBDB19.json | 7920b56eee61863b831bbbf0004d2dd7 |
+| results/inplane_hanhai/coh215_new_400/result_coherence_SMM19.json | d3727d2fc0b92a83e172fc4d5d378d5b |
+| results/inplane_hanhai/coh215_new_500/result_coherence_IBDB19.json | 9274f9e01f47290c2788e8d7a570ca63 |
+| results/inplane_hanhai/coh215_new_500/result_coherence_SMM19.json | a6eb78858d912490953930238865c6d3 |
+| results/inplane_hanhai/coh215_new_700/result_coherence_IBDB19.json | 95d0d10c36d8cd2d63ff0ce1c5464bb0 |
+| results/inplane_hanhai/coh215_new_700/result_coherence_SMM19.json | efd3fd507cae4e179103a322d36cf804 |
+| results/inplane_hanhai/coh215_old_200/result_coherence_IBDB19.json | f0bf69fe2fbac1edf17cbdddf91c6ada |
+| results/inplane_hanhai/coh215_old_200/result_coherence_SMM19.json | 83986d56bf758be52ff93ec77aa4834c |
 | results/inplane_hanhai/coh215_old_300/result_coherence_IBDB19.json | 5e9588a74145666ebbb6dac32632bf33 |
 | results/inplane_hanhai/coh215_old_300/result_coherence_SMM19.json | 9663477f0e376f637c82dcb85e978500 |
+| results/inplane_hanhai/coh215_old_400/result_coherence_IBDB19.json | e6b6cc2f485f9a2bfed14bdff3020734 |
+| results/inplane_hanhai/coh215_old_400/result_coherence_SMM19.json | 3c79bc6935d19fc70e366aba185648ba |
+| results/inplane_hanhai/coh215_old_500/result_coherence_IBDB19.json | 8d578bc5f31829eee2e7acd304b0acd7 |
+| results/inplane_hanhai/coh215_old_500/result_coherence_SMM19.json | 4183d8835d540ad90fb15bddb0b45b66 |
+| results/inplane_hanhai/coh215_old_700/result_coherence_IBDB19.json | 3748277327986162898a3aa5bf46d075 |
+| results/inplane_hanhai/coh215_old_700/result_coherence_SMM19.json | 76446b32abd56e856ffc904b0b25162f |
 | results/inplane_hanhai/inplane_Mn2In2Se5_new_m10/result_lbte.json | 24ffbbd1a117ff3783f7d4cabd202514 |
 | results/inplane_hanhai/inplane_Mn2In2Se5_new_m10/result_rta.json | 6d2bdcf786a5673662d509956a11de35 |
+| results/inplane_hanhai/inplane_Mn2In2Se5_new_m10_t100/result_lbte.json | 461e49ed5fc915b59394f0b74b0e3226 |
+| results/inplane_hanhai/inplane_Mn2In2Se5_new_m10_t100/result_rta.json | 9d25062427a24f3be1235cfe28cc857c |
+| results/inplane_hanhai/inplane_Mn2In2Se5_new_m10_t400/result_lbte.json | 15f2c13d4ca465b939ea9327a7f30a01 |
+| results/inplane_hanhai/inplane_Mn2In2Se5_new_m10_t400/result_rta.json | c9aa13d2b21cee0ad29df1a7f5c617ed |
+| results/inplane_hanhai/inplane_Mn2In2Se5_new_m10_t500/result_lbte.json | 74ba5f88fcceff9154432ba6c9e9b354 |
+| results/inplane_hanhai/inplane_Mn2In2Se5_new_m10_t500/result_rta.json | 2ffe74d6a34c655951aed67235614c65 |
+| results/inplane_hanhai/inplane_Mn2In2Se5_new_m10_t700/result_lbte.json | 9b9226205294db7396ef5afc1e49ce23 |
+| results/inplane_hanhai/inplane_Mn2In2Se5_new_m10_t700/result_rta.json | 33792fede4f2a589efebb2dce9948ca3 |
 | results/inplane_hanhai/inplane_Mn2In2Se5_new_s30/result_rta.json | a0b402ff0e6ab7df839b804ce8bd6501 |
 | results/inplane_hanhai/inplane_Mn2In2Se5_new_t100/result_rta.json | 3ba660962b3b0321ee2846a1a6675a92 |
+| results/inplane_hanhai/inplane_Mn2In2Se5_new_t150/result_coherence_IBDB19.json | 2014d73143f7b92255497e5f8facc93d |
+| results/inplane_hanhai/inplane_Mn2In2Se5_new_t150/result_coherence_SMM19.json | b903dd04ece3ca96fb53befea1758d3e |
+| results/inplane_hanhai/inplane_Mn2In2Se5_new_t150/result_lbte.json | 921996838fbe6bbb292f45f3dc7680fc |
 | results/inplane_hanhai/inplane_Mn2In2Se5_new_t150/result_rta.json | 367c7ba32e29f23f60f1c5fdcfe85817 |
+| results/inplane_hanhai/inplane_Mn2In2Se5_new_t200/result_coherence_IBDB19.json | 7ffbb6394b716af82e6c602f0cebd4d4 |
+| results/inplane_hanhai/inplane_Mn2In2Se5_new_t200/result_coherence_SMM19.json | 0a32384f6cb2b9278e9fab0f2ce2f8a3 |
+| results/inplane_hanhai/inplane_Mn2In2Se5_new_t200/result_lbte.json | 1d12a4227d110cd9a8179b87e077dc9b |
 | results/inplane_hanhai/inplane_Mn2In2Se5_new_t200/result_rta.json | 54729d0326b191d732ee51cede6fc8c0 |
+| results/inplane_hanhai/inplane_Mn2In2Se5_new_t30/result_coherence_IBDB19.json | be329b1585881a35da27426a0a3a03a7 |
+| results/inplane_hanhai/inplane_Mn2In2Se5_new_t30/result_coherence_SMM19.json | 52a2deb404914180c2884a7a05011044 |
+| results/inplane_hanhai/inplane_Mn2In2Se5_new_t30/result_lbte.json | 0cff321767318d655a9989bb80c40faa |
+| results/inplane_hanhai/inplane_Mn2In2Se5_new_t30/result_rta.json | 8fe2da5c5798df2ff807c2599f3d9269 |
 | results/inplane_hanhai/inplane_Mn2In2Se5_new_t300j/result_rta.json | 18e5ed7928c7b10db14e8c7e1fc6b962 |
+| results/inplane_hanhai/inplane_Mn2In2Se5_new_t300n/result_coherence_IBDB19.json | 1e0154e99b2b931ced552f9eca2f660d |
+| results/inplane_hanhai/inplane_Mn2In2Se5_new_t300n/result_coherence_SMM19.json | e22230c48a17faa3686ffeb6b41584ad |
+| results/inplane_hanhai/inplane_Mn2In2Se5_new_t300n/result_lbte.json | 9a8ef745baddb3ca910337c836a9deb1 |
 | results/inplane_hanhai/inplane_Mn2In2Se5_new_t300n/result_rta.json | 9eae51645301f2be40a042bbbb0c8899 |
 | results/inplane_hanhai/inplane_Mn2In2Se5_new_t400/result_rta.json | 17d13e3464e9d9ff732c05d90c3db8bb |
 | results/inplane_hanhai/inplane_Mn2In2Se5_new_t500/result_rta.json | 1bde1ab7a1dc1c61b52b0ad53700a23e |
+| results/inplane_hanhai/inplane_Mn2In2Se5_new_t60/result_coherence_IBDB19.json | 51cd34fa8f370951f7935ed8d19a8981 |
+| results/inplane_hanhai/inplane_Mn2In2Se5_new_t60/result_coherence_SMM19.json | 4009547b83c5742c40246968ab2ebfff |
+| results/inplane_hanhai/inplane_Mn2In2Se5_new_t60/result_lbte.json | b634c1ef4bafb8a6116fdb9856524922 |
 | results/inplane_hanhai/inplane_Mn2In2Se5_new_t60/result_rta.json | fc9a269fd0d834302bb139b690769faa |
 | results/inplane_hanhai/inplane_Mn2In2Se5_new_t700/result_rta.json | e75361ae2d8740e982fbcacafeb642c6 |
 | results/inplane_hanhai/inplane_Mn2In2Se5_old_m10/result_lbte.json | 2e444785e5b730279bdb5170b5fb0d7f |
 | results/inplane_hanhai/inplane_Mn2In2Se5_old_m10/result_rta.json | af23d973a4a756a2a71d136e1da59a0d |
+| results/inplane_hanhai/inplane_Mn2In2Se5_old_m10_t200/result_lbte.json | 52de1462c0f16cd9e8b16305c7a45c77 |
+| results/inplane_hanhai/inplane_Mn2In2Se5_old_m10_t200/result_rta.json | 57d46b1a801bd2ba1cf273911292bb96 |
+| results/inplane_hanhai/inplane_Mn2In2Se5_old_m10_t400/result_lbte.json | 6c45aa50106ba81da85d9076805a290a |
+| results/inplane_hanhai/inplane_Mn2In2Se5_old_m10_t400/result_rta.json | e77b1fec5e91e44794163bccc2253c9b |
+| results/inplane_hanhai/inplane_Mn2In2Se5_old_m10_t500/result_lbte.json | e57115745281528debc5825cbb3787a2 |
+| results/inplane_hanhai/inplane_Mn2In2Se5_old_m10_t500/result_rta.json | c8e6dc0dbbe371d1e49db3c947f51380 |
+| results/inplane_hanhai/inplane_Mn2In2Se5_old_m10_t700/result_lbte.json | f93e47931f1f2f9241b954e62a3e4f83 |
+| results/inplane_hanhai/inplane_Mn2In2Se5_old_m10_t700/result_rta.json | ad20b12d16fecdaf0459f47c1cc609b7 |
 | results/inplane_hanhai/inplane_Mn2In2Se5_old_s30/result_rta.json | 51992c2b77ee7eebe7b3f56714de6cc2 |
+| results/inplane_hanhai/inplane_Mn2In2Se5_old_t100/result_coherence_IBDB19.json | 81cfe23aa010e0ea85f17f22547ca0a8 |
+| results/inplane_hanhai/inplane_Mn2In2Se5_old_t100/result_coherence_SMM19.json | 8e728cb2b1a8d2d5ad6882b0e6d922eb |
+| results/inplane_hanhai/inplane_Mn2In2Se5_old_t100/result_lbte.json | 7a3d76df92b3e0f93d7b891798cfc457 |
 | results/inplane_hanhai/inplane_Mn2In2Se5_old_t100/result_rta.json | 51aab555e675d494e1c628c864de9d65 |
+| results/inplane_hanhai/inplane_Mn2In2Se5_old_t150/result_coherence_IBDB19.json | 25df7d8c9d77327702b3ddc4892c9459 |
+| results/inplane_hanhai/inplane_Mn2In2Se5_old_t150/result_coherence_SMM19.json | 483bbcd2e632dbc6bb8d325eeb3b4729 |
+| results/inplane_hanhai/inplane_Mn2In2Se5_old_t150/result_lbte.json | 5855baaa8f74e79d27745288aaf1957c |
 | results/inplane_hanhai/inplane_Mn2In2Se5_old_t150/result_rta.json | 8176d86535b811859e64b013fdc73964 |
+| results/inplane_hanhai/inplane_Mn2In2Se5_old_t200/result_coherence_IBDB19.json | c656ebfeaaf5931e1cfcf29b903995ef |
+| results/inplane_hanhai/inplane_Mn2In2Se5_old_t200/result_coherence_SMM19.json | c5deb2aa5071dd514509537f3803b6e1 |
+| results/inplane_hanhai/inplane_Mn2In2Se5_old_t200/result_lbte.json | 7000a54789fac1d209ad2a695d7c50c6 |
 | results/inplane_hanhai/inplane_Mn2In2Se5_old_t200/result_rta.json | fa7dee2f676e5e904bde915ccc8afe2c |
+| results/inplane_hanhai/inplane_Mn2In2Se5_old_t30/result_coherence_IBDB19.json | fd054a1cbcf2c741bf44e76a756166a6 |
+| results/inplane_hanhai/inplane_Mn2In2Se5_old_t30/result_coherence_SMM19.json | 3313d6c53945ea0edb34080b08c79f1d |
+| results/inplane_hanhai/inplane_Mn2In2Se5_old_t30/result_lbte.json | 304151b2f222e4a97b3f695f44bfd2bb |
+| results/inplane_hanhai/inplane_Mn2In2Se5_old_t30/result_rta.json | 0b3ffc4d026cdc70fc8a0c788541b5d1 |
 | results/inplane_hanhai/inplane_Mn2In2Se5_old_t300/result_rta.json | 8180f7ba76b33478063b6c38e302a756 |
 | results/inplane_hanhai/inplane_Mn2In2Se5_old_t300i/result_rta.json | 93caaaf8b456c09b5c92b6e2e7433abe |
+| results/inplane_hanhai/inplane_Mn2In2Se5_old_t300m/result_coherence_IBDB19.json | 2501d5c8dd24fb1566fc836969f30e36 |
+| results/inplane_hanhai/inplane_Mn2In2Se5_old_t300m/result_coherence_SMM19.json | 0b85ce3716ac72000d7a7bd51e06d9fa |
+| results/inplane_hanhai/inplane_Mn2In2Se5_old_t300m/result_lbte.json | ace6d93df8f6098720c7f3a88c7012e2 |
 | results/inplane_hanhai/inplane_Mn2In2Se5_old_t300m/result_rta.json | 963f234cafbdb5c00624c255d8ed71e2 |
 | results/inplane_hanhai/inplane_Mn2In2Se5_old_t400/result_rta.json | a1578e4cc4709110b6dd7325a59a0db0 |
 | results/inplane_hanhai/inplane_Mn2In2Se5_old_t500/result_rta.json | 54a47fa10ed8bfe5cc953eb351d004a0 |
+| results/inplane_hanhai/inplane_Mn2In2Se5_old_t60/result_coherence_IBDB19.json | d36a204c3f9c22517d5c289b5efdad90 |
+| results/inplane_hanhai/inplane_Mn2In2Se5_old_t60/result_coherence_SMM19.json | 06e3cbb138a9d4972c9c484a783ba8f5 |
+| results/inplane_hanhai/inplane_Mn2In2Se5_old_t60/result_lbte.json | cf96a15ec496adbaae0c1f3bf2c58af4 |
 | results/inplane_hanhai/inplane_Mn2In2Se5_old_t60/result_rta.json | 055516d587cd1065b2410cee7791f826 |
 | results/inplane_hanhai/inplane_Mn2In2Se5_old_t700/result_rta.json | 2f83845bd68d23c4098312fc08d93930 |
 | results/inplane_hanhai/inplane_MnIn2Se4_new_t100/result_coherence_IBDB19.json | f2b3ed35f03cf625360a901f9b683df1 |
@@ -510,9 +614,12 @@ Cluster raw output: HanHai `~/work/fc3_rotfix_20261223/out/`; jzzn
 - `scripts/build_summary.py` -- builds the comparison tables and the merged
   `kappa_inplane_*.json`; `scripts/make_readme.py`, `scripts/make_md5.sh`.
 - `jobs/*.sh` -- the Slurm submission scripts actually used (HanHai: `gate.sh`,
-  `zz124.sh`, `zz215_one.sh`, `spin.sh`, `inplane.sh`, `coh215.sh`, `lbte10.sh`; jzzn:
+  `zz124.sh`, `zz215_one.sh`, `spin.sh`, `inplane.sh`, `inplane_256.sh`,
+  `coh215.sh`, `coh215_t.sh`, `lbte10.sh`, `lbte10_t.sh`; jzzn:
   `inplane_jzzn.sh`, `coherence_jzzn.sh`). The A800 run (the other 300 K new-FC3
   copy) was launched directly on `mgt` with `run_inplane.py` (4.4.0, 32 threads).
+  The 700 K fallback ingredients used `lbte10_t.sh` (10^3 LBTE/RTA, 64 threads)
+  and `coh215_t.sh` (16^3 SMM19/IBDB19 coherence, 32 threads).
 - `kappa_zz_decompose.py` is used unmodified from `test/MnIn2Se4/`; the
   decomposition JSONs are produced by running it on the hdf5 files, e.g.
   `cd results && python3 ../../MnIn2Se4/kappa_zz_decompose.py zz/zz_124_old/m*/kappa-*.hdf5
@@ -536,10 +643,27 @@ Cluster raw output: HanHai `~/work/fc3_rotfix_20261223/out/`; jzzn
   LBTE/RTA ratio being the published correction mesh (`Mn2In2Se5/lowmesh_m10`,
   ratio 1.0588, isotopes off; the 16^3 LBTE never completed in production). Our
   old 10^3 run reproduces the published 2.9879 / 2.8220 / 1.0588 exactly; new is
-  3.1647 / 3.0381 / 1.0417. The direct 16^3 LBTE+coherence rows will be added
-  when the long-limit 16^3 LBTE jobs finish. **The 16^3 and 32^3 RTA rows use
+  3.1647 / 3.0381 / 1.0417. **The 16^3 and 32^3 RTA rows use
   the isotope-on production setting; the 10^3 ratio run is isotope-off as in
   `lowmesh_m10`.**
+- Mn2In2Se5 16^3 LBTE + coherence (9-T table): direct 16^3 LBTE + SMM19/IBDB19
+  coherence (4.4.0, isotopes on) at old 30, 60, 100, 150, 200, 300 K
+  (672748, 673689/673691/673693/673695/673697) and new 30, 60, 150, 200, 300 K
+  (672749, 673690/673692/673696/673698). At old 400, 500, 700 K and new 100, 400,
+  500, 700 K the direct 16^3 LBTE + coherence run hit the 8 h limit (or was
+  cancelled before it ran) and, per the agreed rule, was not resubmitted; those
+  T use the fallback **16^3 RTA(T) x [10^3 LBTE/RTA(T, isotopes off)] + 16^3
+  SMM19 coherence(T, isotopes on)**, marked `*` in the table. Ingredients
+  (4.4.0): 16^3 RTA from the per-T `_t<T>` runs (700 K: 672407/672408, the
+  earlier 16^3 LBTE attempt cancelled after its RTA step); 10^3 LBTE/RTA from
+  `jobs/lbte10_t.sh` (700 K: 674283/674284; 400 K: 676130/676136; 500 K:
+  676260/676261; new-100: 676288); 16^3 SMM19 coherence from `jobs/coh215_t.sh`
+  (700 K: 674285/674286; 400 K: 676131/676137; 500 K: 676133/676139; new-100:
+  676289). The 16^3 LBTE/RTA ratio at 300 K cross-checks the 10^3 ratio used in
+  production: old 1.0596 vs 1.0588 (+0.08 %), new 1.0433 vs 1.0417 (+0.16 %),
+  both within the 3 % criterion; the 16^3 LBTE is a cross-check only and the
+  quoted 300 K value stays on the 10^3 formula. 16^3 RTA at 300 K: 2.9599 old /
+  3.2316 new.
 - R_xx is an RTA ratio; applying it to the LBTE + coherence value is the same
   approximation as the published value. R_xx(300 K) changes from 0.8571 to
   0.8493 (-0.91 %).
@@ -566,10 +690,12 @@ Cluster raw output: HanHai `~/work/fc3_rotfix_20261223/out/`; jzzn
   the cross-checks).
 - The 9-temperature table is a bonus beyond the 300 K production numbers: every
   T that exists on both clusters is compared in the cross-cluster table. Status
-  when this file was written: MnIn2Se4 old and new 9/9 T complete (LBTE + RTA;
-  new T = 400 K LBTE 3.8412, 500 K LBTE 3.0680 added from HanHai 672977/672978;
-  SMM19 coherence at 9 T for both from the jzzn coherence-only runs; 4.4.0
-  IBDB19 coherence at 400/500 K is present for the new FC3 only). Mn2In2Se5:
-  16^3 RTA (4.4.0) at 9 T for old and new; 16^3 LBTE + coherence at 300 K
-  (672748/672749) and at the other 8 T (16 jobs 673689-673704) running; the
-  300 K numbers with all kappa_zz / spin / gate numbers are complete.
+  when this file was written: both materials complete at all 9 T for old and
+  new. MnIn2Se4: 14^3 LBTE + RTA at 9 T (new 400 K LBTE 3.8412, 500 K LBTE
+  3.0680 from HanHai 672977/672978); SMM19 coherence at 9 T for both from the
+  jzzn coherence-only runs; 4.4.0 IBDB19 coherence at 400/500 K is present for
+  the new FC3 only. Mn2In2Se5: 16^3 RTA (4.4.0) at 9 T for old and new; 16^3
+  LBTE + coherence direct at old 30-300 K and new 30, 60, 150, 200, 300 K, and
+  fallback rows at old 400, 500, 700 K and new 100, 400, 500, 700 K (see the
+  bullet above); the 300 K numbers with all kappa_zz / spin / gate numbers are
+  complete.

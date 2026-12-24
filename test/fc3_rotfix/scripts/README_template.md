@@ -84,12 +84,19 @@ LBTE"). The 3.24.0 LBTE runs for Mn2In2Se5 on jzzn premium QOS hit the 6 h limit
 at 06:55 (the parallel ph-ph part finished by ~05:30/05:50); the 4.4.0 16^3
 LBTE at 32 threads and one 64-thread job (672299, 10:34) hit HanHai's 4.5 h
 limit. The long-limit copies are HanHai 672748 (old) / 672749 (new), 64 threads,
-8 h limit, started 09:42, plus an A800 mgt copy for the new FC3; they were still
-in the single-thread phase when this file was written and their rows are to be
-added when they complete. The 215 kappa(T) bonus: 16 jobs (T = 30, 60, 100, 150,
-200, 400, 500, 700 K, old/new, 64 threads, 8 h limit, HanHai 673689-673704,
-started 14:45) were launched after the first 4.5 h-limit batch was killed by the
-limit at 11:23; they were running when this file was written. The 215 300 K
+8 h limit, started 09:42; they completed in 7:41 / 7:57. The A800 mgt copy of the
+new FC3 300 K 16^3 LBTE + coherence also completed and agrees with HanHai to
+<2e-6 relative (RTA 3.231652 vs 3.231647, LBTE 3.371694 vs 3.371693, SMM19
+coherence 0.157628 vs 0.157628; `results/inplane_a800/215_new_300/`). The 215
+kappa(T) bonus: 14 jobs (T = 30, 60, 100, 150, 200, 400, 500 K, old/new,
+64 threads, 8 h limit, HanHai 673689-673702) were launched at 14:45 after the
+first 4.5 h-limit batch was killed by the limit at 11:23. Completed within the
+8 h limit: old FC3 at 30, 60, 100, 150, 200, 300 K (673689/673691/673693/
+673695/673697 and 672748); new FC3 at 30, 60, 150, 200, 300 K (673690/673692/
+673696/673698 and 672749). TIMEOUT at 8 h: new-100 (673694), old/new 400 K
+(673699/673700), old/new 500 K (673701/673702); the 700 K jobs (673703/673704)
+were cancelled by the scheduler before they ran. Per the agreed rule none of
+these was resubmitted; the missing T use the fallback formula below. The 215 300 K
 production correction therefore uses the 10^3 LBTE/RTA ratio, which is what the
 published 3.37 used (below). The 3.24.0 and 4.4.0 LBTE agree to <1e-5 (MnIn2Se4
 300 K), so the 4.4.0 population numbers are on the same footing.
@@ -105,8 +112,10 @@ Repository: `test/fc3_rotfix/`
 | path | contents |
 |---|---|
 | `results/gate/gate_<material>_<old\|new>/result.json` | gate runs (RTA, 300 K, isotopes on) |
-| `results/inplane_hanhai/inplane_<material>_<old\|new>_<chunk>/result_{rta,lbte,coherence_IBDB19,SMM19}.json` | phono3py 4.4.0 in-plane runs (chunk a/b/t<T>/s30/p300/t300i/t300j...) |
-| `results/inplane_hanhai/coh215_<old\|new>_300/result_coherence_{SMM19,IBDB19}.json` | Mn2In2Se5 16^3 4.4.0 Wigner coherence at 300 K |
+| `results/inplane_hanhai/inplane_<material>_<old\|new>_<chunk>/result_{rta,lbte,coherence_IBDB19,SMM19}.json` | phono3py 4.4.0 in-plane runs (chunk a/b/t<T>/s30/p300/t300i/t300j/t300m/t300n...) |
+| `results/inplane_hanhai/inplane_Mn2In2Se5_<old\|new>_t<T>/result_{rta,lbte,coherence_*}.json` | Mn2In2Se5 16^3 per-temperature LBTE + coherence runs, T = 30-500 K, 4.4.0, isotopes on (300 K: `_t300m` old / `_t300n` new) |
+| `results/inplane_hanhai/coh215_<old\|new>_<T>/result_coherence_{SMM19,IBDB19}.json` | Mn2In2Se5 16^3 4.4.0 Wigner coherence, T = 300 and 700 K (700 K: fallback ingredient) |
+| `results/inplane_hanhai/inplane_Mn2In2Se5_<old\|new>_m10_t700/result_{rta,lbte}.json` | Mn2In2Se5 10^3 LBTE/RTA ratio at 700 K, 4.4.0, isotopes off (700 K fallback ingredient) |
 | `results/inplane_hanhai/inplane_Mn2In2Se5_<old\|new>_m10/result_{rta,lbte}.json` | Mn2In2Se5 10^3 LBTE/RTA ratio (the published correction mesh), 4.4.0, isotopes off, 300 K |
 | `results/inplane_a800/215_new_300/result_{rta,lbte,coherence_*}.json` | Mn2In2Se5 new-FC3 16^3 300 K LBTE on A800 (4.4.0, 32 threads) |
 | `results/inplane_jzzn/inplane_<material>_<old\|new>_<chunk>/result_{rta,lbte,coherence_SMM19}.json`, `coh_<material>_<old\|new>/result_coherence_SMM19.json` | phono3py 3.24.0 in-plane runs (SMM19 coherence) |
@@ -137,9 +146,12 @@ Cluster raw output: HanHai `~/work/fc3_rotfix_20261223/out/`; jzzn
 - `scripts/build_summary.py` -- builds the comparison tables and the merged
   `kappa_inplane_*.json`; `scripts/make_readme.py`, `scripts/make_md5.sh`.
 - `jobs/*.sh` -- the Slurm submission scripts actually used (HanHai: `gate.sh`,
-  `zz124.sh`, `zz215_one.sh`, `spin.sh`, `inplane.sh`, `coh215.sh`, `lbte10.sh`; jzzn:
+  `zz124.sh`, `zz215_one.sh`, `spin.sh`, `inplane.sh`, `inplane_256.sh`,
+  `coh215.sh`, `coh215_t.sh`, `lbte10.sh`, `lbte10_t.sh`; jzzn:
   `inplane_jzzn.sh`, `coherence_jzzn.sh`). The A800 run (the other 300 K new-FC3
   copy) was launched directly on `mgt` with `run_inplane.py` (4.4.0, 32 threads).
+  The 700 K fallback ingredients used `lbte10_t.sh` (10^3 LBTE/RTA, 64 threads)
+  and `coh215_t.sh` (16^3 SMM19/IBDB19 coherence, 32 threads).
 - `kappa_zz_decompose.py` is used unmodified from `test/MnIn2Se4/`; the
   decomposition JSONs are produced by running it on the hdf5 files, e.g.
   `cd results && python3 ../../MnIn2Se4/kappa_zz_decompose.py zz/zz_124_old/m*/kappa-*.hdf5
@@ -163,10 +175,27 @@ Cluster raw output: HanHai `~/work/fc3_rotfix_20261223/out/`; jzzn
   LBTE/RTA ratio being the published correction mesh (`Mn2In2Se5/lowmesh_m10`,
   ratio 1.0588, isotopes off; the 16^3 LBTE never completed in production). Our
   old 10^3 run reproduces the published 2.9879 / 2.8220 / 1.0588 exactly; new is
-  3.1647 / 3.0381 / 1.0417. The direct 16^3 LBTE+coherence rows will be added
-  when the long-limit 16^3 LBTE jobs finish. **The 16^3 and 32^3 RTA rows use
+  3.1647 / 3.0381 / 1.0417. **The 16^3 and 32^3 RTA rows use
   the isotope-on production setting; the 10^3 ratio run is isotope-off as in
   `lowmesh_m10`.**
+- Mn2In2Se5 16^3 LBTE + coherence (9-T table): direct 16^3 LBTE + SMM19/IBDB19
+  coherence (4.4.0, isotopes on) at old 30, 60, 100, 150, 200, 300 K
+  (672748, 673689/673691/673693/673695/673697) and new 30, 60, 150, 200, 300 K
+  (672749, 673690/673692/673696/673698). At old 400, 500, 700 K and new 100, 400,
+  500, 700 K the direct 16^3 LBTE + coherence run hit the 8 h limit (or was
+  cancelled before it ran) and, per the agreed rule, was not resubmitted; those
+  T use the fallback **16^3 RTA(T) x [10^3 LBTE/RTA(T, isotopes off)] + 16^3
+  SMM19 coherence(T, isotopes on)**, marked `*` in the table. Ingredients
+  (4.4.0): 16^3 RTA from the per-T `_t<T>` runs (700 K: 672407/672408, the
+  earlier 16^3 LBTE attempt cancelled after its RTA step); 10^3 LBTE/RTA from
+  `jobs/lbte10_t.sh` (700 K: 674283/674284; 400 K: 676130/676136; 500 K:
+  676260/676261; new-100: 676288); 16^3 SMM19 coherence from `jobs/coh215_t.sh`
+  (700 K: 674285/674286; 400 K: 676131/676137; 500 K: 676133/676139; new-100:
+  676289). The 16^3 LBTE/RTA ratio at 300 K cross-checks the 10^3 ratio used in
+  production: old 1.0596 vs 1.0588 (+0.08 %), new 1.0433 vs 1.0417 (+0.16 %),
+  both within the 3 % criterion; the 16^3 LBTE is a cross-check only and the
+  quoted 300 K value stays on the 10^3 formula. 16^3 RTA at 300 K: 2.9599 old /
+  3.2316 new.
 - R_xx is an RTA ratio; applying it to the LBTE + coherence value is the same
   approximation as the published value. R_xx(300 K) changes from 0.8571 to
   0.8493 (-0.91 %).
@@ -193,10 +222,12 @@ Cluster raw output: HanHai `~/work/fc3_rotfix_20261223/out/`; jzzn
   the cross-checks).
 - The 9-temperature table is a bonus beyond the 300 K production numbers: every
   T that exists on both clusters is compared in the cross-cluster table. Status
-  when this file was written: MnIn2Se4 old and new 9/9 T complete (LBTE + RTA;
-  new T = 400 K LBTE 3.8412, 500 K LBTE 3.0680 added from HanHai 672977/672978;
-  SMM19 coherence at 9 T for both from the jzzn coherence-only runs; 4.4.0
-  IBDB19 coherence at 400/500 K is present for the new FC3 only). Mn2In2Se5:
-  16^3 RTA (4.4.0) at 9 T for old and new; 16^3 LBTE + coherence at 300 K
-  (672748/672749) and at the other 8 T (16 jobs 673689-673704) running; the
-  300 K numbers with all kappa_zz / spin / gate numbers are complete.
+  when this file was written: both materials complete at all 9 T for old and
+  new. MnIn2Se4: 14^3 LBTE + RTA at 9 T (new 400 K LBTE 3.8412, 500 K LBTE
+  3.0680 from HanHai 672977/672978); SMM19 coherence at 9 T for both from the
+  jzzn coherence-only runs; 4.4.0 IBDB19 coherence at 400/500 K is present for
+  the new FC3 only. Mn2In2Se5: 16^3 RTA (4.4.0) at 9 T for old and new; 16^3
+  LBTE + coherence direct at old 30-300 K and new 30, 60, 150, 200, 300 K, and
+  fallback rows at old 400, 500, 700 K and new 100, 400, 500, 700 K (see the
+  bullet above); the 300 K numbers with all kappa_zz / spin / gate numbers are
+  complete.

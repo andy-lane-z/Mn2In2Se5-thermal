@@ -1,0 +1,26 @@
+{
+ "population_LBTE": {
+  "inplane": [
+   7.064770666598451
+  ],
+  "kappa_zz": [
+   4.443603473387081
+  ]
+ },
+ "material": "Mn2In2Se5",
+ "mesh": [
+  16,
+  16,
+  16
+ ],
+ "T_K": [
+  150.0
+ ],
+ "isotope": true,
+ "fc2": "/home/zyzhuqgroup/wangchao217/work/fc3_rotfix_20261223/in/Mn2In2Se5/fc2.hdf5",
+ "fc3": "/home/zyzhuqgroup/wangchao217/work/fc3_rotfix_20261223/in/Mn2In2Se5/fc3_new.hdf5",
+ "phono3py": "4.4.0",
+ "primitive_matrix": "P",
+ "step": "lbte",
+ "seconds": 27317.6
+}

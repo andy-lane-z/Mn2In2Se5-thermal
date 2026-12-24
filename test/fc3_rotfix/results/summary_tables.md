@@ -25,8 +25,11 @@
 | item | old | new | change | unit | note |
 |---|---:|---:|---:|---|---|
 | RTA 16^3 in-plane (isotopes on) | 2.9599 | 3.2316 | +9.18 % | W/mK |  |
+| LBTE 16^3 in-plane (population) | 3.1365 | 3.3717 | +7.50 % | W/mK |  |
+| LBTE / RTA (in-plane) | 1.0596 | 1.0433 | -1.54 % |  |  |
 | coherence 16^3 in-plane (SMM19, phono3py 4.4.0) | 0.1472 | 0.1576 | +7.08 % | W/mK | old reproduces published 0.1466 (+0.4 %) |
 | coherence 16^3 in-plane (IBDB19, phono3py 4.4.0) | 0.1445 | 0.1549 | +7.19 % | W/mK |  |
+| LBTE + coherence at 16^3 (no mesh correction) | 3.2837 | 3.5293 | +7.48 % | W/mK |  |
 
 ### MnIn2Se4 in-plane, 300 K (production composition)
 
@@ -54,6 +57,7 @@
 | item | old | new | change | unit | note |
 |---|---:|---:|---:|---|---|
 | RTA(32^3) x LBTE/RTA(10^3) + coherence(16^3) | 3.3751 | 3.6672 | +8.65 % | W/mK | published old 3.37 = 3.048 x 1.059 + 0.1466 |
+| RTA(32^3) x LBTE/RTA(16^3) + coherence(16^3) | 3.3776 | 3.6727 | +8.74 % | W/mK | 16^3 LBTE direct (never completed in production) |
 
 ### Mn2In2Se5 in-plane, 300 K (quoted, spin-disordered)
 
@@ -126,11 +130,33 @@
 
 | T (K) | RTA | LBTE | LBTE/RTA | coherence SMM19 | LBTE+coh | coherence IBDB19 |
 |---:|---:|---:|---:|---:|---:|---:|
+| 30 | 52.8834 | 63.0788 | 1.1928 | 0.1692 | 63.2481 | 0.1690 |
+| 60 | 19.2485 | 21.1819 | 1.1004 | 0.0993 | 21.2812 | 0.0988 |
+| 100 | 9.7989 | 10.5280 | 1.0744 | 0.1026 | 10.6306 | 0.1017 |
+| 150 | 6.1372 | 6.5382 | 1.0653 | 0.1174 | 6.6555 | 0.1160 |
+| 200 | 4.5037 | 4.7830 | 1.0620 | 0.1298 | 4.9128 | 0.1281 |
+| 300 | 2.9599 | 3.1365 | 1.0596 | 0.1472 | 3.2837 | 0.1445 |
+| 400 | 2.2108 | 2.3388* | 1.0579* | 0.1588 | 2.4976* | 0.1553 |
+| 500 | 1.7660 | 1.8675* | 1.0575* | 0.1671 | 2.0346* | 0.1627 |
+| 700 | 1.2604 | 1.3324* | 1.0571* | 0.1786 | 1.5111* | 0.1727 |
+
+\* Fallback temperatures: the direct 16^3 LBTE + coherence run hit the 8 h limit or was cancelled and, per the agreed rule, was not resubmitted. LBTE = 16^3 RTA(T) x [10^3 LBTE/RTA(T, isotopes off)] + 16^3 SMM19 coherence(T, isotopes on); the LBTE/RTA entry is the 10^3 ratio and the coherence is direct 16^3 SMM19. 400 K: 2.2108 x 1.0579 + 0.1588 = 2.4976 (10^3 RTA 2.1017, LBTE 2.2234, ratio 1.0579); 500 K: 1.7660 x 1.0575 + 0.1671 = 2.0346 (10^3 RTA 1.6760, LBTE 1.7723, ratio 1.0575); 700 K: 1.2604 x 1.0571 + 0.1786 = 1.5111 (10^3 RTA 1.1937, LBTE 1.2619, ratio 1.0571).
 
 ### Mn2In2Se5 new FC3, mesh 16^3
 
 | T (K) | RTA | LBTE | LBTE/RTA | coherence SMM19 | LBTE+coh | coherence IBDB19 |
 |---:|---:|---:|---:|---:|---:|---:|
+| 30 | 64.8968 | 74.0872 | 1.1416 | 0.4890 | 74.5762 | 0.4889 |
+| 60 | 21.9095 | 23.5308 | 1.0740 | 0.1884 | 23.7192 | 0.1880 |
+| 100 | 10.8726 | 11.4546* | 1.0535* | 0.1430 | 11.5977* | 0.1422 |
+| 150 | 6.7439 | 7.0648 | 1.0476 | 0.1410 | 7.2058 | 0.1396 |
+| 200 | 4.9307 | 5.1531 | 1.0451 | 0.1465 | 5.2996 | 0.1449 |
+| 300 | 3.2316 | 3.3717 | 1.0433 | 0.1576 | 3.5293 | 0.1549 |
+| 400 | 2.4113 | 2.5102* | 1.0410* | 0.1662 | 2.6765* | 0.1629 |
+| 500 | 1.9253 | 2.0036* | 1.0407* | 0.1728 | 2.1765* | 0.1685 |
+| 700 | 1.3735 | 1.4291* | 1.0404* | 0.1825 | 1.6115* | 0.1765 |
+
+\* Fallback temperatures: the direct 16^3 LBTE + coherence run hit the 8 h limit or was cancelled and, per the agreed rule, was not resubmitted. LBTE = 16^3 RTA(T) x [10^3 LBTE/RTA(T, isotopes off)] + 16^3 SMM19 coherence(T, isotopes on); the LBTE/RTA entry is the 10^3 ratio and the coherence is direct 16^3 SMM19. 100 K: 10.8726 x 1.0535 + 0.1430 = 11.5977 (10^3 RTA 10.4552, LBTE 11.0149, ratio 1.0535); 400 K: 2.4113 x 1.0410 + 0.1662 = 2.6765 (10^3 RTA 2.2606, LBTE 2.3533, ratio 1.0410); 500 K: 1.9253 x 1.0407 + 0.1728 = 2.1765 (10^3 RTA 1.8018, LBTE 1.8751, ratio 1.0407); 700 K: 1.3735 x 1.0404 + 0.1825 = 1.6115 (10^3 RTA 1.2829, LBTE 1.3347, ratio 1.0404).
 
 ## Per-temperature: spin disorder R_xx = kappa_xx(PM)/kappa_xx(FM_ctl)
 

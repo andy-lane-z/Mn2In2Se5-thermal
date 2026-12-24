@@ -61,6 +61,166 @@
    "pass_1pct": true
   }
  ],
+ "fallback_215": {
+  "old": {
+   "400": {
+    "T_K": 400.0,
+    "rta_16cube_inplane": 2.2107932928667573,
+    "rta_16cube_kappa_zz": 1.152290038732328,
+    "rta_10cube_inplane": 2.1017490709314917,
+    "lbte_10cube_inplane": 2.223432594689111,
+    "lbte_over_rta_10cube_inplane": 1.0578963138086173,
+    "lbte_over_rta_10cube_kappa_zz": 0.9843260375627132,
+    "lbte_16cube_estimate_inplane": 2.3387900751165573,
+    "coherence_SMM19_inplane": 0.15876385954425687,
+    "lbte_plus_coherence_estimate_inplane": 2.4975539346608144,
+    "lbte_16cube_estimate_kappa_zz": 1.1342290879483778,
+    "coherence_SMM19_kappa_zz": 0.1325943450596705,
+    "lbte_plus_coherence_estimate_kappa_zz": 1.2668234330080483,
+    "method": "16^3 RTA(400 K, isotopes on) x [10^3 LBTE/RTA(400 K, isotopes off)] + 16^3 SMM19 coherence(400 K, isotopes on); the direct 16^3 LBTE + coherence run at 400 K hit the 8 h limit (or was cancelled) and was not resubmitted",
+    "sources": {
+     "rta_16cube": "results/inplane_hanhai/inplane_Mn2In2Se5_old_t400/result_rta.json",
+     "rta_10cube": "results/inplane_hanhai/inplane_Mn2In2Se5_old_m10_t400/result_rta.json",
+     "lbte_10cube": "results/inplane_hanhai/inplane_Mn2In2Se5_old_m10_t400/result_lbte.json",
+     "coherence_SMM19": "results/inplane_hanhai/coh215_old_400/result_coherence_SMM19.json"
+    }
+   },
+   "500": {
+    "T_K": 500.0,
+    "rta_16cube_inplane": 1.765997914191922,
+    "rta_16cube_kappa_zz": 0.9200067564215177,
+    "rta_10cube_inplane": 1.6759620216972544,
+    "lbte_10cube_inplane": 1.7722850447110006,
+    "lbte_over_rta_10cube_inplane": 1.0574732731211889,
+    "lbte_over_rta_10cube_kappa_zz": 0.984348398433948,
+    "lbte_16cube_estimate_inplane": 1.8674955946457241,
+    "coherence_SMM19_inplane": 0.16709304486718235,
+    "lbte_plus_coherence_estimate_inplane": 2.0345886395129065,
+    "lbte_16cube_estimate_kappa_zz": 0.9056071772319323,
+    "coherence_SMM19_kappa_zz": 0.14746490702614778,
+    "lbte_plus_coherence_estimate_kappa_zz": 1.05307208425808,
+    "method": "16^3 RTA(500 K, isotopes on) x [10^3 LBTE/RTA(500 K, isotopes off)] + 16^3 SMM19 coherence(500 K, isotopes on); the direct 16^3 LBTE + coherence run at 500 K hit the 8 h limit (or was cancelled) and was not resubmitted",
+    "sources": {
+     "rta_16cube": "results/inplane_hanhai/inplane_Mn2In2Se5_old_t500/result_rta.json",
+     "rta_10cube": "results/inplane_hanhai/inplane_Mn2In2Se5_old_m10_t500/result_rta.json",
+     "lbte_10cube": "results/inplane_hanhai/inplane_Mn2In2Se5_old_m10_t500/result_lbte.json",
+     "coherence_SMM19": "results/inplane_hanhai/coh215_old_500/result_coherence_SMM19.json"
+    }
+   },
+   "700": {
+    "T_K": 700.0,
+    "rta_16cube_inplane": 1.260431878767766,
+    "rta_16cube_kappa_zz": 0.6560818517072862,
+    "rta_10cube_inplane": 1.1937396822923991,
+    "lbte_10cube_inplane": 1.2619071208878085,
+    "lbte_over_rta_10cube_inplane": 1.0571041070399068,
+    "lbte_over_rta_10cube_kappa_zz": 0.984368263375311,
+    "lbte_16cube_estimate_inplane": 1.3324077156894312,
+    "coherence_SMM19_inplane": 0.17864249725530834,
+    "lbte_plus_coherence_estimate_inplane": 1.5110502129447396,
+    "lbte_16cube_estimate_kappa_zz": 0.6458261529971596,
+    "coherence_SMM19_kappa_zz": 0.17060919809981345,
+    "lbte_plus_coherence_estimate_kappa_zz": 0.8164353510969731,
+    "method": "16^3 RTA(700 K, isotopes on) x [10^3 LBTE/RTA(700 K, isotopes off)] + 16^3 SMM19 coherence(700 K, isotopes on); the direct 16^3 LBTE + coherence run at 700 K hit the 8 h limit (or was cancelled) and was not resubmitted",
+    "sources": {
+     "rta_16cube": "results/inplane_hanhai/inplane_Mn2In2Se5_old_t700/result_rta.json",
+     "rta_10cube": "results/inplane_hanhai/inplane_Mn2In2Se5_old_m10_t700/result_rta.json",
+     "lbte_10cube": "results/inplane_hanhai/inplane_Mn2In2Se5_old_m10_t700/result_lbte.json",
+     "coherence_SMM19": "results/inplane_hanhai/coh215_old_700/result_coherence_SMM19.json"
+    }
+   }
+  },
+  "new": {
+   "100": {
+    "T_K": 100.0,
+    "rta_16cube_inplane": 10.87260597492531,
+    "rta_16cube_kappa_zz": 7.105266403192821,
+    "rta_10cube_inplane": 10.455234724549683,
+    "lbte_10cube_inplane": 11.014911214743123,
+    "lbte_over_rta_10cube_inplane": 1.0535307436837622,
+    "lbte_over_rta_10cube_kappa_zz": 1.0011790816243378,
+    "lbte_16cube_estimate_inplane": 11.454624658543578,
+    "coherence_SMM19_inplane": 0.1430336713258118,
+    "lbte_plus_coherence_estimate_inplane": 11.59765832986939,
+    "lbte_16cube_estimate_kappa_zz": 7.11364409224485,
+    "coherence_SMM19_kappa_zz": 0.04639539055573305,
+    "lbte_plus_coherence_estimate_kappa_zz": 7.160039482800583,
+    "method": "16^3 RTA(100 K, isotopes on) x [10^3 LBTE/RTA(100 K, isotopes off)] + 16^3 SMM19 coherence(100 K, isotopes on); the direct 16^3 LBTE + coherence run at 100 K hit the 8 h limit (or was cancelled) and was not resubmitted",
+    "sources": {
+     "rta_16cube": "results/inplane_hanhai/inplane_Mn2In2Se5_new_t100/result_rta.json",
+     "rta_10cube": "results/inplane_hanhai/inplane_Mn2In2Se5_new_m10_t100/result_rta.json",
+     "lbte_10cube": "results/inplane_hanhai/inplane_Mn2In2Se5_new_m10_t100/result_lbte.json",
+     "coherence_SMM19": "results/inplane_hanhai/coh215_new_100/result_coherence_SMM19.json"
+    }
+   },
+   "400": {
+    "T_K": 400.0,
+    "rta_16cube_inplane": 2.4113191892922483,
+    "rta_16cube_kappa_zz": 1.5803349851360646,
+    "rta_10cube_inplane": 2.2605523545680395,
+    "lbte_10cube_inplane": 2.3532797085537833,
+    "lbte_over_rta_10cube_inplane": 1.0410197772231924,
+    "lbte_over_rta_10cube_kappa_zz": 1.0008161727076694,
+    "lbte_16cube_estimate_inplane": 2.5102309652510253,
+    "coherence_SMM19_inplane": 0.166228946814158,
+    "lbte_plus_coherence_estimate_inplane": 2.6764599120651833,
+    "lbte_16cube_estimate_kappa_zz": 1.5816248114199079,
+    "coherence_SMM19_kappa_zz": 0.13151555446434515,
+    "lbte_plus_coherence_estimate_kappa_zz": 1.713140365884253,
+    "method": "16^3 RTA(400 K, isotopes on) x [10^3 LBTE/RTA(400 K, isotopes off)] + 16^3 SMM19 coherence(400 K, isotopes on); the direct 16^3 LBTE + coherence run at 400 K hit the 8 h limit (or was cancelled) and was not resubmitted",
+    "sources": {
+     "rta_16cube": "results/inplane_hanhai/inplane_Mn2In2Se5_new_t400/result_rta.json",
+     "rta_10cube": "results/inplane_hanhai/inplane_Mn2In2Se5_new_m10_t400/result_rta.json",
+     "lbte_10cube": "results/inplane_hanhai/inplane_Mn2In2Se5_new_m10_t400/result_lbte.json",
+     "coherence_SMM19": "results/inplane_hanhai/coh215_new_400/result_coherence_SMM19.json"
+    }
+   },
+   "500": {
+    "T_K": 500.0,
+    "rta_16cube_inplane": 1.9252622917297726,
+    "rta_16cube_kappa_zz": 1.2605734065774112,
+    "rta_10cube_inplane": 1.8017993285112124,
+    "lbte_10cube_inplane": 1.8751462965222392,
+    "lbte_over_rta_10cube_inplane": 1.0407076231245085,
+    "lbte_over_rta_10cube_kappa_zz": 1.0008079465126332,
+    "lbte_16cube_estimate_inplane": 2.003635143517336,
+    "coherence_SMM19_inplane": 0.17283388285409162,
+    "lbte_plus_coherence_estimate_inplane": 2.1764690263714277,
+    "lbte_16cube_estimate_kappa_zz": 1.2615918824651735,
+    "coherence_SMM19_kappa_zz": 0.14636603723691222,
+    "lbte_plus_coherence_estimate_kappa_zz": 1.4079579197020857,
+    "method": "16^3 RTA(500 K, isotopes on) x [10^3 LBTE/RTA(500 K, isotopes off)] + 16^3 SMM19 coherence(500 K, isotopes on); the direct 16^3 LBTE + coherence run at 500 K hit the 8 h limit (or was cancelled) and was not resubmitted",
+    "sources": {
+     "rta_16cube": "results/inplane_hanhai/inplane_Mn2In2Se5_new_t500/result_rta.json",
+     "rta_10cube": "results/inplane_hanhai/inplane_Mn2In2Se5_new_m10_t500/result_rta.json",
+     "lbte_10cube": "results/inplane_hanhai/inplane_Mn2In2Se5_new_m10_t500/result_lbte.json",
+     "coherence_SMM19": "results/inplane_hanhai/coh215_new_500/result_coherence_SMM19.json"
+    }
+   },
+   "700": {
+    "T_K": 700.0,
+    "rta_16cube_inplane": 1.3735181495912103,
+    "rta_16cube_kappa_zz": 0.8981897664041736,
+    "rta_10cube_inplane": 1.2828757533796606,
+    "lbte_10cube_inplane": 1.3347491692712043,
+    "lbte_over_rta_10cube_inplane": 1.0404352609790046,
+    "lbte_over_rta_10cube_kappa_zz": 1.0008007931257645,
+    "lbte_16cube_estimate_inplane": 1.4290567144293305,
+    "coherence_SMM19_inplane": 0.18245924103649558,
+    "lbte_plus_coherence_estimate_inplane": 1.611515955465826,
+    "lbte_16cube_estimate_kappa_zz": 0.8989090305947421,
+    "coherence_SMM19_kappa_zz": 0.16954465803727292,
+    "lbte_plus_coherence_estimate_kappa_zz": 1.068453688632015,
+    "method": "16^3 RTA(700 K, isotopes on) x [10^3 LBTE/RTA(700 K, isotopes off)] + 16^3 SMM19 coherence(700 K, isotopes on); the direct 16^3 LBTE + coherence run at 700 K hit the 8 h limit (or was cancelled) and was not resubmitted",
+    "sources": {
+     "rta_16cube": "results/inplane_hanhai/inplane_Mn2In2Se5_new_t700/result_rta.json",
+     "rta_10cube": "results/inplane_hanhai/inplane_Mn2In2Se5_new_m10_t700/result_rta.json",
+     "lbte_10cube": "results/inplane_hanhai/inplane_Mn2In2Se5_new_m10_t700/result_lbte.json",
+     "coherence_SMM19": "results/inplane_hanhai/coh215_new_700/result_coherence_SMM19.json"
+    }
+   }
+  }
+ },
  "inplane_steps": {
   "MnIn2Se4_old": {
    "material": "MnIn2Se4",
@@ -540,145 +700,171 @@
     "coherence_IBDB19": {
      "TOT": {
       "inplane": [
-       null,
-       null,
-       null,
-       null,
-       null,
+       53.05232962804689,
+       19.34728009104074,
+       9.900640726790776,
+       6.253174441535487,
+       4.631744657479322,
        3.104425483981768,
-       null,
-       null,
-       null
+       2.3661093134512377,
+       1.9287462563501925,
+       1.4331160957265685
       ],
       "kappa_zz": [
-       null,
-       null,
-       null,
-       null,
-       null,
+       26.049999127803595,
+       9.48278276826927,
+       5.05807134971611,
+       3.252821493043016,
+       2.4310283642421413,
        1.6529172263651843,
-       null,
-       null,
-       null
+       1.2791617498062509,
+       1.0604389588675445,
+       0.8171159057879084
       ]
      },
      "population": {
       "inplane": [
-       null,
-       null,
-       null,
-       null,
-       null,
+       52.88335416315024,
+       19.24845292454933,
+       9.798935200312915,
+       6.137181877490104,
+       4.503678063503201,
        2.9599267336402413,
-       null,
-       null,
-       null
+       2.2107932928667573,
+       1.7659979141919218,
+       1.2604318787677662
       ],
       "kappa_zz": [
-       null,
-       null,
-       null,
-       null,
-       null,
+       26.046967548565892,
+       9.462885720872615,
+       5.012565245185482,
+       3.183791533877795,
+       2.345147975822214,
        1.5432337042358173,
-       null,
-       null,
-       null
+       1.1522900387323285,
+       0.9200067564215182,
+       0.6560818517072863
       ]
      },
      "coherence": {
       "inplane": [
-       null,
-       null,
-       null,
-       null,
-       null,
+       0.1689754648966506,
+       0.09882716649141088,
+       0.10170552647786124,
+       0.11599256404538272,
+       0.1280665939761212,
        0.14449875034152693,
-       null,
-       null,
-       null
+       0.15531602058448013,
+       0.16274834215827072,
+       0.17268421695880232
       ],
       "kappa_zz": [
-       null,
-       null,
-       null,
-       null,
-       null,
+       0.0030315792377031414,
+       0.019897047396655765,
+       0.0455061045306282,
+       0.06902995916522103,
+       0.08588038841992729,
        0.10968352212936705,
-       null,
-       null,
-       null
+       0.12687171107392237,
+       0.14043220244602628,
+       0.1610340540806221
       ]
      }
     },
     "coherence_SMM19": {
      "TOT": {
       "inplane": [
-       null,
-       null,
-       null,
-       null,
-       null,
+       53.05259670905271,
+       19.34775389699547,
+       9.901512853749159,
+       6.2545566140237145,
+       4.633441824645765,
        3.107138075403669,
-       null,
-       null,
-       null
+       2.3695571524110144,
+       1.933090959059104,
+       1.4390743760230742
       ],
       "kappa_zz": [
-       null,
-       null,
-       null,
-       null,
-       null,
+       26.050747939874345,
+       9.483901418639377,
+       5.059689452893845,
+       3.2551349423254505,
+       2.4340414461725497,
        1.6573017511258399,
-       null,
-       null,
-       null
+       1.284884383791999,
+       1.067471663447666,
+       0.8266910498070997
       ]
      },
      "population": {
       "inplane": [
-       null,
-       null,
-       null,
-       null,
-       null,
+       52.883354163150244,
+       19.24845292454933,
+       9.798935200312915,
+       6.137181877490104,
+       4.503678063503201,
        2.9599267336402413,
-       null,
-       null,
-       null
+       2.2107932928667573,
+       1.7659979141919218,
+       1.260431878767766
       ],
       "kappa_zz": [
-       null,
-       null,
-       null,
-       null,
-       null,
+       26.046967548565892,
+       9.462885720872615,
+       5.012565245185482,
+       3.1837915338777942,
+       2.345147975822214,
        1.5432337042358173,
-       null,
-       null,
-       null
+       1.1522900387323285,
+       0.9200067564215182,
+       0.6560818517072863
       ]
      },
      "coherence": {
       "inplane": [
-       null,
-       null,
-       null,
-       null,
-       null,
+       0.16924254590247045,
+       0.09930097244613911,
+       0.10257765343624392,
+       0.11737473653361086,
+       0.1297637611425646,
        0.14721134176342798,
+       0.15876385954425687,
+       0.16709304486718235,
+       0.17864249725530834
+      ],
+      "kappa_zz": [
+       0.0037803913084530905,
+       0.02101569776676193,
+       0.047124207708362675,
+       0.0713434084476563,
+       0.08889347035033568,
+       0.11406804689002259,
+       0.1325943450596705,
+       0.14746490702614778,
+       0.17060919809981345
+      ]
+     }
+    },
+    "lbte": {
+     "population_LBTE": {
+      "inplane": [
+       63.078834246530334,
+       21.181861878258836,
+       10.528044757104258,
+       6.538150665421082,
+       4.78303600091566,
+       3.1364618735762386,
        null,
        null,
        null
       ],
       "kappa_zz": [
-       null,
-       null,
-       null,
-       null,
-       null,
-       0.11406804689002259,
+       26.115015974274144,
+       9.43247222718726,
+       4.99081062137011,
+       3.1692135981585032,
+       2.334276272979739,
+       1.5360413403830273,
        null,
        null,
        null
@@ -731,145 +917,171 @@
     "coherence_IBDB19": {
      "TOT": {
       "inplane": [
-       null,
-       null,
-       null,
-       null,
-       null,
+       65.38567092907991,
+       22.09748953824398,
+       11.014790608358153,
+       6.8835531562375785,
+       5.075595231846306,
        3.3865372670395804,
-       null,
-       null,
-       null
+       2.574203649665965,
+       2.0937789912122144,
+       1.5500340140830184
       ],
       "kappa_zz": [
-       null,
-       null,
-       null,
-       null,
-       null,
+       42.73348684792984,
+       14.044008732752728,
+       7.150057447531431,
+       4.498942251141573,
+       3.3252784382436182,
        2.2294250425984936,
-       null,
-       null,
-       null
+       1.7061856270043754,
+       1.3999780668346904,
+       1.0582562722892996
       ]
      },
      "population": {
       "inplane": [
-       null,
-       null,
-       null,
-       null,
-       null,
+       64.89679512620594,
+       21.90945404995938,
+       10.87260597492531,
+       6.743936602053255,
+       4.9307211955064325,
        3.231646733883201,
-       null,
-       null,
-       null
+       2.4113191892922483,
+       1.9252622917297726,
+       1.3735181495912103
       ],
       "kappa_zz": [
-       null,
-       null,
-       null,
-       null,
-       null,
+       42.73066219956713,
+       14.02463051903011,
+       7.105266403192819,
+       4.43073046209894,
+       3.240281172122295,
        2.1207156479865077,
-       null,
-       null,
-       null
+       1.5803349851360646,
+       1.2605734065774112,
+       0.8981897664041737
       ]
      },
      "coherence": {
       "inplane": [
-       null,
-       null,
-       null,
-       null,
-       null,
+       0.48887580287396304,
+       0.18803548828460137,
+       0.1421846334328416,
+       0.13961655418432306,
+       0.14487403633987306,
        0.15489053315637968,
-       null,
-       null,
-       null
+       0.1628844603737165,
+       0.16851669948244186,
+       0.17651586449180823
       ],
       "kappa_zz": [
-       null,
-       null,
-       null,
-       null,
-       null,
+       0.002824648362711457,
+       0.019378213722617943,
+       0.04479104433861192,
+       0.06821178904263281,
+       0.08499726612132319,
        0.10870939461198592,
-       null,
-       null,
-       null
+       0.12585064186831074,
+       0.13940466025727916,
+       0.16006650588512594
       ]
      }
     },
     "coherence_SMM19": {
      "TOT": {
       "inplane": [
-       null,
-       null,
-       null,
-       null,
-       null,
+       65.38580422941207,
+       22.097855451592892,
+       11.015639646251124,
+       6.884977395656326,
+       5.077181346118893,
        3.389274399746121,
-       null,
-       null,
-       null
+       2.5775481361064063,
+       2.098096174583864,
+       1.555977390627706
       ],
       "kappa_zz": [
-       null,
-       null,
-       null,
-       null,
-       null,
+       42.734231977361546,
+       14.04511954968539,
+       7.151661793748552,
+       4.50123431830709,
+       3.3282626003926095,
        2.23376597915998,
-       null,
-       null,
-       null
+       1.7118505396004098,
+       1.4069394438143232,
+       1.0677344244414466
       ]
      },
      "population": {
       "inplane": [
-       null,
-       null,
-       null,
-       null,
-       null,
+       64.89679512620594,
+       21.90945404995938,
+       10.87260597492531,
+       6.743936602053255,
+       4.9307211955064325,
        3.231646733883201,
-       null,
-       null,
-       null
+       2.4113191892922483,
+       1.9252622917297726,
+       1.3735181495912103
       ],
       "kappa_zz": [
-       null,
-       null,
-       null,
-       null,
-       null,
+       42.73066219956713,
+       14.02463051903011,
+       7.105266403192819,
+       4.43073046209894,
+       3.240281172122295,
        2.1207156479865077,
-       null,
-       null,
-       null
+       1.5803349851360646,
+       1.260573406577411,
+       0.8981897664041737
       ]
      },
      "coherence": {
       "inplane": [
-       null,
-       null,
-       null,
-       null,
-       null,
+       0.4890091032061221,
+       0.18840140163351293,
+       0.1430336713258118,
+       0.14104079360307065,
+       0.1464601506124601,
        0.1576276658629201,
+       0.166228946814158,
+       0.17283388285409162,
+       0.18245924103649558
+      ],
+      "kappa_zz": [
+       0.0035697777944179165,
+       0.020489030655280516,
+       0.04639539055573305,
+       0.07050385620815014,
+       0.08798142827031441,
+       0.11305033117347252,
+       0.13151555446434515,
+       0.14636603723691222,
+       0.16954465803727292
+      ]
+     }
+    },
+    "lbte": {
+     "population_LBTE": {
+      "inplane": [
+       74.08720998780012,
+       23.53077913993362,
+       null,
+       7.064770666598451,
+       5.153130788828612,
+       3.3716932891708753,
        null,
        null,
        null
       ],
       "kappa_zz": [
+       43.16661874222333,
+       14.090318149276953,
        null,
-       null,
-       null,
-       null,
-       null,
-       0.11305033117347252,
+       4.443603473387081,
+       3.24926565277292,
+       2.1264123263402395,
        null,
        null,
        null
@@ -1774,9 +1986,9 @@
   },
   "Mn2In2Se5_old": {
    "rta": 2.959926733640241,
-   "lbte": null,
+   "lbte": 3.1364618735762386,
    "rta_kzz": 1.5432337042358164,
-   "lbte_kzz": null,
+   "lbte_kzz": 1.5360413403830273,
    "coherence_SMM19": 0.14721134176342798,
    "coherence_SMM19_kzz": 0.11406804689002259,
    "coherence_SMM19_pop": 2.9599267336402413,
@@ -1786,9 +1998,9 @@
   },
   "Mn2In2Se5_new": {
    "rta": 3.2316467338832,
-   "lbte": null,
+   "lbte": 3.3716932891708753,
    "rta_kzz": 2.120715647986508,
-   "lbte_kzz": null,
+   "lbte_kzz": 2.1264123263402395,
    "coherence_SMM19": 0.1576276658629201,
    "coherence_SMM19_kzz": 0.11305033117347252,
    "coherence_SMM19_pop": 3.231646733883201,
@@ -2301,6 +2513,24 @@
   },
   {
    "group": "Mn2In2Se5 in-plane, 300 K (LBTE + coherence)",
+   "item": "LBTE 16^3 in-plane (population)",
+   "old": 3.1364618735762386,
+   "new": 3.3716932891708753,
+   "change_pct": 7.499897179570127,
+   "unit": "W/mK",
+   "note": ""
+  },
+  {
+   "group": "Mn2In2Se5 in-plane, 300 K (LBTE + coherence)",
+   "item": "LBTE / RTA (in-plane)",
+   "old": 1.0596417262392464,
+   "new": 1.043335972901776,
+   "change_pct": -1.5387987216529164,
+   "unit": "",
+   "note": ""
+  },
+  {
+   "group": "Mn2In2Se5 in-plane, 300 K (LBTE + coherence)",
    "item": "coherence 16^3 in-plane (SMM19, phono3py 4.4.0)",
    "old": 0.14721134176342798,
    "new": 0.1576276658629201,
@@ -2314,6 +2544,15 @@
    "old": 0.14449875034152693,
    "new": 0.15489053315637968,
    "change_pct": 7.1916073947293535,
+   "unit": "W/mK",
+   "note": ""
+  },
+  {
+   "group": "Mn2In2Se5 in-plane, 300 K (LBTE + coherence)",
+   "item": "LBTE + coherence at 16^3 (no mesh correction)",
+   "old": 3.2836732153396664,
+   "new": 3.5293209550337954,
+   "change_pct": 7.4808826452823185,
    "unit": "W/mK",
    "note": ""
   },
@@ -2379,6 +2618,15 @@
    "change_pct": 8.654652449503335,
    "unit": "W/mK",
    "note": "published old 3.37 = 3.048 x 1.059 + 0.1466"
+  },
+  {
+   "group": "Mn2In2Se5 in-plane, 300 K (production composition)",
+   "item": "RTA(32^3) x LBTE/RTA(16^3) + coherence(16^3)",
+   "old": 3.3776478240771093,
+   "new": 3.672745498869914,
+   "change_pct": 8.736780450858161,
+   "unit": "W/mK",
+   "note": "16^3 LBTE direct (never completed in production)"
   },
   {
    "group": "Mn2In2Se5 in-plane, 300 K (quoted, spin-disordered)",
