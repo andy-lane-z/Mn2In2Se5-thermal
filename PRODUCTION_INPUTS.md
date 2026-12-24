@@ -47,8 +47,13 @@ have NOT been updated yet.
 | MnIn2Se4 | in-plane κ | **5.34** | 14^3 LBTE 5.1460 × RTA mesh correction 30^3/14^3 1.0197 + Wigner coherence 14^3 0.0884 (SMM19, phono3py 3.24.0) = 5.3357 |
 | MnIn2Se4 | κ_zz | **1.03** | rest term 0.968 (0.9683, `kappa_zz_decompose.py` estimate, 14–30^3) + coherence κ_zz 0.064 (0.0643, IBDB19, phono3py 4.4.0) = 1.0326 |
 | Mn2In2Se5 | in-plane κ (ordered) | **3.67** | 32^3 RTA 3.3691 × LBTE/RTA(10^3) 1.0417 + 16^3 coherence 0.1576 (SMM19, phono3py 4.4.0) = 3.6672 |
-| Mn2In2Se5 | in-plane κ (spin-disordered) | **3.11** | 3.67 × R_xx(300 K) 0.8493 = 3.1145 |
+| Mn2In2Se5 | in-plane κ, spin-disordered — **仅作敏感性检验 / sensitivity check only** | 3.11 | 3.67 × R_xx(300 K) 0.8493 = 3.1145; NOT a quoted value |
 | Mn2In2Se5 | κ_zz | **1.43** | rest plateau 24–32^3 1.315 (1.3150) + coherence κ_zz 0.113 (0.1131, SMM19, phono3py 4.4.0) = 1.4281 |
+
+Main-text convention (2026-12-25): the main text keeps only **ferromagnetic ordered (FM)** and
+**FM + VCA** (Mn/In antisite VCA). The 215 in-plane quoted value is **3.67** (FM ordered; do NOT
+multiply by 0.849). The spin-disordered value 3.11 (3.67 × R_xx(300 K) 0.8493) is kept only as a
+sensitivity check ("仅作敏感性检验"); it is not a main-text value and is not deleted.
 
 Old values (FC3 without rotational constraint, superseded): MnIn2Se4 in-plane 4.67, κ_zz rest 0.648;
 Mn2In2Se5 in-plane 3.37 (spin-disordered 2.89), κ_zz rest 0.977. Full old/new tables, checks and the κ
@@ -62,11 +67,11 @@ unchanged; only names and documentation). Nothing was deleted.
 
 | suffix / marker | meaning | items |
 |---|---|---|
-| `_DO_NOT_USE` | superseded 4×4×1 fit, do not use for production | `test/MnIn2Se4/fit_cut3_6p45/fc2_441_DO_NOT_USE.hdf5` (old 4×4×1 FC2; the FC3 in the same directory is still the production FC3); `test/MnIn2Se4/fit/fc2_DO_NOT_USE.hdf5`, `test/MnIn2Se4/fit/fc3_DO_NOT_USE.hdf5` (4×4×1 pheasy fit, superseded by the 4×4×2 FC2) |
-| `_NOT_PRODUCTION` | not the production set | `test/Mn2In2Se5/fit/fc2_NOT_PRODUCTION.hdf5`, `test/Mn2In2Se5/fit/fc3_NOT_PRODUCTION.hdf5` (production is `Mn2In2Se5/fc/`) |
+| `_DO_NOT_USE` | superseded 4×4×1 fit, do not use for production | `test/MnIn2Se4/fit_cut3_6p45/fc2_441_DO_NOT_USE.hdf5` (old 4×4×1 FC2; the FC3 in the same directory is the superseded old FC3, see the table above); `test/MnIn2Se4/fit/fc2_DO_NOT_USE.hdf5`, `test/MnIn2Se4/fit/fc3_DO_NOT_USE.hdf5` (4×4×1 pheasy fit, superseded by the 4×4×2 FC2) |
+| `_NOT_PRODUCTION` | not the production set | `test/Mn2In2Se5/fit/fc2_NOT_PRODUCTION.hdf5`, `test/Mn2In2Se5/fit/fc3_NOT_PRODUCTION.hdf5` (production FC2 is `Mn2In2Se5/fc/fc2.hdf5`; production FC3 is `test/fc3_rotfix/mninse_fc3_rotfix/fc3_Mn2In2Se5_rotfix.hdf5`) |
 | `_INVALID` | invalid results (bad FC3 export or misplaced Mn in CONTROL) | `test/MnIn2Se4/shengbte_export_INVALID/`, `test/Mn2In2Se5/shengbte_export_INVALID/`, `test/MnIn2Se4/kappa_shengbte_11x11x11_INVALID/`, `test/MnIn2Se4/kappa_shengbte_20x20x5_INVALID/`, `Mn2In2Se5/data/kappa_INVALID/` |
 | `DO_NOT_USE.md` | directory kept for history, superseded by the 4×4×2 results | `MnIn2Se4/03_fc_fits/`, `MnIn2Se4/05_kappa_hdf5/` (directories not renamed) |
-| not renamed, still in use | referenced by the production paths above / step-1 structure | `test/MnIn2Se4/fit/POSCAR`, `test/Mn2In2Se5/fit/POSCAR`, `test/MnIn2Se4/fit_cut3_6p45/fc3.hdf5` |
+| not renamed, still in use | referenced by the production paths above / step-1 structure | `test/MnIn2Se4/fit/POSCAR`, `test/Mn2In2Se5/fit/POSCAR` (step-1 fit cells, not the production structures); the old FC3 `test/MnIn2Se4/fit_cut3_6p45/fc3.hdf5` and `Mn2In2Se5/fc/fc3.hdf5` are superseded (see the table above) |
 
 Why: the 4×4×1 (or 3×3×3, `MnIn2Se4/03_fc_fits`) FC2 of MnIn2Se4 is ~4.2× too soft between the layers and
 underestimates κ_zz by ~3.5×; the 4×4×2 FC2 (7 frames, 0.02 Å) fixed it. See `test/MnIn2Se4/KAPPA_442_README.md`

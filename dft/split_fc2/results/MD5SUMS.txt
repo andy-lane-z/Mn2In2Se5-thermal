@@ -1,3 +1,4 @@
+e8ee27d251a3b357521245ba2507c2af  POSCAR_l0.5
 ff099ab6f137389ad76cc03ea6d13610  fc2_l0.5.hdf5
 b2ea8b5bbc8bba2e5b9aad141be2d339  fc2_diff_l0.5.hdf5
 69350aded9348a1e1943e572098b83be  results_split_fc2.json

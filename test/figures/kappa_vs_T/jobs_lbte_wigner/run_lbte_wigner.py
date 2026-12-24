@@ -10,26 +10,28 @@ mesh and for each case:
 
   rta        RTA population                (reference, same mesh)
   lbte       direct solution of the linearised BTE (phono3py is_LBTE)
-  coherence  Wigner coherence term in the RTA (3.x conductivity_type="wigner";
-             4.x transport_type="IBDB19" — the 4.4.0 SMM19 value is wrong for
-             MnIn2Se4, REPORT_MnIn2Se4_20261115.md §7)
+  coherence  Wigner coherence term. On phono3py 4.x both SMM19 and IBDB19 are
+             run: SMM19 is the primary value (key "coherence"), IBDB19 is kept
+             as "coherence_IBDB19"; on 3.x the Wigner conductivity_type (SMM19
+             of 3.24.0) is the only variant (key "coherence").
+
+FC3 is selected with --fc3 old|new (default new = the rotational-constraint
+rotfix FC3, test/fc3_rotfix/mninse_fc3_rotfix/). The MD5 of the FC3, FC2 and
+structure files actually used is written into the result JSON.
 
 and writes result_<MAT>_<case>_m<N>.json with kappa per T and the ratios
 LBTE/RTA and coherence/RTA, which are then applied to the converged RTA curves.
 kappa_zz here is the plain mesh total (Gamma-Z artifact included); use the
-ratios, not the absolute kappa_zz.
+ratios, not the absolute kappa_zz (the 20^3 RTA runs use --write-kappa and
+kappa_zz_decompose.py for the rest term).
 
-  run_lbte_wigner.py --material MnIn2Se4  --cases ordered vca            # 14^3
-  run_lbte_wigner.py --material Mn2In2Se5 --cases ordered vca --x 0.19   # 16^3
-  run_lbte_wigner.py ... --mesh 6 --temps 100 300                        # quick test (~2 min)
-  run_lbte_wigner.py --material Mn2In2Se5 --cases vca --mesh 20 --steps rta --write-kappa
-                                             # 20^3 RTA VCA curve at the literature x
-
-Checks at 300 K (ordered): MnIn2Se4 14^3 LBTE in-plane 4.5219 (job 412627),
-coherence 0.0908 / 0.0661 (3.24.0); Mn2In2Se5 16^3 coherence 0.1466 / 0.1144
-(4.4.0 SMM19, job 419208; IBDB19 may differ by a few per cent).
+  run_lbte_wigner.py --material MnIn2Se4  --cases vca --fc3 new --mesh 14
+  run_lbte_wigner.py --material Mn2In2Se5 --cases vca --x 0.19 --mesh 12 --steps rta lbte
+  run_lbte_wigner.py --material Mn2In2Se5 --cases ordered vca --mesh 20 --steps rta --write-kappa
+  run_lbte_wigner.py --material MnIn2Se4 --cases vca --fc3 old --mesh 20 --temps 300 --steps rta
 """
 import argparse
+import hashlib
 import json
 import os
 import time
@@ -48,15 +50,26 @@ G_SE = 4.63e-4                                   # natural Se, as in all other r
 CFG = {
     "MnIn2Se4": {"poscar": "test/MnIn2Se4/fit/POSCAR",
                  "fc2": "test/MnIn2Se4/fc2_442_phonon/fc2.hdf5",
-                 "fc3": "test/MnIn2Se4/fit_cut3_6p45/fc3.hdf5",
+                 "fc3_old": "test/MnIn2Se4/fit_cut3_6p45/fc3.hdf5",
+                 "fc3_new": "test/fc3_rotfix/mninse_fc3_rotfix/fc3_MnIn2Se4_rotfix.hdf5",
                  "sc": [[4, 0, 0], [0, 4, 0], [0, 0, 1]], "psc": [[4, 0, 0], [0, 4, 0], [0, 0, 2]],
                  "pmat": [[1, 1, 2], [-1, -2, -1], [1, 1, 1]], "mesh": 14, "x": 0.44,
                  "x_source": "Range et al., Z. Naturforsch. 46b, 1122 (1991)"},
     "Mn2In2Se5": {"yaml": "Mn2In2Se5/fc/phono3py_disp.yaml",
-                  "fc2": "Mn2In2Se5/fc/fc2.hdf5", "fc3": "Mn2In2Se5/fc/fc3.hdf5",
+                  "fc2": "Mn2In2Se5/fc/fc2.hdf5",
+                  "fc3_old": "Mn2In2Se5/fc/fc3.hdf5",
+                  "fc3_new": "test/fc3_rotfix/mninse_fc3_rotfix/fc3_Mn2In2Se5_rotfix.hdf5",
                   "pmat": "P", "mesh": 16, "x": 0.19,
                   "x_source": "Williams et al., J. Mater. Chem. C 12, 1753 (2024), ESI Table S7"},
 }
+
+
+def md5(path):
+    h = hashlib.md5()
+    with open(path, "rb") as f:
+        for blk in iter(lambda: f.read(1 << 20), b""):
+            h.update(blk)
+    return h.hexdigest()
 
 
 def site_mix(material, x):
@@ -76,7 +89,7 @@ def site_mix(material, x):
     return out
 
 
-def build(cfg, case, material, x, mesh):
+def build(cfg, case, material, x, mesh, fc3_path):
     if "poscar" in cfg:
         uc = read_vasp(os.path.join(ROOT, cfg["poscar"]))
         kw = dict(supercell_matrix=cfg["sc"], phonon_supercell_matrix=cfg["psc"])
@@ -94,7 +107,7 @@ def build(cfg, case, material, x, mesh):
         uc.masses = masses
         gl = [mix[s][1] if s in mix else G_SE for s in uc.symbols]
     ph3 = phono3py.Phono3py(uc, primitive_matrix=cfg["pmat"], log_level=0, **kw)
-    ph3.fc3 = read_fc3_from_hdf5(os.path.join(ROOT, cfg["fc3"]))
+    ph3.fc3 = read_fc3_from_hdf5(os.path.join(ROOT, fc3_path))
     ph3.fc2 = read_fc2_from_hdf5(os.path.join(ROOT, cfg["fc2"]))
     ph3.mesh_numbers = [mesh] * 3
     ph3.init_phph_interaction()
@@ -118,13 +131,21 @@ def run(ph3, gl, temps, step, write_kappa=False):
     if step == "lbte":
         ph3.run_thermal_conductivity(is_LBTE=True, **kw)
         return {"population": ph3.thermal_conductivity.kappa}
-    if major < 4:                                # coherence, Wigner-RTA
+    if major < 4:                                # coherence, Wigner-RTA (3.24.0 SMM19)
         ph3.run_thermal_conductivity(conductivity_type="wigner", **kw)
         tc = ph3.thermal_conductivity
         return {"population": tc.kappa_P_RTA, "coherence": tc.kappa_C}
-    ph3.run_thermal_conductivity(transport_type="IBDB19", **kw)
-    ex = ph3.thermal_conductivity.get_extra_kappa_output()
-    return {"population": ex["kappa_intra"], "coherence": ex["kappa_inter"]}
+    res = {}
+    for variant in ("SMM19", "IBDB19"):          # 4.x: both variants, SMM19 primary
+        ph3.run_thermal_conductivity(transport_type=variant, **kw)
+        ex = ph3.thermal_conductivity.get_extra_kappa_output()
+        if variant == "SMM19":
+            res["population"] = ex["kappa_intra"]
+            res["coherence"] = ex["kappa_inter"]
+        else:
+            res["population_IBDB19"] = ex["kappa_intra"]
+            res["coherence_IBDB19"] = ex["kappa_inter"]
+    return res
 
 
 def main():
@@ -132,6 +153,8 @@ def main():
     ap.add_argument("--material", required=True, choices=sorted(CFG))
     ap.add_argument("--cases", nargs="+", default=["ordered", "vca"], choices=["ordered", "vca"])
     ap.add_argument("--steps", nargs="+", default=["rta", "lbte", "coherence"], choices=["rta", "lbte", "coherence"])
+    ap.add_argument("--fc3", choices=["old", "new"], default="new",
+                    help="FC3 set: old (no rotational constraint) or new (rotfix, default)")
     ap.add_argument("--mesh", type=int, default=None)
     ap.add_argument("--x", type=float, default=None, help="antisite fraction for VCA (default: literature value)")
     ap.add_argument("--temps", nargs="+", type=float, default=TEMPS)
@@ -141,18 +164,24 @@ def main():
     cfg = CFG[a.material]
     mesh = a.mesh or cfg["mesh"]
     x = cfg["x"] if a.x is None else a.x
+    fc3 = cfg["fc3_" + a.fc3]
+    struct_key = "poscar" if "poscar" in cfg else "yaml"
     nT = len(a.temps)
     for case in a.cases:
         out = {"material": a.material, "case": case, "mesh": mesh, "T_K": a.temps,
-               "phono3py": phono3py.__version__, "fc3": cfg["fc3"], "fc2": cfg["fc2"]}
+               "phono3py": phono3py.__version__,
+               "fc3_choice": a.fc3, "fc3": fc3, "fc3_md5": md5(os.path.join(ROOT, fc3)),
+               "fc2": cfg["fc2"], "fc2_md5": md5(os.path.join(ROOT, cfg["fc2"])),
+               "structure": cfg[struct_key],
+               "structure_md5": md5(os.path.join(ROOT, cfg[struct_key]))}
         if case == "vca":
             out["vca"] = {"x": x, "x_source": cfg["x_source"] if a.x is None else "user",
                           "site": {k: {"mass": round(v[0], 3), "g": round(v[1], 5)}
                                    for k, v in site_mix(a.material, x).items()}}
         for step in a.steps:
-            ph3, gl, masses = build(cfg, case, a.material, x, mesh)
+            ph3, gl, masses = build(cfg, case, a.material, x, mesh, fc3)
             t0 = time.time()
-            print(f"start {a.material} {case} {step} {mesh}^3 {nT} T  phono3py {phono3py.__version__}", flush=True)
+            print(f"start {a.material} {case} {step} {mesh}^3 {nT} T fc3={a.fc3} phono3py {phono3py.__version__}", flush=True)
             res = run(ph3, gl, a.temps, step, a.write_kappa)
             src = "kappa-m{0}{0}{0}.hdf5".format(mesh)
             if a.write_kappa and step == "rta" and os.path.exists(src):
@@ -172,6 +201,10 @@ def main():
             if "coherence" in out:
                 co = out["coherence"]["coherence"]
                 ratios["coherence_over_rta"] = {c: [round(b / a_, 4) for a_, b in zip(r[c], co[c])] for c in r}
+                if "coherence_IBDB19" in out["coherence"]:
+                    co2 = out["coherence"]["coherence_IBDB19"]
+                    ratios["coherence_IBDB19_over_rta"] = {
+                        c: [round(b / a_, 4) for a_, b in zip(r[c], co2[c])] for c in r}
             out["ratios"] = ratios
         fn = f"result_{a.material}_{case}_m{mesh}.json"
         with open(fn, "w") as f:

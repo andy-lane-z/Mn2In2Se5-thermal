@@ -171,10 +171,14 @@ different regions → 停下报告. FC3 extrapolation predicted R(0.5) ≈ 1.40,
 
 `prepare_split_fc2.py`, `check_refs.py`, `analyse_split_fc2.py`, `kappa_split_fc2.py`, `run_kappa_split_fc2.py`,
 `run_split_fc2_pipeline.py`, `run_set.sh` (original), `results/` (ref_checks.json, results_split_fc2.json,
-analyse_split_fc2.log, kappa_split_fc2.json, **fc2_l0.5.hdf5**, **fc2_diff_l0.5.hdf5**, MD5SUMS.txt), `README.md`.
+analyse_split_fc2.log, kappa_split_fc2.json, **fc2_l0.5.hdf5**, **fc2_diff_l0.5.hdf5**, **POSCAR_l0.5**,
+MD5SUMS.txt), `README.md`.
 Committed results (2026-12-24): the two λ=0.5 FC2 files — `fc2_l0.5.hdf5` MD5 `ff099ab6f137389ad76cc03ea6d13610`,
 `fc2_diff_l0.5.hdf5` MD5 `b2ea8b5bbc8bba2e5b9aad141be2d339` — and the JSON/log outputs; full list in
-`results/MD5SUMS.txt`. Not committed: OUTCAR, WAVECAR, POTCAR, bases.npz (regenerate with the command above).
+`results/MD5SUMS.txt`. `POSCAR_l0.5` is the 9-atom primitive cell of the λ=0.5 structure (step-1
+`215_l0.5_FM/ref/POSCAR`, the structure used for the `fit_l0.5`/`diff_l0.5` bases, `--dim 4 4 1`), MD5
+`e8ee27d251a3b357521245ba2507c2af`. Not committed: OUTCAR, WAVECAR, POTCAR, bases.npz (regenerate with
+the command above).
 
 ## 6. Results
 
@@ -214,8 +218,9 @@ extrapolation predicted R(0.5) ≈ 1.40.
 
 **Scattering rate** (300 K, 1–2 THz, κ_xx-weighted mean 4πΓ, THz = ps⁻¹): old FC3 — prod 0.1113, FM_ctl
 0.1090, fit_l0.5 0.0754, diff_l0.5 0.0780; new FC3 — prod 0.1038, FM_ctl 0.1018, fit_l0.5 0.0696, diff_l0.5
-0.0720. The l0.5 FC2 lowers the 1–2 THz scattering rate by ~30 % (fit_l0.5 vs FM_ctl), which is where the
-κ_xx increase comes from.
+0.0720. The l0.5 FC2 lowers the 1–2 THz scattering rate by ~30 % (fit_l0.5 vs FM_ctl). Of the κ_xx
+increase, 1–2 THz contributes about 55 %, 0–1 THz about 26 % and 2–3 THz about 13 % (the remaining
+~6 % is above 3 THz).
 
 **κ_zz** (numbers only, no conclusion): 300 K, W/mK — old FC3 prod 0.841, FM_ctl 1.024, fit_l0.5 1.249,
 diff_l0.5 1.016; new FC3 prod 1.064, FM_ctl 1.311, fit_l0.5 1.586, diff_l0.5 1.290 (full T table in

@@ -257,7 +257,7 @@ Two observations:
 |---|---|
 | κ_zz intrinsic (isotopes on) | **0.977 ± 0.008** (plateau 24³–32³ × 0.9961; the earlier 0.951 ± 0.032 was an unjustified extrapolation) |
 | in-plane κ (RTA 32³, isotopes on) | 3.048 |
-| in-plane κ (L1 + LBTE correction + coherence) | ≈ 2.89 (3.37 × R_xx(300 K) = 0.857, spin-disordered FC2; see `HANDOVER.md`) |
+| in-plane κ (L1 + LBTE correction + coherence) | **3.67** (FM ordered, rotfix FC3; main-text value, NOT multiplied by R_xx). The spin-disordered value 3.11 (3.67 × R_xx(300 K) = 0.8493) is a sensitivity check only (仅作敏感性检验); see `PRODUCTION_INPUTS.md` and `HANDOVER.md` |
 
 Note the different basis: the MnIn₂Se₄ table in §4.1 is RTA only, while the
 3.37 here includes the LBTE/iterative correction and the coherence term. Compare

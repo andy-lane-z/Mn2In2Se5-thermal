@@ -27,7 +27,8 @@ MnIn2Se4/
     dataset_disps.npy             training-set displacements (45 frames)
     dataset_forces.npy            training-set forces
     fc2_DO_NOT_USE.hdf5 / fc3_DO_NOT_USE.hdf5   old 4×4×1 fit FORCE CONSTANTS — DO NOT USE
-                                  (production 124: fc2_442_phonon/fc2.hdf5 + fit_cut3_6p45/fc3.hdf5)
+                                  (production 124: fc2_442_phonon/fc2.hdf5 + test/fc3_rotfix/mninse_fc3_rotfix/fc3_MnIn2Se4_rotfix.hdf5;
+                                  fit_cut3_6p45/fc3.hdf5 is the superseded old FC3, no rotational constraint)
   phono3py_disp.yaml              phono3py input (primitive cell + displacement information)
   shengbte_export_INVALID/        ShengBTE-format export — INVALID (incomplete FC3; kept as evidence)
     FORCE_CONSTANTS_2ND/3RD

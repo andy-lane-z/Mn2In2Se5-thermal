@@ -117,7 +117,7 @@ All energies in eV, lengths in Å, κ in W m⁻¹ K⁻¹, temperature 300 K unle
 | Path | Contents |
 |---|---|
 | `fit/` | pheasy FC2+FC3 fit (4×4×1), dataset displacements/forces, fit config and manifest — FC2/FC3 renamed `*_DO_NOT_USE` (2026-12-23) |
-| `fit_cut3_6p45/` | 4×4×1 FC2 (`fc2_441_DO_NOT_USE.hdf5`) + FC3 at cutoff 6.45 Å (FC3 = production FC3) |
+| `fit_cut3_6p45/` | 4×4×1 FC2 (`fc2_441_DO_NOT_USE.hdf5`) + FC3 at cutoff 6.45 Å — the **superseded old FC3** (未加转动约束，已被替换); the production FC3 is `test/fc3_rotfix/mninse_fc3_rotfix/fc3_MnIn2Se4_rotfix.hdf5` |
 | `kappa_shengbte_11x11x11_INVALID/`, `kappa_shengbte_20x20x5_INVALID/` | ShengBTE runs — **κ invalid** (see §9) |
 | `kappa_phono3py_lbte_11x11x11/` | phono3py LBTE output with the *old* 4×4×1 FC2 |
 | `shengbte_export_INVALID/` | the defective FORCE_CONSTANTS_3RD / CONTROL pair |
@@ -171,7 +171,7 @@ test/MnIn2Se4/
 ├── KAPPA_CUTOFF_SCAN.md             # §5 narrative
 ├── KAPPA_MESH_SCAN.md               # §6 narrative
 ├── fit/                             # §10 legacy 4x4x1 fit (FC2/FC3 *_DO_NOT_USE)
-├── fit_cut3_6p45/                   # §10 legacy (FC2 DO_NOT_USE; FC3 = production FC3)
+├── fit_cut3_6p45/                   # §10 legacy (FC2 DO_NOT_USE; FC3 = superseded old FC3, no rot. constraint)
 ├── kappa_shengbte_*/                # §10 legacy ShengBTE (invalid kappa)
 ├── kappa_phono3py_lbte_11x11x11/    # §10 legacy phono3py (old FC2)
 └── shengbte_export_INVALID/         # §10 defective export

@@ -132,3 +132,47 @@ drive, and say which jobs finished. Do not edit the report.
 3. Mn₂In₂Se₅ VCA at x = 0.19 from job 5 replaces the x = 0.13 curve.
 4. Optional, later: the L3 model is built on RTA bases; rebuilding it on LBTE would
    change the fitted L by roughly the LBTE correction. Not part of this plan.
+
+---
+
+# 2026-12-25 — VCA recomputation with the rotfix FC3
+
+The driver now selects the FC3 set with `--fc3 old|new` (default **new** = the rotational-constraint
+rotfix FC3, `test/fc3_rotfix/mninse_fc3_rotfix/`; `old` = the superseded no-constraint FC3). The MD5
+of the FC3, FC2 and structure files used is written into every result JSON (`fc3`, `fc3_md5`,
+`fc2`, `fc2_md5`, `structure`, `structure_md5`, `fc3_choice`). `submit.sh` passes `FC3`
+(default `new`) and writes into the new directory `test/fc3_rotfix/results/vca/`
+(`run_<MAT>_<CASE>_<FC3>[_m..][_x..][_steps][_T..]`); the old `run_*_vca*` directories are not
+touched. The `coherence` step runs **both SMM19 and IBDB19** on phono3py 4.x (keys `coherence` =
+SMM19 primary, `coherence_IBDB19`; 3.x gives SMM19 only).
+
+## Steps and gate
+
+1. **Old-FC3 reproduction** (300 K, 20³ RTA, in-plane VCA; gate: within 1 %):
+   | material | x | computed | reference | dev |
+   |---|---:|---:|---:|---:|
+   | MnIn2Se4 | 0.44 | **1.48754** | 1.4879 | −0.02 % |
+   | Mn2In2Se5 | 0.19 | **1.46109** | 1.4611 | −0.00 % |
+   (HanHai jobs 676514 / 676516; `run_<MAT>_vca_old_m20_rta_T300`). PASS → continued.
+2. **New FC3**, T = 30, 60, 100, 150, 200, 300, 400, 500, 700 K (same 9 points as before):
+   - **20³ RTA**, ordered and VCA, `--write-kappa` (per-mode hdf5 → `kappa_zz_decompose.py`
+     rest term): `CASE=ordered|vca,MESH=20,STEPS=rta,WRITE_KAPPA=1`;
+   - **VCA LBTE/RTA**: MnIn2Se4 14³, Mn2In2Se5 12³, `STEPS="rta lbte"`, split into two batches
+     **300–700 K** and **30–200 K** (9 T together: 8.2 h for 124, 4.8 h for 215 → over the 8 h wall
+     limit). 300–700 K submitted first;
+   - **VCA coherence**: MnIn2Se4 14³, Mn2In2Se5 16³, SMM19 and IBDB19 both, SMM19 primary
+     (`STEPS="rta coherence"`);
+   - **sensitivity check** (300 K, 20³ RTA, new FC3): MnIn2Se4 with `X=0.19`, Mn2In2Se5 with `X=0.44`;
+   - reference check: new-FC3 300 K 20³ RTA in-plane VCA should be ≈ 1.72 (124) / ≈ 1.58 (215);
+     > 10 % off → stop and report.
+3. Ordered reference rows (new FC3, 20³ RTA ordered) come from the same 20³ runs.
+4. Where the jobs ran (HanHai `CPU-256C256GB` was congested; the long jobs ran on the CPU-only
+   `GPU-8A100` partition, and on the A800 `a800` node with `--mem=0`; both have phono3py 4.4.0):
+   - `submit.sh` — HanHai 256 or `test` partition (20 min limit);
+   - `test/fc3_rotfix/jobs/submit_vca_gpu.sh` — HanHai `GPU-8A100`, CPU-only, 40 threads;
+   - `test/fc3_rotfix/jobs/submit_vca_a800.sh` — A800 `a800`, CPU-only, 40 threads, `--mem=0`;
+   - ordered mesh correction (30³ / 32³ RTA): `test/fc3_rotfix/jobs/ordered_mesh.sh`.
+5. Analysis: `test/fc3_rotfix/scripts/analyse_vca.py` → `test/fc3_rotfix/results/vca/vca_summary.json`
+   and `vca_tables.md`; `analyse_meshfix.py` → `test/fc3_rotfix/results/ordered_mesh/`.
+   hdf5 files > 50 MB are not committed; their MD5 and size are recorded.
+   Report text and SI are not changed in this round.

@@ -14,10 +14,10 @@ checked these numbers.
 
 | item | file | MD5 |
 |---|---|---|
-| FC3 MnIn2Se4 **new** | `mninse_fc3_rotfix/fc3_MnIn2Se4_rotfix.hdf5` | `6c2fefeb427d1ab8a8b6fbdf26aafd8f` **matches the package** |
-| FC3 Mn2In2Se5 **new** | `mninse_fc3_rotfix/fc3_Mn2In2Se5_rotfix.hdf5` | `449055fd3ea8f99ddc5b0bc7f4be444a` **matches the package** |
-| FC3 MnIn2Se4 old (production) | `test/MnIn2Se4/fit_cut3_6p45/fc3.hdf5` | `d7365ad9b9c99aa537f86adf5264ad83` |
-| FC3 Mn2In2Se5 old (production) | `Mn2In2Se5/fc/fc3.hdf5` | `ac7bf6b2477626a0c95ac3c79aa38d74` |
+| FC3 MnIn2Se4 **new** (**production**, rotfix, adopted 2026-12-24) | `mninse_fc3_rotfix/fc3_MnIn2Se4_rotfix.hdf5` | `6c2fefeb427d1ab8a8b6fbdf26aafd8f` **matches the package** |
+| FC3 Mn2In2Se5 **new** (**production**, rotfix, adopted 2026-12-24) | `mninse_fc3_rotfix/fc3_Mn2In2Se5_rotfix.hdf5` | `449055fd3ea8f99ddc5b0bc7f4be444a` **matches the package** |
+| FC3 MnIn2Se4 old (superseded, no rotational constraint) | `test/MnIn2Se4/fit_cut3_6p45/fc3.hdf5` | `d7365ad9b9c99aa537f86adf5264ad83` |
+| FC3 Mn2In2Se5 old (superseded, no rotational constraint) | `Mn2In2Se5/fc/fc3.hdf5` | `ac7bf6b2477626a0c95ac3c79aa38d74` |
 | FC2 MnIn2Se4 (unchanged) | `test/MnIn2Se4/fc2_442_phonon/fc2.hdf5` | `9a2b3d55deb306b1313900204cdb613f` |
 | FC2 Mn2In2Se5 (unchanged) | `Mn2In2Se5/fc/fc2.hdf5` | `b611f13939c205627a1ba7ed45559150` |
 | structure MnIn2Se4 (unchanged) | `test/MnIn2Se4/fit/POSCAR` | `52c7cc7d359db1855212c23701f6fee9` |
@@ -27,7 +27,9 @@ checked these numbers.
 The new FC3 arrays have the same shape and dtype as the old ones
 (`(112,112,112,3,3,3)` / `(144,144,144,3,3,3)`, float64) and are read by phono3py
 4.4.0 (HanHai) and 3.24.0 (jzzn) with the production FC2 and supercells.
-The old FC3 and FC2 MD5s are the production ones listed in `PRODUCTION_INPUTS.md`.
+The FC2 MD5s are the production ones listed in `PRODUCTION_INPUTS.md`; the new FC3 is the
+production FC3 and the old FC3 (kept for the old/new comparison) is superseded
+(未加转动约束，已被替换).
 
 ## 2. Gate (RTA, 300 K, natural isotopes, in-plane kappa) -- PASS
 

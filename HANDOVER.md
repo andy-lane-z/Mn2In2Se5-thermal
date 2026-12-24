@@ -7,6 +7,9 @@ last. Each entry: what was decided, by whom, and what it changes.
 
 ### 2026-11-27 — In2Mn2Se5 in-plane moves to the paramagnetic FC2 (spin disorder)
 
+> **Superseded for the main text by the 2026-12-25 entry below** (main text keeps FM ordered and
+> FM + VCA; 3.11 is a sensitivity check only). Kept for the record.
+
 **Decision (user, 2026-11-27).** The in-plane lattice thermal conductivity of
 In2Mn2Se5 is quoted from the spin-disordered (paramagnetic) FC2, not from the
 ferromagnetic one. kappa_zz and In2MnSe4 are unchanged.
@@ -58,3 +61,16 @@ ferromagnetic one. kappa_zz and In2MnSe4 are unchanged.
 - Files touched: `PROGRESS_REPORT_20261118.md`, `REPORT_MnIn2Se4_20261115.md` (§9.1),
   `README.md`, `test/figures/paper/README.md`, `analysis/disorder/README.md`,
   `test/figures/paper/make_paper_figures.py` and the regenerated fig1/fig2.
+
+### 2026-12-25 — rotfix FC3 is production; main text keeps FM ordered and FM + VCA; 215 in-plane 3.67 (no 0.849); 3.11 sensitivity only
+
+**Decision (user, 2026-12-25).** The rotational-constraint (rotfix) FC3 is the production FC3 for
+both materials (`test/fc3_rotfix/mninse_fc3_rotfix/`, adopted 2026-12-24; `PRODUCTION_INPUTS.md`).
+The old FC3 files are kept and marked "未加转动约束，已被替换". Of the 2026-11-27 spin-disorder
+decision, the main text keeps only **ferromagnetic ordered (FM)** and **FM + VCA** (Mn/In antisite
+VCA, recomputed with the rotfix FC3 in `test/fc3_rotfix/results/vca/`). The Mn2In2Se5 in-plane
+quoted value is **3.67** (FM ordered: 32^3 RTA 3.3691 x LBTE/RTA(10^3) 1.0417 + 16^3 coherence
+0.1576 = 3.6672); it is NOT multiplied by R_xx = 0.849. The spin-disordered value 3.11
+(3.67 x 0.8493 = 3.1145) is kept only as a sensitivity check ("仅作敏感性检验"); it is not a
+main-text value and is not deleted. Old-FC3 values (4.67 / 3.37, κ_zz 0.648 / 0.977) are
+superseded.
