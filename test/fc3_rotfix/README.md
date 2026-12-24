@@ -495,7 +495,6 @@ Repository: `test/fc3_rotfix/`
 | results/inplane_jzzn/inplane_MnIn2Se4_old_t500/result_lbte.json | 73c75b5da984da71c181813e106093a1 |
 | results/inplane_jzzn/inplane_MnIn2Se4_old_t500/result_rta.json | a03847d6ca09ffbb78c29a3302fdeb20 |
 | results/inplane_jzzn/inplane_MnIn2Se4_old_t700/result_rta.json | bd17877dff40fd95a8da7d10ecb92aa3 |
-| results/inplane_jzzn/killed_old_coh/result_rta.json | adbecfd64f9b918f289b46f6b5fb404d |
 
 Cluster raw output: HanHai `~/work/fc3_rotfix_20261223/out/`; jzzn
 `~/work/fc3_rotfix_jzzn/out/`. Fetch with `scripts/pull_results.sh`.

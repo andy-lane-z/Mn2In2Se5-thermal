@@ -137,7 +137,6 @@ de127bc73c914ea7fbd5d24f3e255948  ./inplane_jzzn/inplane_MnIn2Se4_old_t500/resul
 73c75b5da984da71c181813e106093a1  ./inplane_jzzn/inplane_MnIn2Se4_old_t500/result_lbte.json
 a03847d6ca09ffbb78c29a3302fdeb20  ./inplane_jzzn/inplane_MnIn2Se4_old_t500/result_rta.json
 bd17877dff40fd95a8da7d10ecb92aa3  ./inplane_jzzn/inplane_MnIn2Se4_old_t700/result_rta.json
-adbecfd64f9b918f289b46f6b5fb404d  ./inplane_jzzn/killed_old_coh/result_rta.json
 811ed564c05eeaf8c24a4062d7954d91  ./kappa_inplane_Mn2In2Se5_new.json
 a3ad565f546173aed54c2e788e1c9122  ./kappa_inplane_Mn2In2Se5_old.json
 370e7f8a4a7bb12212e3efe79043d444  ./kappa_inplane_MnIn2Se4_new.json
