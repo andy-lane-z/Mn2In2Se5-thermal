@@ -1,0 +1,63 @@
+{
+ "material": "Mn2In2Se5",
+ "case": "ordered",
+ "mesh": 20,
+ "T_K": [
+  30.0,
+  60.0,
+  100.0,
+  150.0,
+  200.0,
+  300.0,
+  400.0,
+  500.0,
+  700.0
+ ],
+ "phono3py": "4.4.0",
+ "fc3_choice": "new",
+ "fc3": "test/fc3_rotfix/mninse_fc3_rotfix/fc3_Mn2In2Se5_rotfix.hdf5",
+ "fc3_md5": "449055fd3ea8f99ddc5b0bc7f4be444a",
+ "fc2": "Mn2In2Se5/fc/fc2.hdf5",
+ "fc2_md5": "b611f13939c205627a1ba7ed45559150",
+ "structure": "Mn2In2Se5/fc/phono3py_disp.yaml",
+ "structure_md5": "d6bb2e18ba7abcdb22b2449680f50d8f",
+ "rta": {
+  "population": {
+   "inplane": [
+    66.04897,
+    22.23837,
+    11.05528,
+    6.8635,
+    5.01994,
+    3.29103,
+    2.4559,
+    1.96096,
+    1.39906
+   ],
+   "kzz_total": [
+    39.23358,
+    12.81256,
+    6.47108,
+    4.03083,
+    2.94676,
+    1.92817,
+    1.43675,
+    1.14601,
+    0.81655
+   ]
+  },
+  "seconds": 196.5
+ },
+ "masses": [
+  54.938,
+  54.938,
+  114.818,
+  114.818,
+  78.96,
+  78.96,
+  78.96,
+  78.96,
+  78.96
+ ],
+ "ratios": {}
+}

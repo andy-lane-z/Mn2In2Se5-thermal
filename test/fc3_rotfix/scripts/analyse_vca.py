@@ -127,7 +127,7 @@ def collect(mat, cfg):
             j = load_json(d, mat, case, 20)
             if not j:
                 continue
-            for t, v in zip(j["T_K"], j[case]["population"]["inplane"]):
+            for t, v in zip(j["T_K"], j["rta"]["population"]["inplane"]):
                 out[key][float(t)] = {"inplane_rta": v}
             h5 = os.path.join(d, f"kappa_{case}_rta_m20.hdf5")
             if os.path.isfile(h5):
@@ -150,24 +150,49 @@ def collect(mat, cfg):
         for t, v in zip(j["T_K"], rat):
             out["lbte_over_rta"][float(t)] = v
         out["files"][os.path.basename(d)] = os.path.basename(d)
-    # coherence (VCA): 124 14^3, 215 16^3
-    for d in find(f"run_{mat}_vca_new_m{m_c}_rta-coherence_T*"):
+    # coherence (VCA): 124 14^3, 215 16^3.  SMM19 primary; IBDB19 recorded too.
+    # The 4.4.0 SMM19 coherence is invalid for MnIn2Se4 (REPORT §7), so for MnIn2Se4 the
+    # SMM19 value comes from the 3.24.0 run (jzzn) and the 4.4.0 IBDB19 value is the 4.4.0
+    # cross-check.  For Mn2In2Se5 the 4.4.0 SMM19 is the production choice.
+    smm, ibd, srcs = {}, {}, {}
+    for d in find(f"run_{mat}_vca_new_m{m_c}_rta-coherence*"):
         j = load_json(d, mat, "vca", m_c)
         if not j or "coherence" not in j:
             continue
+        ver = str(j.get("phono3py", "?"))
+        tag = "jzzn" if (ver.startswith("3.") or "jzzn" in os.path.basename(d)) else "hanhai"
+        srcs.setdefault(tag, {})["phono3py"] = ver
+        srcs[tag]["dir"] = os.path.basename(d)
         T = j["T_K"]
         coh = j["coherence"]
         for t, v in zip(T, coh["coherence"]["inplane"]):
-            out["coherence_smm19"][float(t)] = v
+            smm.setdefault(tag, {})[float(t)] = v
         if "coherence_IBDB19" in coh:
             for t, v in zip(T, coh["coherence_IBDB19"]["inplane"]):
-                out["coherence_ibdb19"][float(t)] = v
-        # coherence / RTA on the same mesh (for reference)
+                ibd.setdefault(tag, {})[float(t)] = v
         r = j.get("rta", {}).get("population", {}).get("inplane")
         if r:
-            out["coherence_over_rta"] = {float(t): round(b / a, 4) for t, a, b in
-                                         zip(T, r, coh["coherence"]["inplane"])}
-        out["files"][os.path.basename(d)] = os.path.basename(d)
+            srcs[tag]["rta_inplane"] = r
+        srcs[tag]["smm19_inplane"] = [round(x, 5) for x in coh["coherence"]["inplane"]]
+        if "coherence_IBDB19" in coh:
+            srcs[tag]["ibdb19_inplane"] = [round(x, 5) for x in coh["coherence_IBDB19"]["inplane"]]
+        if "coherence_IBDB19" in coh:
+            srcs[tag]["coherence_over_rta_smm19"] = [round(b / a, 4) for a, b in
+                                                     zip(r, coh["coherence"]["inplane"])] if r else None
+    # primary SMM19: 3.24.0 for MnIn2Se4, 4.4.0 (HanHai) for Mn2In2Se5
+    primary = "jzzn" if mat == "MnIn2Se4" else "hanhai"
+    for T, v in smm.get(primary, {}).items():
+        out["coherence_smm19"][T] = v
+    for T, v in ibd.get("hanhai", ibd.get(primary, {})).items():
+        out["coherence_ibdb19"][T] = v
+    out["coherence_sources"] = srcs
+    out["coherence_smm19_source"] = (primary + " (phono3py " +
+                                     str(srcs.get(primary, {}).get("phono3py", "?")) + ")")
+    out["coherence_ibdb19_source"] = "hanhai (phono3py 4.4.0)" if "hanhai" in ibd else "?"
+    if mat == "MnIn2Se4" and "hanhai" in smm:
+        out["coherence_smm19_4p4_invalid"] = smm["hanhai"]
+    for tag in srcs:
+        out["files"][srcs[tag]["dir"]] = srcs[tag]["dir"]
     # sensitivity
     for xkey, xval in (("x_lit", cfg["x_lit"]), ("x_swap", cfg["x_swap"])):
         for d in find(f"run_{mat}_vca_new_m20_x{xval}_rta_T300"):
@@ -205,7 +230,8 @@ def main():
         m = summary["materials"][mat]
         lines += ["", f"## {mat}: VCA kappa(T) (new rotfix FC3)", "",
                   f"x = {cfg['x_lit']}; in-plane RTA on 20^3; LBTE/RTA on {cfg['mesh_lbte']}^3; "
-                  f"coherence on {cfg['mesh_coh']}^3 (SMM19 primary, IBDB19 recorded); "
+                  f"coherence on {cfg['mesh_coh']}^3 (SMM19 primary: {m.get('coherence_smm19_source','?')}; "
+                  f"IBDB19: {m.get('coherence_ibdb19_source','?')}); "
                   f"total = RTA x LBTE/RTA + coherence(SMM19); kappa_zz rest on 20^3.", "",
                   "| T (K) | VCA RTA (20^3) | LBTE/RTA | RTA x LBTE/RTA | coherence SMM19 | coherence IBDB19 | total | kappa_zz rest (20^3) |",
                   "|---:|---:|---:|---:|---:|---:|---:|---:|"]
@@ -252,6 +278,15 @@ def main():
         lines.append(f"| {mat} | {v:.4f} | {cfg['new_ref']} | {dev:+.2f} % | "
                      f"{'PASS' if abs(dev) <= 10 else 'FAIL'} |")
     open(os.path.join(VCA, "vca_tables.md"), "w").write("\n".join(lines) + "\n")
+    # MD5 list of every file under results/vca (hdf5 > 50 MB are recorded but not committed)
+    md5lines = []
+    for p in sorted(glob.glob(os.path.join(VCA, "**", "*"), recursive=True)):
+        if not os.path.isfile(p) or os.path.basename(p) == "MD5SUMS.txt":
+            continue
+        rel = os.path.relpath(p, VCA)
+        big = p.endswith(".hdf5") and os.path.getsize(p) > 50 * 1024 * 1024
+        md5lines.append(f"{md5(p)}  {rel}" + (f"  # not committed (>50 MB, {os.path.getsize(p)/1e6:.1f} MB)" if big else ""))
+    open(os.path.join(VCA, "MD5SUMS.txt"), "w").write("\n".join(md5lines) + "\n")
     print("\n".join(lines))
 
 

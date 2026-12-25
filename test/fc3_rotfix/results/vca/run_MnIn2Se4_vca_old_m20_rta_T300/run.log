@@ -1,0 +1,38 @@
+========================== Warning ==========================
+ Phonon frequency of band index 1 at Gamma is calculated to be 0.000719.
+ But this frequency is forced to be zero.
+=============================================================
+========================== Warning ==========================
+ Phonon frequency of band index 2 at Gamma is calculated to be 0.000719.
+ But this frequency is forced to be zero.
+=============================================================
+========================== Warning ==========================
+ Phonon frequency of band index 3 at Gamma is calculated to be 0.000985.
+ But this frequency is forced to be zero.
+=============================================================
+start MnIn2Se4 vca rta 20^3 1 T fc3=old phono3py 4.4.0
+  done in 78.5 s
+wrote result_MnIn2Se4_vca_m20.json
+	Command being timed: "/home/zyzhuqgroup/wangchao217/software/pybin/python3 -u /home/zyzhuqgroup/wangchao217/work/vca_rotfix_20261225/repo/test/figures/kappa_vs_T/jobs_lbte_wigner/run_lbte_wigner.py --material MnIn2Se4 --cases vca --fc3 old --mesh 20 --temps 300 --steps rta"
+	User time (seconds): 17269.93
+	System time (seconds): 189.92
+	Percent of CPU this job got: 21895%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:19.74
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 562420
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 171097
+	Voluntary context switches: 2355087
+	Involuntary context switches: 517059
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

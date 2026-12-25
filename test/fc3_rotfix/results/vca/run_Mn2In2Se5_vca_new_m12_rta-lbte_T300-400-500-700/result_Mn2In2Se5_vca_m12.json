@@ -1,0 +1,105 @@
+{
+ "material": "Mn2In2Se5",
+ "case": "vca",
+ "mesh": 12,
+ "T_K": [
+  300.0,
+  400.0,
+  500.0,
+  700.0
+ ],
+ "phono3py": "4.4.0",
+ "fc3_choice": "new",
+ "fc3": "test/fc3_rotfix/mninse_fc3_rotfix/fc3_Mn2In2Se5_rotfix.hdf5",
+ "fc3_md5": "449055fd3ea8f99ddc5b0bc7f4be444a",
+ "fc2": "Mn2In2Se5/fc/fc2.hdf5",
+ "fc2_md5": "b611f13939c205627a1ba7ed45559150",
+ "structure": "Mn2In2Se5/fc/phono3py_disp.yaml",
+ "structure_md5": "d6bb2e18ba7abcdb22b2449680f50d8f",
+ "vca": {
+  "x": 0.19,
+  "x_source": "Williams et al., J. Mater. Chem. C 12, 1753 (2024), ESI Table S7",
+  "site": {
+   "Mn": {
+    "mass": 66.315,
+    "g": 0.12548
+   },
+   "In": {
+    "mass": 103.441,
+    "g": 0.05157
+   }
+  }
+ },
+ "rta": {
+  "population": {
+   "inplane": [
+    1.40116,
+    1.15369,
+    0.98754,
+    0.77447
+   ],
+   "kzz_total": [
+    2.18503,
+    1.65405,
+    1.33365,
+    0.96385
+   ]
+  },
+  "seconds": 114.6
+ },
+ "masses": [
+  66.315,
+  66.315,
+  103.441,
+  103.441,
+  78.96,
+  78.96,
+  78.96,
+  78.96,
+  78.96
+ ],
+ "mass_variances": [
+  0.12548,
+  0.12548,
+  0.051572,
+  0.051572,
+  0.000463,
+  0.000463,
+  0.000463,
+  0.000463,
+  0.000463
+ ],
+ "lbte": {
+  "population": {
+   "inplane": [
+    1.4296,
+    1.17967,
+    1.01143,
+    0.79507
+   ],
+   "kzz_total": [
+    2.18515,
+    1.65511,
+    1.33505,
+    0.96538
+   ]
+  },
+  "seconds": 13673.4
+ },
+ "ratios": {
+  "lbte_over_rta": {
+   "inplane": [
+    1.0203,
+    1.0225,
+    1.0242,
+    1.0266
+   ],
+   "kzz_total": [
+    1.0001,
+    1.0006,
+    1.001,
+    1.0016
+   ]
+  }
+ }
+}

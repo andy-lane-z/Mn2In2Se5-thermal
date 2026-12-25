@@ -1,0 +1,28 @@
+start Mn2In2Se5 vca rta 12^3 5 T fc3=new phono3py 4.4.0
+  done in 108.9 s
+start Mn2In2Se5 vca lbte 12^3 5 T fc3=new phono3py 4.4.0
+  done in 17498.2 s
+wrote result_Mn2In2Se5_vca_m12.json
+	Command being timed: "/fs0/home/wangcch/miniconda3/envs/mace/bin/python -u /fs0/home/wangcch/work/vca_rotfix_20261225/repo/test/figures/kappa_vs_T/jobs_lbte_wigner/run_lbte_wigner.py --material Mn2In2Se5 --cases vca --fc3 new --mesh 12 --temps 30 60 100 150 200 --steps rta lbte"
+	User time (seconds): 84915.92
+	System time (seconds): 111.76
+	Percent of CPU this job got: 482%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 4:53:34
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 10506620
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 101
+	Minor (reclaiming a frame) page faults: 1573604
+	Voluntary context switches: 380255
+	Involuntary context switches: 839251
+	Swaps: 0
+	File system inputs: 95512
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

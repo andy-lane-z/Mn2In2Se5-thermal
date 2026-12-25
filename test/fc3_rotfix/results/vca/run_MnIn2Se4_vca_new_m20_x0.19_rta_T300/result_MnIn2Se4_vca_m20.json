@@ -1,0 +1,60 @@
+{
+ "material": "MnIn2Se4",
+ "case": "vca",
+ "mesh": 20,
+ "T_K": [
+  300.0
+ ],
+ "phono3py": "4.4.0",
+ "fc3_choice": "new",
+ "fc3": "test/fc3_rotfix/mninse_fc3_rotfix/fc3_MnIn2Se4_rotfix.hdf5",
+ "fc3_md5": "6c2fefeb427d1ab8a8b6fbdf26aafd8f",
+ "fc2": "test/MnIn2Se4/fc2_442_phonon/fc2.hdf5",
+ "fc2_md5": "9a2b3d55deb306b1313900204cdb613f",
+ "structure": "test/MnIn2Se4/fit/POSCAR",
+ "structure_md5": "52c7cc7d359db1855212c23701f6fee9",
+ "vca": {
+  "x": 0.19,
+  "x_source": "user",
+  "site": {
+   "Mn": {
+    "mass": 66.315,
+    "g": 0.12548
+   },
+   "In": {
+    "mass": 109.129,
+    "g": 0.02589
+   }
+  }
+ },
+ "rta": {
+  "population": {
+   "inplane": [
+    2.25826
+   ],
+   "kzz_total": [
+    1.06668
+   ]
+  },
+  "seconds": 79.7
+ },
+ "masses": [
+  66.315,
+  109.129,
+  109.129,
+  78.96,
+  78.96,
+  78.96,
+  78.96
+ ],
+ "mass_variances": [
+  0.12548,
+  0.025885,
+  0.025885,
+  0.000463,
+  0.000463,
+  0.000463,
+  0.000463
+ ],
+ "ratios": {}
+}

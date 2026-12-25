@@ -1,0 +1,917 @@
+{
+ "note": "VCA (Mn/In antisite, virtual crystal) with the rotfix FC3; SMM19 primary coherence, IBDB19 also recorded; kappa_zz rest = 20^3 total minus first Gamma-Z q-point.",
+ "materials": {
+  "MnIn2Se4": {
+   "material": "MnIn2Se4",
+   "x_literature": 0.44,
+   "x_swap": 0.19,
+   "old_fc3_300K_20cube": {
+    "inplane_rta": 1.48754,
+    "x": 0.44,
+    "fc3_md5": "d7365ad9b9c99aa537f86adf5264ad83",
+    "dir": "run_MnIn2Se4_vca_old_m20_rta_T300"
+   },
+   "rta20_ordered": {
+    "30.0": {
+     "inplane_rta": 63.33875
+    },
+    "60.0": {
+     "inplane_rta": 27.83609
+    },
+    "100.0": {
+     "inplane_rta": 14.74599
+    },
+    "150.0": {
+     "inplane_rta": 9.30425
+    },
+    "200.0": {
+     "inplane_rta": 6.83954
+    },
+    "300.0": {
+     "inplane_rta": 4.50026
+    },
+    "400.0": {
+     "inplane_rta": 3.36308
+    },
+    "500.0": {
+     "inplane_rta": 2.68738
+    },
+    "700.0": {
+     "inplane_rta": 1.91888
+    }
+   },
+   "rta20_vca": {
+    "30.0": {
+     "inplane_rta": 5.51559
+    },
+    "60.0": {
+     "inplane_rta": 4.13652
+    },
+    "100.0": {
+     "inplane_rta": 3.20996
+    },
+    "150.0": {
+     "inplane_rta": 2.58835
+    },
+    "200.0": {
+     "inplane_rta": 2.20809
+    },
+    "300.0": {
+     "inplane_rta": 1.74786
+    },
+    "400.0": {
+     "inplane_rta": 1.46898
+    },
+    "500.0": {
+     "inplane_rta": 1.27715
+    },
+    "700.0": {
+     "inplane_rta": 1.02477
+    }
+   },
+   "vca_20cube_rest": {
+    "30.0": {
+     "inplane": 5.51559,
+     "kappa_zz_total": 9.83551,
+     "kappa_zz_first_gamma_z_point": 4.32227,
+     "kappa_zz_rest": 5.51323,
+     "stored_kappa": [
+      5.51559,
+      5.51559,
+      9.83551,
+      0.0,
+      -0.0,
+      -0.0
+     ]
+    },
+    "60.0": {
+     "inplane": 4.13652,
+     "kappa_zz_total": 4.78617,
+     "kappa_zz_first_gamma_z_point": 1.87577,
+     "kappa_zz_rest": 2.9104,
+     "stored_kappa": [
+      4.13652,
+      4.13652,
+      4.78617,
+      0.0,
+      -0.0,
+      -0.0
+     ]
+    },
+    "100.0": {
+     "inplane": 3.20996,
+     "kappa_zz_total": 2.91756,
+     "kappa_zz_first_gamma_z_point": 1.07763,
+     "kappa_zz_rest": 1.83993,
+     "stored_kappa": [
+      3.20996,
+      3.20996,
+      2.91756,
+      0.0,
+      -0.0,
+      -0.0
+     ]
+    },
+    "150.0": {
+     "inplane": 2.58835,
+     "kappa_zz_total": 1.99322,
+     "kappa_zz_first_gamma_z_point": 0.70723,
+     "kappa_zz_rest": 1.28599,
+     "stored_kappa": [
+      2.58835,
+      2.58835,
+      1.99322,
+      0.0,
+      -0.0,
+      -0.0
+     ]
+    },
+    "200.0": {
+     "inplane": 2.20809,
+     "kappa_zz_total": 1.52578,
+     "kappa_zz_first_gamma_z_point": 0.52739,
+     "kappa_zz_rest": 0.99839,
+     "stored_kappa": [
+      2.20809,
+      2.20809,
+      1.52578,
+      0.0,
+      -0.0,
+      -0.0
+     ]
+    },
+    "300.0": {
+     "inplane": 1.74786,
+     "kappa_zz_total": 1.04807,
+     "kappa_zz_first_gamma_z_point": 0.35018,
+     "kappa_zz_rest": 0.69789,
+     "stored_kappa": [
+      1.74786,
+      1.74786,
+      1.04807,
+      0.0,
+      -0.0,
+      -0.0
+     ]
+    },
+    "400.0": {
+     "inplane": 1.46898,
+     "kappa_zz_total": 0.80255,
+     "kappa_zz_first_gamma_z_point": 0.26228,
+     "kappa_zz_rest": 0.54027,
+     "stored_kappa": [
+      1.46898,
+      1.46898,
+      0.80255,
+      0.0,
+      -0.0,
+      -0.0
+     ]
+    },
+    "500.0": {
+     "inplane": 1.27715,
+     "kappa_zz_total": 0.65206,
+     "kappa_zz_first_gamma_z_point": 0.2097,
+     "kappa_zz_rest": 0.44236,
+     "stored_kappa": [
+      1.27715,
+      1.27715,
+      0.65206,
+      0.0,
+      -0.0,
+      -0.0
+     ]
+    },
+    "700.0": {
+     "inplane": 1.02477,
+     "kappa_zz_total": 0.47613,
+     "kappa_zz_first_gamma_z_point": 0.14972,
+     "kappa_zz_rest": 0.32641,
+     "stored_kappa": [
+      1.02477,
+      1.02477,
+      0.47613,
+      0.0,
+      -0.0,
+      -0.0
+     ]
+    }
+   },
+   "ordered_20cube_rest": {
+    "30.0": {
+     "inplane": 63.33875,
+     "kappa_zz_total": 16.84423,
+     "kappa_zz_first_gamma_z_point": 3.91258,
+     "kappa_zz_rest": 12.93166,
+     "stored_kappa": [
+      63.33875,
+      63.33875,
+      16.84423,
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    "60.0": {
+     "inplane": 27.83609,
+     "kappa_zz_total": 6.97803,
+     "kappa_zz_first_gamma_z_point": 1.65977,
+     "kappa_zz_rest": 5.31826,
+     "stored_kappa": [
+      27.83609,
+      27.83609,
+      6.97803,
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    "100.0": {
+     "inplane": 14.74599,
+     "kappa_zz_total": 3.89818,
+     "kappa_zz_first_gamma_z_point": 0.94894,
+     "kappa_zz_rest": 2.94924,
+     "stored_kappa": [
+      14.74599,
+      14.74599,
+      3.89818,
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    "150.0": {
+     "inplane": 9.30425,
+     "kappa_zz_total": 2.53273,
+     "kappa_zz_first_gamma_z_point": 0.6215,
+     "kappa_zz_rest": 1.91124,
+     "stored_kappa": [
+      9.30425,
+      9.30425,
+      2.53273,
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    "200.0": {
+     "inplane": 6.83954,
+     "kappa_zz_total": 1.88325,
+     "kappa_zz_first_gamma_z_point": 0.46302,
+     "kappa_zz_rest": 1.42023,
+     "stored_kappa": [
+      6.83954,
+      6.83954,
+      1.88325,
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    "300.0": {
+     "inplane": 4.50026,
+     "kappa_zz_total": 1.2488,
+     "kappa_zz_first_gamma_z_point": 0.30715,
+     "kappa_zz_rest": 0.94164,
+     "stored_kappa": [
+      4.50026,
+      4.50026,
+      1.2488,
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    "400.0": {
+     "inplane": 3.36308,
+     "kappa_zz_total": 0.93527,
+     "kappa_zz_first_gamma_z_point": 0.22996,
+     "kappa_zz_rest": 0.70532,
+     "stored_kappa": [
+      3.36308,
+      3.36308,
+      0.93527,
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    "500.0": {
+     "inplane": 2.68738,
+     "kappa_zz_total": 0.74789,
+     "kappa_zz_first_gamma_z_point": 0.18381,
+     "kappa_zz_rest": 0.56408,
+     "stored_kappa": [
+      2.68738,
+      2.68738,
+      0.74789,
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    "700.0": {
+     "inplane": 1.91888,
+     "kappa_zz_total": 0.53413,
+     "kappa_zz_first_gamma_z_point": 0.1312,
+     "kappa_zz_rest": 0.40293,
+     "stored_kappa": [
+      1.91888,
+      1.91888,
+      0.53413,
+      0.0,
+      0.0,
+      -0.0
+     ]
+    }
+   },
+   "lbte_over_rta": {
+    "30.0": 1.0345,
+    "60.0": 1.0392,
+    "100.0": 1.043,
+    "150.0": 1.0476,
+    "200.0": 1.0518,
+    "300.0": 1.059,
+    "400.0": 1.0649,
+    "500.0": 1.0698,
+    "700.0": 1.0778
+   },
+   "coherence_smm19": {
+    "30.0": 0.03505,
+    "60.0": 0.07634,
+    "100.0": 0.10605,
+    "150.0": 0.12269,
+    "200.0": 0.13109,
+    "300.0": 0.14005,
+    "400.0": 0.14535,
+    "500.0": 0.14919,
+    "700.0": 0.15473
+   },
+   "coherence_ibdb19": {
+    "30.0": 0.14233,
+    "60.0": 0.12185,
+    "100.0": 0.13243,
+    "150.0": 0.14009,
+    "200.0": 0.1441,
+    "300.0": 0.1487,
+    "400.0": 0.15183,
+    "500.0": 0.15437,
+    "700.0": 0.15843
+   },
+   "sensitivity": {
+    "x=0.19": {
+     "x": 0.19,
+     "inplane_rta": 2.25826,
+     "dir": "run_MnIn2Se4_vca_new_m20_x0.19_rta_T300"
+    }
+   },
+   "files": {
+    "kappa_ordered_rta_m20.hdf5": {
+     "md5": "e26fc21b68ef32688abea2d8acaf7cb5",
+     "size_bytes": 10140280,
+     "dir": "run_MnIn2Se4_ordered_new_m20_rta_T30-60-100-150-200-300-400-500-700"
+    },
+    "kappa_vca_rta_m20.hdf5": {
+     "md5": "8ba0bd5097455650f9540f1f6066edf9",
+     "size_bytes": 10148428,
+     "dir": "run_MnIn2Se4_vca_new_m20_rta_T30-60-100-150-200-300-400-500-700"
+    },
+    "run_MnIn2Se4_vca_new_m14_rta-lbte_T30-60-100-150-200": "run_MnIn2Se4_vca_new_m14_rta-lbte_T30-60-100-150-200",
+    "run_MnIn2Se4_vca_new_m14_rta-lbte_T300-400-500-700": "run_MnIn2Se4_vca_new_m14_rta-lbte_T300-400-500-700",
+    "run_MnIn2Se4_vca_new_m14_rta-coherence_T30-60-100-150-200-300-400-500-700": "run_MnIn2Se4_vca_new_m14_rta-coherence_T30-60-100-150-200-300-400-500-700",
+    "run_MnIn2Se4_vca_new_m14_rta-coherence_jzzn_T30-60-100-150-200-300-400-500-700": "run_MnIn2Se4_vca_new_m14_rta-coherence_jzzn_T30-60-100-150-200-300-400-500-700"
+   },
+   "first_gamma_z_qpoint_reduced": [
+    0.05,
+    0.05,
+    0.05
+   ],
+   "coherence_sources": {
+    "hanhai": {
+     "phono3py": "4.4.0",
+     "dir": "run_MnIn2Se4_vca_new_m14_rta-coherence_T30-60-100-150-200-300-400-500-700",
+     "rta_inplane": [
+      4.60343,
+      3.61484,
+      2.90519,
+      2.3992,
+      2.07596,
+      1.67008,
+      1.41639,
+      1.23866,
+      1.00107
+     ],
+     "smm19_inplane": [
+      0.89086,
+      0.91309,
+      0.99458,
+      1.09404,
+      1.18954,
+      1.37568,
+      1.55904,
+      1.74082,
+      2.10052
+     ],
+     "ibdb19_inplane": [
+      0.14233,
+      0.12185,
+      0.13243,
+      0.14009,
+      0.1441,
+      0.1487,
+      0.15183,
+      0.15437,
+      0.15843
+     ],
+     "coherence_over_rta_smm19": [
+      0.1935,
+      0.2526,
+      0.3423,
+      0.456,
+      0.573,
+      0.8237,
+      1.1007,
+      1.4054,
+      2.0983
+     ]
+    },
+    "jzzn": {
+     "phono3py": "3.24.0",
+     "dir": "run_MnIn2Se4_vca_new_m14_rta-coherence_jzzn_T30-60-100-150-200-300-400-500-700",
+     "rta_inplane": [
+      4.60343,
+      3.61484,
+      2.90519,
+      2.3992,
+      2.07596,
+      1.67008,
+      1.4164,
+      1.23866,
+      1.00107
+     ],
+     "smm19_inplane": [
+      0.03505,
+      0.07634,
+      0.10605,
+      0.12269,
+      0.13109,
+      0.14005,
+      0.14535,
+      0.14919,
+      0.15473
+     ]
+    }
+   },
+   "coherence_smm19_source": "jzzn (phono3py 3.24.0)",
+   "coherence_ibdb19_source": "hanhai (phono3py 4.4.0)",
+   "coherence_smm19_4p4_invalid": {
+    "30.0": 0.89086,
+    "60.0": 0.91309,
+    "100.0": 0.99458,
+    "150.0": 1.09404,
+    "200.0": 1.18954,
+    "300.0": 1.37568,
+    "400.0": 1.55904,
+    "500.0": 1.74082,
+    "700.0": 2.10052
+   }
+  },
+  "Mn2In2Se5": {
+   "material": "Mn2In2Se5",
+   "x_literature": 0.19,
+   "x_swap": 0.44,
+   "old_fc3_300K_20cube": {
+    "inplane_rta": 1.46109,
+    "x": 0.19,
+    "fc3_md5": "ac7bf6b2477626a0c95ac3c79aa38d74",
+    "dir": "run_Mn2In2Se5_vca_old_m20_rta_T300"
+   },
+   "rta20_ordered": {
+    "30.0": {
+     "inplane_rta": 66.04897
+    },
+    "60.0": {
+     "inplane_rta": 22.23837
+    },
+    "100.0": {
+     "inplane_rta": 11.05528
+    },
+    "150.0": {
+     "inplane_rta": 6.8635
+    },
+    "200.0": {
+     "inplane_rta": 5.01994
+    },
+    "300.0": {
+     "inplane_rta": 3.29103
+    },
+    "400.0": {
+     "inplane_rta": 2.4559
+    },
+    "500.0": {
+     "inplane_rta": 1.96096
+    },
+    "700.0": {
+     "inplane_rta": 1.39906
+    }
+   },
+   "rta20_vca": {
+    "30.0": {
+     "inplane_rta": 9.15216
+    },
+    "60.0": {
+     "inplane_rta": 5.23375
+    },
+    "100.0": {
+     "inplane_rta": 3.5102
+    },
+    "150.0": {
+     "inplane_rta": 2.61956
+    },
+    "200.0": {
+     "inplane_rta": 2.14126
+    },
+    "300.0": {
+     "inplane_rta": 1.61155
+    },
+    "400.0": {
+     "inplane_rta": 1.31258
+    },
+    "500.0": {
+     "inplane_rta": 1.11579
+    },
+    "700.0": {
+     "inplane_rta": 0.86771
+    }
+   },
+   "vca_20cube_rest": {
+    "30.0": {
+     "inplane": 9.15216,
+     "kappa_zz_total": 25.02987,
+     "kappa_zz_first_gamma_z_point": 13.17719,
+     "kappa_zz_rest": 11.85268,
+     "stored_kappa": [
+      9.15216,
+      9.15216,
+      25.02987,
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    "60.0": {
+     "inplane": 5.23375,
+     "kappa_zz_total": 9.83894,
+     "kappa_zz_first_gamma_z_point": 4.62895,
+     "kappa_zz_rest": 5.20998,
+     "stored_kappa": [
+      5.23375,
+      5.23375,
+      9.83894,
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    "100.0": {
+     "inplane": 3.5102,
+     "kappa_zz_total": 5.41343,
+     "kappa_zz_first_gamma_z_point": 2.4403,
+     "kappa_zz_rest": 2.97314,
+     "stored_kappa": [
+      3.5102,
+      3.5102,
+      5.41343,
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    "150.0": {
+     "inplane": 2.61956,
+     "kappa_zz_total": 3.52462,
+     "kappa_zz_first_gamma_z_point": 1.5457,
+     "kappa_zz_rest": 1.97892,
+     "stored_kappa": [
+      2.61956,
+      2.61956,
+      3.52462,
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    "200.0": {
+     "inplane": 2.14126,
+     "kappa_zz_total": 2.63853,
+     "kappa_zz_first_gamma_z_point": 1.13685,
+     "kappa_zz_rest": 1.50168,
+     "stored_kappa": [
+      2.14126,
+      2.14126,
+      2.63853,
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    "300.0": {
+     "inplane": 1.61155,
+     "kappa_zz_total": 1.77331,
+     "kappa_zz_first_gamma_z_point": 0.74701,
+     "kappa_zz_rest": 1.0263,
+     "stored_kappa": [
+      1.61155,
+      1.61155,
+      1.77331,
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    "400.0": {
+     "inplane": 1.31258,
+     "kappa_zz_total": 1.34233,
+     "kappa_zz_first_gamma_z_point": 0.5574,
+     "kappa_zz_rest": 0.78493,
+     "stored_kappa": [
+      1.31258,
+      1.31258,
+      1.34233,
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    "500.0": {
+     "inplane": 1.11579,
+     "kappa_zz_total": 1.08232,
+     "kappa_zz_first_gamma_z_point": 0.44487,
+     "kappa_zz_rest": 0.63746,
+     "stored_kappa": [
+      1.11579,
+      1.11579,
+      1.08232,
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    "700.0": {
+     "inplane": 0.86771,
+     "kappa_zz_total": 0.78231,
+     "kappa_zz_first_gamma_z_point": 0.31712,
+     "kappa_zz_rest": 0.46519,
+     "stored_kappa": [
+      0.86771,
+      0.86771,
+      0.78231,
+      0.0,
+      0.0,
+      -0.0
+     ]
+    }
+   },
+   "ordered_20cube_rest": {
+    "30.0": {
+     "inplane": 66.04897,
+     "kappa_zz_total": 39.23358,
+     "kappa_zz_first_gamma_z_point": 11.12641,
+     "kappa_zz_rest": 28.10717,
+     "stored_kappa": [
+      66.04897,
+      66.04897,
+      39.23358,
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    "60.0": {
+     "inplane": 22.23837,
+     "kappa_zz_total": 12.81256,
+     "kappa_zz_first_gamma_z_point": 3.93515,
+     "kappa_zz_rest": 8.87742,
+     "stored_kappa": [
+      22.23837,
+      22.23837,
+      12.81256,
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    "100.0": {
+     "inplane": 11.05528,
+     "kappa_zz_total": 6.47108,
+     "kappa_zz_first_gamma_z_point": 2.06639,
+     "kappa_zz_rest": 4.40468,
+     "stored_kappa": [
+      11.05528,
+      11.05528,
+      6.47108,
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    "150.0": {
+     "inplane": 6.8635,
+     "kappa_zz_total": 4.03083,
+     "kappa_zz_first_gamma_z_point": 1.30343,
+     "kappa_zz_rest": 2.72741,
+     "stored_kappa": [
+      6.8635,
+      6.8635,
+      4.03083,
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    "200.0": {
+     "inplane": 5.01994,
+     "kappa_zz_total": 2.94676,
+     "kappa_zz_first_gamma_z_point": 0.95664,
+     "kappa_zz_rest": 1.99012,
+     "stored_kappa": [
+      5.01994,
+      5.01994,
+      2.94676,
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    "300.0": {
+     "inplane": 3.29103,
+     "kappa_zz_total": 1.92817,
+     "kappa_zz_first_gamma_z_point": 0.62745,
+     "kappa_zz_rest": 1.30072,
+     "stored_kappa": [
+      3.29103,
+      3.29103,
+      1.92817,
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    "400.0": {
+     "inplane": 2.4559,
+     "kappa_zz_total": 1.43675,
+     "kappa_zz_first_gamma_z_point": 0.46782,
+     "kappa_zz_rest": 0.96893,
+     "stored_kappa": [
+      2.4559,
+      2.4559,
+      1.43675,
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    "500.0": {
+     "inplane": 1.96096,
+     "kappa_zz_total": 1.14601,
+     "kappa_zz_first_gamma_z_point": 0.37323,
+     "kappa_zz_rest": 0.77278,
+     "stored_kappa": [
+      1.96096,
+      1.96096,
+      1.14601,
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    "700.0": {
+     "inplane": 1.39906,
+     "kappa_zz_total": 0.81655,
+     "kappa_zz_first_gamma_z_point": 0.26595,
+     "kappa_zz_rest": 0.5506,
+     "stored_kappa": [
+      1.39906,
+      1.39906,
+      0.81655,
+      0.0,
+      0.0,
+      -0.0
+     ]
+    }
+   },
+   "lbte_over_rta": {
+    "30.0": 1.0086,
+    "60.0": 1.0104,
+    "100.0": 1.0126,
+    "150.0": 1.0152,
+    "200.0": 1.0172,
+    "300.0": 1.0203,
+    "400.0": 1.0225,
+    "500.0": 1.0242,
+    "700.0": 1.0266
+   },
+   "coherence_smm19": {
+    "30.0": 0.57114,
+    "60.0": 0.27486,
+    "100.0": 0.22923,
+    "150.0": 0.21734,
+    "200.0": 0.21272,
+    "300.0": 0.20894,
+    "400.0": 0.20783,
+    "500.0": 0.2078,
+    "700.0": 0.20892
+   },
+   "coherence_ibdb19": {
+    "30.0": 0.56344,
+    "60.0": 0.26527,
+    "100.0": 0.21863,
+    "150.0": 0.20673,
+    "200.0": 0.20197,
+    "300.0": 0.19646,
+    "400.0": 0.1949,
+    "500.0": 0.19426,
+    "700.0": 0.19369
+   },
+   "sensitivity": {
+    "x=0.44": {
+     "x": 0.44,
+     "inplane_rta": 1.34654,
+     "dir": "run_Mn2In2Se5_vca_new_m20_x0.44_rta_T300"
+    }
+   },
+   "files": {
+    "kappa_ordered_rta_m20.hdf5": {
+     "md5": "8437b6b372b2a7c8598149ba4c455091",
+     "size_bytes": 12355269,
+     "dir": "run_Mn2In2Se5_ordered_new_m20_rta_T30-60-100-150-200-300-400-500-700"
+    },
+    "kappa_vca_rta_m20.hdf5": {
+     "md5": "fcc32dc1670af4ec1c3c5dcdba1c31f7",
+     "size_bytes": 12364895,
+     "dir": "run_Mn2In2Se5_vca_new_m20_rta_T30-60-100-150-200-300-400-500-700"
+    },
+    "run_Mn2In2Se5_vca_new_m12_rta-lbte_T30-60-100-150-200": "run_Mn2In2Se5_vca_new_m12_rta-lbte_T30-60-100-150-200",
+    "run_Mn2In2Se5_vca_new_m12_rta-lbte_T300-400-500-700": "run_Mn2In2Se5_vca_new_m12_rta-lbte_T300-400-500-700",
+    "run_Mn2In2Se5_vca_new_m16_rta-coherence_T30-60-100-150-200-300-400-500-700": "run_Mn2In2Se5_vca_new_m16_rta-coherence_T30-60-100-150-200-300-400-500-700"
+   },
+   "first_gamma_z_qpoint_reduced": [
+    0.0,
+    0.0,
+    0.05
+   ],
+   "coherence_sources": {
+    "hanhai": {
+     "phono3py": "4.4.0",
+     "dir": "run_Mn2In2Se5_vca_new_m16_rta-coherence_T30-60-100-150-200-300-400-500-700",
+     "rta_inplane": [
+      8.06022,
+      4.82403,
+      3.32055,
+      2.51329,
+      2.06971,
+      1.57027,
+      1.28476,
+      1.09548,
+      0.85537
+     ],
+     "smm19_inplane": [
+      0.57114,
+      0.27486,
+      0.22923,
+      0.21734,
+      0.21272,
+      0.20894,
+      0.20783,
+      0.2078,
+      0.20892
+     ],
+     "ibdb19_inplane": [
+      0.56344,
+      0.26527,
+      0.21863,
+      0.20673,
+      0.20197,
+      0.19646,
+      0.1949,
+      0.19426,
+      0.19369
+     ],
+     "coherence_over_rta_smm19": [
+      0.0709,
+      0.057,
+      0.069,
+      0.0865,
+      0.1028,
+      0.1331,
+      0.1618,
+      0.1897,
+      0.2442
+     ]
+    }
+   },
+   "coherence_smm19_source": "hanhai (phono3py 4.4.0)",
+   "coherence_ibdb19_source": "hanhai (phono3py 4.4.0)"
+  }
+ }
+}

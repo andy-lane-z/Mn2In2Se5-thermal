@@ -107,6 +107,10 @@ published 3.37 used (below). The 3.24.0 and 4.4.0 LBTE agree to <1e-5 (MnIn2Se4
 
 <!--SUMMARY-->
 
+<!--MESHFIX-->
+
+<!--VCA-->
+
 ## 5. Files, paths and MD5
 
 Repository: `test/fc3_rotfix/`
@@ -128,6 +132,8 @@ Repository: `test/fc3_rotfix/`
 | `results/spin/<old\|new>/{prod,FM_ctl,PM}/bases.npz, bases_meta.json` | spin-disorder kappa bases (16x16x4, 12 T) |
 | `results/spin/R_xx_vs_T_<old\|new>.json` | R_xx(T) = kappa_xx(PM)/kappa_xx(FM_ctl) for both FC3 |
 | `results/summary.json`, `results/summary_tables.md` | all old/new numbers, built by `scripts/build_summary.py` |
+| `results/ordered_mesh/` | ordered mesh correction (new FC3, RTA at 30^3 for MnIn2Se4 / 32^3 for Mn2In2Se5, 7 T): `meshfix_summary.json`, `meshfix_modes_*.csv` (per-branch), `ordered_mesh_table.md`, `MD5SUMS.txt`, `run_<MAT>_new_m<N>/{result.json,kappa-m*.hdf5}` |
+| `results/vca/` | VCA (Mn/In antisite) with the rotfix FC3: old-FC3 300 K gate, 20^3 RTA ordered/VCA (per-mode hdf5), VCA LBTE/RTA (14^3/12^3), VCA coherence (14^3/16^3, SMM19 + IBDB19), sensitivity checks; `vca_summary.json`, `vca_tables.md`, `MD5SUMS.txt` |
 | `results/MD5SUMS.txt` | MD5 of every file under `results/` except the summary files and MD5SUMS.txt itself |
 
 ### Kappa files and their MD5 (key files; full list in `results/MD5SUMS.txt`)
@@ -147,6 +153,11 @@ Cluster raw output: HanHai `~/work/fc3_rotfix_20261223/out/`; jzzn
 - `scripts/spin_R.py` -- builds R_xx(T) from the bases.
 - `scripts/build_summary.py` -- builds the comparison tables and the merged
   `kappa_inplane_*.json`; `scripts/make_readme.py`, `scripts/make_md5.sh`.
+- `scripts/analyse_meshfix.py` -- ordered mesh correction: per-T in-plane RTA, kappa_zz
+  rest term (total minus the first Gamma-Z q-point), per-branch (phonon band) data from
+  the per-mode `kappa-m<N>.hdf5`; writes `results/ordered_mesh/`.
+- `scripts/analyse_vca.py` -- VCA table: 20^3 RTA, LBTE/RTA, SMM19/IBDB19 coherence,
+  total and kappa_zz rest; writes `results/vca/vca_summary.json` and `vca_tables.md`.
 - `jobs/*.sh` -- the Slurm submission scripts actually used (HanHai: `gate.sh`,
   `zz124.sh`, `zz215_one.sh`, `spin.sh`, `inplane.sh`, `inplane_256.sh`,
   `coh215.sh`, `coh215_t.sh`, `lbte10.sh`, `lbte10_t.sh`; jzzn:
@@ -154,6 +165,14 @@ Cluster raw output: HanHai `~/work/fc3_rotfix_20261223/out/`; jzzn
   copy) was launched directly on `mgt` with `run_inplane.py` (4.4.0, 32 threads).
   The 700 K fallback ingredients used `lbte10_t.sh` (10^3 LBTE/RTA, 64 threads)
   and `coh215_t.sh` (16^3 SMM19/IBDB19 coherence, 32 threads).
+- `jobs/ordered_mesh.sh` -- ordered mesh correction: 30^3 (MnIn2Se4) / 32^3 (Mn2In2Se5)
+  RTA, new FC3, isotopes on, T = 100-700 K, per-mode kappa written.
+- `jobs/submit_vca_gpu.sh` (HanHai `GPU-8A100`, CPU-only) and `jobs/submit_vca_a800.sh`
+  (A800 `a800`, CPU-only, `--mem=0`) -- wrappers used for the long VCA jobs when the
+  HanHai 256-node partitions were congested; both have phono3py 4.4.0. The main driver
+  `test/figures/kappa_vs_T/jobs_lbte_wigner/run_lbte_wigner.py` has `--fc3 old|new`
+  (default new, MD5 of FC3/FC2/structure in the JSON) and its `submit.sh` writes under
+  `test/fc3_rotfix/results/vca/`.
 - `kappa_zz_decompose.py` is used unmodified from `test/MnIn2Se4/`; the
   decomposition JSONs are produced by running it on the hdf5 files, e.g.
   `cd results && python3 ../../MnIn2Se4/kappa_zz_decompose.py zz/zz_124_old/m*/kappa-*.hdf5
@@ -233,3 +252,24 @@ Cluster raw output: HanHai `~/work/fc3_rotfix_20261223/out/`; jzzn
   fallback rows at old 400, 500, 700 K and new 100, 400, 500, 700 K (see the
   bullet above); the 300 K numbers with all kappa_zz / spin / gate numbers are
   complete.
+- **VCA with the rotfix FC3 (2026-12-25; §4 VCA tables, `results/vca/`)**: Mn/In antisite
+  virtual-crystal kappa recomputed with the new FC3. Gate (old FC3, 300 K, 20^3 RTA,
+  in-plane): 1.48754 (MnIn2Se4, x=0.44; ref 1.4879, -0.02 %) and 1.46109 (Mn2In2Se5,
+  x=0.19; ref 1.4611, -0.00 %), both within 1 %. New FC3, 300 K, 20^3 RTA: 1.7479
+  (MnIn2Se4; ref ~1.72, +1.6 %) and 1.6116 (Mn2In2Se5; ref ~1.58, +2.0 %), both within
+  10 %. LBTE/RTA comes from the VCA LBTE runs (MnIn2Se4 14^3, Mn2In2Se5 12^3; two T
+  batches 300-700 K and 30-200 K); coherence SMM19 is primary (MnIn2Se4: 3.24.0 jzzn,
+  because 4.4.0 SMM19 coherence is invalid for this material -- REPORT §7; the 4.4.0
+  SMM19 values are kept as `coherence_smm19_4p4_invalid`; Mn2In2Se5: 4.4.0 HanHai) and
+  4.4.0 IBDB19 is recorded too; total = 20^3 RTA x LBTE/RTA + coherence(SMM19);
+  kappa_zz rest on 20^3 by the kappa_zz_decompose.py definition (total minus the first
+  Gamma-Z q-point). The MnIn2Se4 20^3 RTA VCA 3.24.0 cross-check (jzzn) gives 1.74786,
+  identical to 4.4.0. Sensitivity (300 K, 20^3 RTA): MnIn2Se4 with x=0.19 -> 2.2583;
+  Mn2In2Se5 with x=0.44 -> 1.3465. VCA is a virtual-crystal approximation, not a real
+  solid solution; the caveats of the original VCA runs still apply.
+- VCA runs used phono3py 4.4.0 (HanHai CPU-256 / GPU-8A100 and A800 a800, 40-64 threads)
+  except the MnIn2Se4 14^3 SMM19 coherence and the 20^3 RTA cross-check (3.24.0, jzzn
+  cpu192). The FC3/FC2/structure MD5s are written into every result JSON. The four 20^3
+  RTA per-mode hdf5 files are ~10-12 MB each and committed; the per-mode hdf5 of the
+  ordered 30^3 / 32^3 runs are handled in the ordered-mesh section (MD5 in
+  `results/ordered_mesh/MD5SUMS.txt`).

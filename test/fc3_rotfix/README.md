@@ -313,6 +313,66 @@ published 3.37 used (below). The 3.24.0 and 4.4.0 LBTE agree to <1e-5 (MnIn2Se4
 | Mn2In2Se5_old | rta | 500 | kappa_zz | hanhai | 0.920007 | 0.918177 | -0.1988% |
 | Mn2In2Se5_old | rta | 700 | kappa_zz | hanhai | 0.656082 | 0.654780 | -0.1985% |
 
+
+
+### Old-FC3 reproduction (300 K, 20^3 RTA, in-plane VCA)
+
+| material | x | computed | reference | dev | pass (<=1 %) |
+|---|---:|---:|---:|---:|---|
+| MnIn2Se4 | 0.44 | 1.4875 | 1.4879 | -0.024 % | PASS |
+| Mn2In2Se5 | 0.19 | 1.4611 | 1.4611 | -0.001 % | PASS |
+
+### MnIn2Se4: VCA kappa(T) (new rotfix FC3)
+
+x = 0.44; in-plane RTA on 20^3; LBTE/RTA on 14^3; coherence on 14^3 (SMM19 primary: jzzn (phono3py 3.24.0); IBDB19: hanhai (phono3py 4.4.0)); total = RTA x LBTE/RTA + coherence(SMM19); kappa_zz rest on 20^3.
+
+| T (K) | VCA RTA (20^3) | LBTE/RTA | RTA x LBTE/RTA | coherence SMM19 | coherence IBDB19 | total | kappa_zz rest (20^3) |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 30 | 5.5156 | 1.0345 | 5.7059 | 0.0350 | 0.1423 | 5.7409 | 5.5132 |
+| 60 | 4.1365 | 1.0392 | 4.2987 | 0.0763 | 0.1218 | 4.3750 | 2.9104 |
+| 100 | 3.2100 | 1.0430 | 3.3480 | 0.1061 | 0.1324 | 3.4540 | 1.8399 |
+| 150 | 2.5884 | 1.0476 | 2.7116 | 0.1227 | 0.1401 | 2.8342 | 1.2860 |
+| 200 | 2.2081 | 1.0518 | 2.3225 | 0.1311 | 0.1441 | 2.4536 | 0.9984 |
+| 300 | 1.7479 | 1.0590 | 1.8510 | 0.1401 | 0.1487 | 1.9910 | 0.6979 |
+| 400 | 1.4690 | 1.0649 | 1.5643 | 0.1454 | 0.1518 | 1.7097 | 0.5403 |
+| 500 | 1.2772 | 1.0698 | 1.3663 | 0.1492 | 0.1544 | 1.5155 | 0.4424 |
+| 700 | 1.0248 | 1.0778 | 1.1045 | 0.1547 | 0.1584 | 1.2592 | 0.3264 |
+
+Ordered 20^3 RTA (same run, for reference): 30 K 63.3387, 60 K 27.8361, 100 K 14.7460, 150 K 9.3042, 200 K 6.8395, 300 K 4.5003, 400 K 3.3631, 500 K 2.6874, 700 K 1.9189
+
+Ordered 20^3 kappa_zz rest: 30 K 12.9317, 60 K 5.3183, 100 K 2.9492, 150 K 1.9112, 200 K 1.4202, 300 K 0.9416, 400 K 0.7053, 500 K 0.5641, 700 K 0.4029
+
+Sensitivity (300 K, 20^3 RTA, in-plane VCA): x=0.19: 2.2583
+
+### Mn2In2Se5: VCA kappa(T) (new rotfix FC3)
+
+x = 0.19; in-plane RTA on 20^3; LBTE/RTA on 12^3; coherence on 16^3 (SMM19 primary: hanhai (phono3py 4.4.0); IBDB19: hanhai (phono3py 4.4.0)); total = RTA x LBTE/RTA + coherence(SMM19); kappa_zz rest on 20^3.
+
+| T (K) | VCA RTA (20^3) | LBTE/RTA | RTA x LBTE/RTA | coherence SMM19 | coherence IBDB19 | total | kappa_zz rest (20^3) |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 30 | 9.1522 | 1.0086 | 9.2309 | 0.5711 | 0.5634 | 9.8020 | 11.8527 |
+| 60 | 5.2337 | 1.0104 | 5.2882 | 0.2749 | 0.2653 | 5.5630 | 5.2100 |
+| 100 | 3.5102 | 1.0126 | 3.5544 | 0.2292 | 0.2186 | 3.7837 | 2.9731 |
+| 150 | 2.6196 | 1.0152 | 2.6594 | 0.2173 | 0.2067 | 2.8767 | 1.9789 |
+| 200 | 2.1413 | 1.0172 | 2.1781 | 0.2127 | 0.2020 | 2.3908 | 1.5017 |
+| 300 | 1.6116 | 1.0203 | 1.6443 | 0.2089 | 0.1965 | 1.8532 | 1.0263 |
+| 400 | 1.3126 | 1.0225 | 1.3421 | 0.2078 | 0.1949 | 1.5499 | 0.7849 |
+| 500 | 1.1158 | 1.0242 | 1.1428 | 0.2078 | 0.1943 | 1.3506 | 0.6375 |
+| 700 | 0.8677 | 1.0266 | 0.8908 | 0.2089 | 0.1937 | 1.0997 | 0.4652 |
+
+Ordered 20^3 RTA (same run, for reference): 30 K 66.0490, 60 K 22.2384, 100 K 11.0553, 150 K 6.8635, 200 K 5.0199, 300 K 3.2910, 400 K 2.4559, 500 K 1.9610, 700 K 1.3991
+
+Ordered 20^3 kappa_zz rest: 30 K 28.1072, 60 K 8.8774, 100 K 4.4047, 150 K 2.7274, 200 K 1.9901, 300 K 1.3007, 400 K 0.9689, 500 K 0.7728, 700 K 0.5506
+
+Sensitivity (300 K, 20^3 RTA, in-plane VCA): x=0.44: 1.3465
+
+### Reference check (new FC3, 300 K, 20^3 RTA in-plane VCA)
+
+| material | computed | reference | dev | within 10 % |
+|---|---:|---:|---:|---|
+| MnIn2Se4 | 1.7479 | 1.72 | +1.62 % | PASS |
+| Mn2In2Se5 | 1.6116 | 1.58 | +2.00 % | PASS |
+
 ## 5. Files, paths and MD5
 
 Repository: `test/fc3_rotfix/`
@@ -334,6 +394,8 @@ Repository: `test/fc3_rotfix/`
 | `results/spin/<old\|new>/{prod,FM_ctl,PM}/bases.npz, bases_meta.json` | spin-disorder kappa bases (16x16x4, 12 T) |
 | `results/spin/R_xx_vs_T_<old\|new>.json` | R_xx(T) = kappa_xx(PM)/kappa_xx(FM_ctl) for both FC3 |
 | `results/summary.json`, `results/summary_tables.md` | all old/new numbers, built by `scripts/build_summary.py` |
+| `results/ordered_mesh/` | ordered mesh correction (new FC3, RTA at 30^3 for MnIn2Se4 / 32^3 for Mn2In2Se5, 7 T): `meshfix_summary.json`, `meshfix_modes_*.csv` (per-branch), `ordered_mesh_table.md`, `MD5SUMS.txt`, `run_<MAT>_new_m<N>/{result.json,kappa-m*.hdf5}` |
+| `results/vca/` | VCA (Mn/In antisite) with the rotfix FC3: old-FC3 300 K gate, 20^3 RTA ordered/VCA (per-mode hdf5), VCA LBTE/RTA (14^3/12^3), VCA coherence (14^3/16^3, SMM19 + IBDB19), sensitivity checks; `vca_summary.json`, `vca_tables.md`, `MD5SUMS.txt` |
 | `results/MD5SUMS.txt` | MD5 of every file under `results/` except the summary files and MD5SUMS.txt itself |
 
 ### Kappa files and their MD5 (key files; full list in `results/MD5SUMS.txt`)
@@ -602,6 +664,57 @@ Repository: `test/fc3_rotfix/`
 | results/inplane_jzzn/inplane_MnIn2Se4_old_t500/result_rta.json | a03847d6ca09ffbb78c29a3302fdeb20 |
 | results/inplane_jzzn/inplane_MnIn2Se4_old_t700/result_rta.json | bd17877dff40fd95a8da7d10ecb92aa3 |
 
+**Ordered mesh correction (rotfix FC3, 30^3 / 32^3 RTA): summary, per-branch CSV, MD5**
+
+| file | MD5 |
+|---|---|
+| results/ordered_mesh/run_MnIn2Se4_new_m30/kappa-m303030.hdf5 | 97c40ba2d09869c22f5f4b15f5d4df78 |
+| results/ordered_mesh/run_MnIn2Se4_new_m30/result.json | c4694748e0dab9d19faaf7d681c02929 |
+| results/ordered_mesh/run_MnIn2Se4_new_m30/run.log | c6863f0743efba6dff1ba6a120add425 |
+
+**VCA with the rotfix FC3 (Mn/In antisite): result JSONs, summaries, MD5**
+
+| file | MD5 |
+|---|---|
+| results/vca/run_Mn2In2Se5_ordered_new_m20_rta_T30-60-100-150-200-300-400-500-700/kappa_ordered_rta_m20.hdf5 | 8437b6b372b2a7c8598149ba4c455091 |
+| results/vca/run_Mn2In2Se5_ordered_new_m20_rta_T30-60-100-150-200-300-400-500-700/result_Mn2In2Se5_ordered_m20.json | f30db4b1e3e22154236809ea425b7cd5 |
+| results/vca/run_Mn2In2Se5_ordered_new_m20_rta_T30-60-100-150-200-300-400-500-700/run.log | 876800bac23ded4281aec458a0824756 |
+| results/vca/run_Mn2In2Se5_vca_new_m12_rta-lbte_T30-60-100-150-200/result_Mn2In2Se5_vca_m12.json | 45387f0981de7e641ad135194013bb99 |
+| results/vca/run_Mn2In2Se5_vca_new_m12_rta-lbte_T30-60-100-150-200/run.log | aa7219f7eece85b40e824aae06ee3847 |
+| results/vca/run_Mn2In2Se5_vca_new_m12_rta-lbte_T300-400-500-700/result_Mn2In2Se5_vca_m12.json | 415fe5a3872a09c4f4a9e03aa191d5b4 |
+| results/vca/run_Mn2In2Se5_vca_new_m12_rta-lbte_T300-400-500-700/run.log | 898019382169703c4eddf31091a8a764 |
+| results/vca/run_Mn2In2Se5_vca_new_m16_rta-coherence_T30-60-100-150-200-300-400-500-700/result_Mn2In2Se5_vca_m16.json | a72000429dd270c94be06fccd676527a |
+| results/vca/run_Mn2In2Se5_vca_new_m16_rta-coherence_T30-60-100-150-200-300-400-500-700/run.log | 4d17162cf3585fbb347b0c23b3e22331 |
+| results/vca/run_Mn2In2Se5_vca_new_m20_rta_T30-60-100-150-200-300-400-500-700/kappa_vca_rta_m20.hdf5 | fcc32dc1670af4ec1c3c5dcdba1c31f7 |
+| results/vca/run_Mn2In2Se5_vca_new_m20_rta_T30-60-100-150-200-300-400-500-700/result_Mn2In2Se5_vca_m20.json | 333ed5efb3a70018f618a2e447c71e9b |
+| results/vca/run_Mn2In2Se5_vca_new_m20_rta_T30-60-100-150-200-300-400-500-700/run.log | 02fc322cfd0711812616673a1e1488ee |
+| results/vca/run_Mn2In2Se5_vca_new_m20_x0.44_rta_T300/result_Mn2In2Se5_vca_m20.json | ddcdda81865e2d520cc537187b1727d0 |
+| results/vca/run_Mn2In2Se5_vca_new_m20_x0.44_rta_T300/run.log | ea8411fc29c2025db8230976935eab0e |
+| results/vca/run_Mn2In2Se5_vca_old_m20_rta_T300/result_Mn2In2Se5_vca_m20.json | 0bc2f386e68092d58764738f38d7fe9d |
+| results/vca/run_Mn2In2Se5_vca_old_m20_rta_T300/run.log | b34120142ff8b4d87b3c4d69328688ad |
+| results/vca/run_MnIn2Se4_ordered_new_m20_rta_T30-60-100-150-200-300-400-500-700/kappa_ordered_rta_m20.hdf5 | e26fc21b68ef32688abea2d8acaf7cb5 |
+| results/vca/run_MnIn2Se4_ordered_new_m20_rta_T30-60-100-150-200-300-400-500-700/result_MnIn2Se4_ordered_m20.json | 5e6f530244b863858f066e3b912a9c71 |
+| results/vca/run_MnIn2Se4_ordered_new_m20_rta_T30-60-100-150-200-300-400-500-700/run.log | 5b35daa65f16ffb03c5a01ac13a1c95f |
+| results/vca/run_MnIn2Se4_vca_new_m14_rta-coherence_T30-60-100-150-200-300-400-500-700/result_MnIn2Se4_vca_m14.json | 9bdfd189ee8013bd986d97bfb4799a06 |
+| results/vca/run_MnIn2Se4_vca_new_m14_rta-coherence_T30-60-100-150-200-300-400-500-700/run.log | 6f0997858cb1e4afe96372a67eaca33b |
+| results/vca/run_MnIn2Se4_vca_new_m14_rta-coherence_jzzn_T30-60-100-150-200-300-400-500-700/result_MnIn2Se4_vca_m14.json | 12a8879958e9030d3fdd67b0473d13c5 |
+| results/vca/run_MnIn2Se4_vca_new_m14_rta-coherence_jzzn_T30-60-100-150-200-300-400-500-700/run.log | bae655a73cbe0bfcc5fda34f472eaaf6 |
+| results/vca/run_MnIn2Se4_vca_new_m14_rta-lbte_T30-60-100-150-200/result_MnIn2Se4_vca_m14.json | 5cb393ab263f7b03d9b74026900557b0 |
+| results/vca/run_MnIn2Se4_vca_new_m14_rta-lbte_T30-60-100-150-200/run.log | 276cf9012d5eddad9cb7ef20d8b80df0 |
+| results/vca/run_MnIn2Se4_vca_new_m14_rta-lbte_T300-400-500-700/result_MnIn2Se4_vca_m14.json | aa15cc1315b3d4eb4acf2493b106301d |
+| results/vca/run_MnIn2Se4_vca_new_m14_rta-lbte_T300-400-500-700/run.log | f1182e9b27dc0d6764cf096169b5c009 |
+| results/vca/run_MnIn2Se4_vca_new_m20_rta_T30-60-100-150-200-300-400-500-700/kappa_vca_rta_m20.hdf5 | 8ba0bd5097455650f9540f1f6066edf9 |
+| results/vca/run_MnIn2Se4_vca_new_m20_rta_T30-60-100-150-200-300-400-500-700/result_MnIn2Se4_vca_m20.json | 5ea3188298d1ecb62f52347808967b75 |
+| results/vca/run_MnIn2Se4_vca_new_m20_rta_T30-60-100-150-200-300-400-500-700/run.log | bdc306bd9e4252012a9f9f4a28a7e1ec |
+| results/vca/run_MnIn2Se4_vca_new_m20_rta_T300/result_MnIn2Se4_vca_m20.json | 59db737517d682bbe78fd03902e6af0b |
+| results/vca/run_MnIn2Se4_vca_new_m20_rta_T300/run.log | 973e6c08fc75e77f9fc3cc0d4b6adf10 |
+| results/vca/run_MnIn2Se4_vca_new_m20_x0.19_rta_T300/result_MnIn2Se4_vca_m20.json | bd6cbb639f7781a343992d34be734272 |
+| results/vca/run_MnIn2Se4_vca_new_m20_x0.19_rta_T300/run.log | 7a94f93b2d5904ac71139b31176030e2 |
+| results/vca/run_MnIn2Se4_vca_old_m20_rta_T300/result_MnIn2Se4_vca_m20.json | 6a8eff5eba7f33834d8f9060286803f8 |
+| results/vca/run_MnIn2Se4_vca_old_m20_rta_T300/run.log | 45d127e4a23a69efc1a0b385f984f81b |
+| results/vca/vca_summary.json | d0c4cde49315bfc8de14d2c8536b7a45 |
+| results/vca/vca_tables.md | a8e3dc188f953eabba32c4ec61310e66 |
+
 Cluster raw output: HanHai `~/work/fc3_rotfix_20261223/out/`; jzzn
 `~/work/fc3_rotfix_jzzn/out/`. Fetch with `scripts/pull_results.sh`.
 
@@ -615,6 +728,11 @@ Cluster raw output: HanHai `~/work/fc3_rotfix_20261223/out/`; jzzn
 - `scripts/spin_R.py` -- builds R_xx(T) from the bases.
 - `scripts/build_summary.py` -- builds the comparison tables and the merged
   `kappa_inplane_*.json`; `scripts/make_readme.py`, `scripts/make_md5.sh`.
+- `scripts/analyse_meshfix.py` -- ordered mesh correction: per-T in-plane RTA, kappa_zz
+  rest term (total minus the first Gamma-Z q-point), per-branch (phonon band) data from
+  the per-mode `kappa-m<N>.hdf5`; writes `results/ordered_mesh/`.
+- `scripts/analyse_vca.py` -- VCA table: 20^3 RTA, LBTE/RTA, SMM19/IBDB19 coherence,
+  total and kappa_zz rest; writes `results/vca/vca_summary.json` and `vca_tables.md`.
 - `jobs/*.sh` -- the Slurm submission scripts actually used (HanHai: `gate.sh`,
   `zz124.sh`, `zz215_one.sh`, `spin.sh`, `inplane.sh`, `inplane_256.sh`,
   `coh215.sh`, `coh215_t.sh`, `lbte10.sh`, `lbte10_t.sh`; jzzn:
@@ -622,6 +740,14 @@ Cluster raw output: HanHai `~/work/fc3_rotfix_20261223/out/`; jzzn
   copy) was launched directly on `mgt` with `run_inplane.py` (4.4.0, 32 threads).
   The 700 K fallback ingredients used `lbte10_t.sh` (10^3 LBTE/RTA, 64 threads)
   and `coh215_t.sh` (16^3 SMM19/IBDB19 coherence, 32 threads).
+- `jobs/ordered_mesh.sh` -- ordered mesh correction: 30^3 (MnIn2Se4) / 32^3 (Mn2In2Se5)
+  RTA, new FC3, isotopes on, T = 100-700 K, per-mode kappa written.
+- `jobs/submit_vca_gpu.sh` (HanHai `GPU-8A100`, CPU-only) and `jobs/submit_vca_a800.sh`
+  (A800 `a800`, CPU-only, `--mem=0`) -- wrappers used for the long VCA jobs when the
+  HanHai 256-node partitions were congested; both have phono3py 4.4.0. The main driver
+  `test/figures/kappa_vs_T/jobs_lbte_wigner/run_lbte_wigner.py` has `--fc3 old|new`
+  (default new, MD5 of FC3/FC2/structure in the JSON) and its `submit.sh` writes under
+  `test/fc3_rotfix/results/vca/`.
 - `kappa_zz_decompose.py` is used unmodified from `test/MnIn2Se4/`; the
   decomposition JSONs are produced by running it on the hdf5 files, e.g.
   `cd results && python3 ../../MnIn2Se4/kappa_zz_decompose.py zz/zz_124_old/m*/kappa-*.hdf5
@@ -701,3 +827,24 @@ Cluster raw output: HanHai `~/work/fc3_rotfix_20261223/out/`; jzzn
   fallback rows at old 400, 500, 700 K and new 100, 400, 500, 700 K (see the
   bullet above); the 300 K numbers with all kappa_zz / spin / gate numbers are
   complete.
+- **VCA with the rotfix FC3 (2026-12-25; §4 VCA tables, `results/vca/`)**: Mn/In antisite
+  virtual-crystal kappa recomputed with the new FC3. Gate (old FC3, 300 K, 20^3 RTA,
+  in-plane): 1.48754 (MnIn2Se4, x=0.44; ref 1.4879, -0.02 %) and 1.46109 (Mn2In2Se5,
+  x=0.19; ref 1.4611, -0.00 %), both within 1 %. New FC3, 300 K, 20^3 RTA: 1.7479
+  (MnIn2Se4; ref ~1.72, +1.6 %) and 1.6116 (Mn2In2Se5; ref ~1.58, +2.0 %), both within
+  10 %. LBTE/RTA comes from the VCA LBTE runs (MnIn2Se4 14^3, Mn2In2Se5 12^3; two T
+  batches 300-700 K and 30-200 K); coherence SMM19 is primary (MnIn2Se4: 3.24.0 jzzn,
+  because 4.4.0 SMM19 coherence is invalid for this material -- REPORT §7; the 4.4.0
+  SMM19 values are kept as `coherence_smm19_4p4_invalid`; Mn2In2Se5: 4.4.0 HanHai) and
+  4.4.0 IBDB19 is recorded too; total = 20^3 RTA x LBTE/RTA + coherence(SMM19);
+  kappa_zz rest on 20^3 by the kappa_zz_decompose.py definition (total minus the first
+  Gamma-Z q-point). The MnIn2Se4 20^3 RTA VCA 3.24.0 cross-check (jzzn) gives 1.74786,
+  identical to 4.4.0. Sensitivity (300 K, 20^3 RTA): MnIn2Se4 with x=0.19 -> 2.2583;
+  Mn2In2Se5 with x=0.44 -> 1.3465. VCA is a virtual-crystal approximation, not a real
+  solid solution; the caveats of the original VCA runs still apply.
+- VCA runs used phono3py 4.4.0 (HanHai CPU-256 / GPU-8A100 and A800 a800, 40-64 threads)
+  except the MnIn2Se4 14^3 SMM19 coherence and the 20^3 RTA cross-check (3.24.0, jzzn
+  cpu192). The FC3/FC2/structure MD5s are written into every result JSON. The four 20^3
+  RTA per-mode hdf5 files are ~10-12 MB each and committed; the per-mode hdf5 of the
+  ordered 30^3 / 32^3 runs are handled in the ordered-mesh section (MD5 in
+  `results/ordered_mesh/MD5SUMS.txt`).
