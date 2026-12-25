@@ -313,7 +313,42 @@ published 3.37 used (below). The 3.24.0 and 4.4.0 LBTE agree to <1e-5 (MnIn2Se4
 | Mn2In2Se5_old | rta | 500 | kappa_zz | hanhai | 0.920007 | 0.918177 | -0.1988% |
 | Mn2In2Se5_old | rta | 700 | kappa_zz | hanhai | 0.656082 | 0.654780 | -0.1985% |
 
+MnIn2Se4 at 30^3, Mn2In2Se5 at 32^3. kappa_zz rest = total minus the first
+Gamma-Z q-point (kappa_zz_decompose.py definition). 300 K expected in-plane:
+4.517 (MnIn2Se4) and 3.369 (Mn2In2Se5), tolerance 0.5 %.
+Rows marked (f) are the agreed fallback if a 32^3 run did not finish:
+T >= 200 K = 16^3 RTA(T) x 1.0426 (the 32^3/16^3 ratio at 300 K); 100 and 150 K
+are left blank; kappa_zz rest is left blank for fallback rows (no 32^3 per-mode data).
 
+### MnIn2Se4, mesh 30^3
+
+| T (K) | in-plane RTA | kappa_zz total | first Gamma-Z | kappa_zz rest | rest/total |
+|---:|---:|---:|---:|---:|---:|
+| 100 | 14.7734 | 3.5781 | 0.5695 | 3.0085 | 84.1% |
+| 150 | 9.3315 | 2.3241 | 0.3738 | 1.9503 | 83.9% |
+| 200 | 6.8626 | 1.7281 | 0.2787 | 1.4494 | 83.9% |
+| 300 | 4.5170 | 1.1460 | 0.1850 | 0.9610 | 83.9% |
+| 400 | 3.3760 | 0.8583 | 0.1385 | 0.7198 | 83.9% |
+| 500 | 2.6978 | 0.6864 | 0.1107 | 0.5757 | 83.9% |
+| 700 | 1.9264 | 0.4903 | 0.0790 | 0.4112 | 83.9% |
+
+300 K in-plane 4.5170 vs expected 4.517 (-0.000 %, PASS); per-branch data: `meshfix_modes_MnIn2Se4_m30.csv`; hdf5 MD5 `97c40ba2d09869c22f5f4b15f5d4df78` (26.1 MB, committed).
+Inputs: FC3 `test/fc3_rotfix/mninse_fc3_rotfix/fc3_MnIn2Se4_rotfix.hdf5` MD5 `6c2fefeb427d1ab8a8b6fbdf26aafd8f`; FC2 `test/MnIn2Se4/fc2_442_phonon/fc2.hdf5` MD5 `9a2b3d55deb306b1313900204cdb613f`; structure `test/MnIn2Se4/fit/POSCAR` MD5 `52c7cc7d359db1855212c23701f6fee9`.
+
+### Mn2In2Se5, mesh 32^3
+
+| T (K) | in-plane RTA | kappa_zz total | first Gamma-Z | kappa_zz rest | rest/total |
+|---:|---:|---:|---:|---:|---:|
+| 100 | 11.3529 | 5.8608 | 1.3863 | 4.4745 | 76.3% |
+| 150 | 7.0365 | 3.6411 | 0.8713 | 2.7699 | 76.1% |
+| 200 | 5.1426 | 2.6593 | 0.6385 | 2.0208 | 76.0% |
+| 300 | 3.3691 | 1.7388 | 0.4183 | 1.3205 | 75.9% |
+| 400 | 2.5134 | 1.2954 | 0.3117 | 0.9836 | 75.9% |
+| 500 | 2.0065 | 1.0331 | 0.2487 | 0.7845 | 75.9% |
+| 700 | 1.4313 | 0.7361 | 0.1772 | 0.5589 | 75.9% |
+
+300 K in-plane 3.3691 vs expected 3.369 (+0.003 %, PASS); per-branch data: `meshfix_modes_Mn2In2Se5_m32.csv`; hdf5 MD5 `20486a376c1b9190c954c77264b51139` (38.4 MB, committed).
+Inputs: FC3 `test/fc3_rotfix/mninse_fc3_rotfix/fc3_Mn2In2Se5_rotfix.hdf5` MD5 `449055fd3ea8f99ddc5b0bc7f4be444a`; FC2 `Mn2In2Se5/fc/fc2.hdf5` MD5 `b611f13939c205627a1ba7ed45559150`; structure `Mn2In2Se5/POSCAR_relaxed` MD5 `6cb9be6fa196e36bf7c3f5ace8ce5c2a`.
 
 ### Old-FC3 reproduction (300 K, 20^3 RTA, in-plane VCA)
 
@@ -668,6 +703,13 @@ Repository: `test/fc3_rotfix/`
 
 | file | MD5 |
 |---|---|
+| results/ordered_mesh/meshfix_modes_Mn2In2Se5_m32.csv | 772356dea8cce2c99e16910eddc5ffd4 |
+| results/ordered_mesh/meshfix_modes_MnIn2Se4_m30.csv | 022708ecca463d5d938c1f3e28e00c69 |
+| results/ordered_mesh/meshfix_summary.json | af16d9496f7610a7ee934c730dcb25d9 |
+| results/ordered_mesh/ordered_mesh_table.md | 52bdb44f487b41b252a8cb198791fa5c |
+| results/ordered_mesh/run_Mn2In2Se5_new_m32/kappa-m323232.hdf5 | 20486a376c1b9190c954c77264b51139 |
+| results/ordered_mesh/run_Mn2In2Se5_new_m32/result.json | fb4e41f1f429473161d640a0ca2221e8 |
+| results/ordered_mesh/run_Mn2In2Se5_new_m32/run.log | f84d18e590efbf92873b3ed0cf1e170d |
 | results/ordered_mesh/run_MnIn2Se4_new_m30/kappa-m303030.hdf5 | 97c40ba2d09869c22f5f4b15f5d4df78 |
 | results/ordered_mesh/run_MnIn2Se4_new_m30/result.json | c4694748e0dab9d19faaf7d681c02929 |
 | results/ordered_mesh/run_MnIn2Se4_new_m30/run.log | c6863f0743efba6dff1ba6a120add425 |
@@ -848,3 +890,19 @@ Cluster raw output: HanHai `~/work/fc3_rotfix_20261223/out/`; jzzn
   RTA per-mode hdf5 files are ~10-12 MB each and committed; the per-mode hdf5 of the
   ordered 30^3 / 32^3 runs are handled in the ordered-mesh section (MD5 in
   `results/ordered_mesh/MD5SUMS.txt`).
+- **Ordered mesh correction (2026-12-25; §4 ordered-mesh tables, `results/ordered_mesh/`)**: new
+  rotfix FC3, RTA, isotopes on, T = 100 150 200 300 400 500 700 K, MnIn2Se4 at 30^3 (HanHai
+  GPU-8A100 job 1097420, 40 threads, 2.7 h) and Mn2In2Se5 at 32^3 (A800 a800 job 1097421,
+  40 threads, `--mem=0`, 10.4 h). A GPU split of the 32^3 run was started as insurance:
+  678128 (100-300 K) finished and matched the A800 numbers (300 K 3.3691 in both), 678129
+  (400-700 K) was cancelled once the A800 run had finished and passed; the A800 job was
+  not cancelled. 300 K in-plane: 4.5170 (MnIn2Se4, -0.000 % vs 4.517) and 3.3691
+  (Mn2In2Se5, +0.003 % vs 3.369), both PASS within 0.5 %. kappa_zz rest = total minus the
+  first Gamma-Z q-point: 0.9610 at 300 K for MnIn2Se4 (30^3; rest/total 83.9 %) and 1.3205
+  for Mn2In2Se5 (32^3; the 24-32^3 plateau mean is 1.315); rest/total is almost constant in
+  T (83.9 % for MnIn2Se4, 75.9-76.3 % for Mn2In2Se5). Totals carry the Gamma-Z quadrature
+  artifact and are not quoted. Per-branch data (mode_kappa summed over q per band) is in
+  `meshfix_modes_*.csv`; the per-mode hdf5 files are committed (26.1 MB and 38.4 MB, each
+  below 50 MB). The agreed fallback (T >= 200 K = 16^3 RTA x 1.0426, 100/150 K blank) is
+  implemented in `analyse_meshfix.py` (rows would be marked `(f)`) but was not needed: all
+  seven T are computed.

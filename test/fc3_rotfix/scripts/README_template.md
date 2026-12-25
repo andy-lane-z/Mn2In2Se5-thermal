@@ -273,3 +273,19 @@ Cluster raw output: HanHai `~/work/fc3_rotfix_20261223/out/`; jzzn
   RTA per-mode hdf5 files are ~10-12 MB each and committed; the per-mode hdf5 of the
   ordered 30^3 / 32^3 runs are handled in the ordered-mesh section (MD5 in
   `results/ordered_mesh/MD5SUMS.txt`).
+- **Ordered mesh correction (2026-12-25; §4 ordered-mesh tables, `results/ordered_mesh/`)**: new
+  rotfix FC3, RTA, isotopes on, T = 100 150 200 300 400 500 700 K, MnIn2Se4 at 30^3 (HanHai
+  GPU-8A100 job 1097420, 40 threads, 2.7 h) and Mn2In2Se5 at 32^3 (A800 a800 job 1097421,
+  40 threads, `--mem=0`, 10.4 h). A GPU split of the 32^3 run was started as insurance:
+  678128 (100-300 K) finished and matched the A800 numbers (300 K 3.3691 in both), 678129
+  (400-700 K) was cancelled once the A800 run had finished and passed; the A800 job was
+  not cancelled. 300 K in-plane: 4.5170 (MnIn2Se4, -0.000 % vs 4.517) and 3.3691
+  (Mn2In2Se5, +0.003 % vs 3.369), both PASS within 0.5 %. kappa_zz rest = total minus the
+  first Gamma-Z q-point: 0.9610 at 300 K for MnIn2Se4 (30^3; rest/total 83.9 %) and 1.3205
+  for Mn2In2Se5 (32^3; the 24-32^3 plateau mean is 1.315); rest/total is almost constant in
+  T (83.9 % for MnIn2Se4, 75.9-76.3 % for Mn2In2Se5). Totals carry the Gamma-Z quadrature
+  artifact and are not quoted. Per-branch data (mode_kappa summed over q per band) is in
+  `meshfix_modes_*.csv`; the per-mode hdf5 files are committed (26.1 MB and 38.4 MB, each
+  below 50 MB). The agreed fallback (T >= 200 K = 16^3 RTA x 1.0426, 100/150 K blank) is
+  implemented in `analyse_meshfix.py` (rows would be marked `(f)`) but was not needed: all
+  seven T are computed.

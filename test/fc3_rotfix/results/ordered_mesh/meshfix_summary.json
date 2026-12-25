@@ -1,0 +1,392 @@
+{
+ "materials": {
+  "MnIn2Se4": {
+   "material": "MnIn2Se4",
+   "fc3_set": "new (rotfix)",
+   "method": "RTA, isotopes on",
+   "mesh": 30,
+   "fc3": "test/fc3_rotfix/mninse_fc3_rotfix/fc3_MnIn2Se4_rotfix.hdf5",
+   "fc3_md5": "6c2fefeb427d1ab8a8b6fbdf26aafd8f",
+   "fc2": "test/MnIn2Se4/fc2_442_phonon/fc2.hdf5",
+   "fc2_md5": "9a2b3d55deb306b1313900204cdb613f",
+   "structure": "test/MnIn2Se4/fit/POSCAR",
+   "structure_md5": "52c7cc7d359db1855212c23701f6fee9",
+   "run_fc3_recorded_by_run": "/fs0/home/wangcch/work/vca_rotfix_20261225/repo/test/fc3_rotfix/mninse_fc3_rotfix/fc3_MnIn2Se4_rotfix.hdf5",
+   "run_fc2_recorded_by_run": "/fs0/home/wangcch/work/vca_rotfix_20261225/repo/test/MnIn2Se4/fc2_442_phonon/fc2.hdf5",
+   "T_K": [
+    100.0,
+    150.0,
+    200.0,
+    300.0,
+    400.0,
+    500.0,
+    700.0
+   ],
+   "hdf5": [
+    {
+     "path": "test/fc3_rotfix/results/ordered_mesh/run_MnIn2Se4_new_m30/kappa-m303030.hdf5",
+     "size_bytes": 26073957,
+     "md5": "97c40ba2d09869c22f5f4b15f5d4df78",
+     "committed": true,
+     "T_K": [
+      100.0,
+      150.0,
+      200.0,
+      300.0,
+      400.0,
+      500.0,
+      700.0
+     ]
+    }
+   ],
+   "first_gamma_z_qpoint_reduced": [
+    0.033333,
+    0.033333,
+    0.033333
+   ],
+   "by_T": [
+    {
+     "T_K": 100.0,
+     "fallback": false,
+     "inplane_rta": 14.77342,
+     "kappa_zz_total": 3.578084,
+     "kappa_zz_first_gamma_z_point": 0.569535,
+     "kappa_zz_rest": 3.008549,
+     "first_over_total": 0.1592,
+     "kappa_xy_stored": [
+      14.77342,
+      14.77342,
+      3.578084
+     ],
+     "first_qpoint_reduced": [
+      0.033333,
+      0.033333,
+      0.033333
+     ],
+     "first_q_cart_invA": 0.002523
+    },
+    {
+     "T_K": 150.0,
+     "fallback": false,
+     "inplane_rta": 9.331519,
+     "kappa_zz_total": 2.324095,
+     "kappa_zz_first_gamma_z_point": 0.373768,
+     "kappa_zz_rest": 1.950327,
+     "first_over_total": 0.1608,
+     "kappa_xy_stored": [
+      9.331519,
+      9.331519,
+      2.324095
+     ],
+     "first_qpoint_reduced": [
+      0.033333,
+      0.033333,
+      0.033333
+     ],
+     "first_q_cart_invA": 0.002523
+    },
+    {
+     "T_K": 200.0,
+     "fallback": false,
+     "inplane_rta": 6.862649,
+     "kappa_zz_total": 1.728082,
+     "kappa_zz_first_gamma_z_point": 0.278673,
+     "kappa_zz_rest": 1.449409,
+     "first_over_total": 0.1613,
+     "kappa_xy_stored": [
+      6.862649,
+      6.862649,
+      1.728082
+     ],
+     "first_qpoint_reduced": [
+      0.033333,
+      0.033333,
+      0.033333
+     ],
+     "first_q_cart_invA": 0.002523
+    },
+    {
+     "T_K": 300.0,
+     "fallback": false,
+     "inplane_rta": 4.51698,
+     "kappa_zz_total": 1.145988,
+     "kappa_zz_first_gamma_z_point": 0.184969,
+     "kappa_zz_rest": 0.961019,
+     "first_over_total": 0.1614,
+     "kappa_xy_stored": [
+      4.51698,
+      4.51698,
+      1.145988
+     ],
+     "first_qpoint_reduced": [
+      0.033333,
+      0.033333,
+      0.033333
+     ],
+     "first_q_cart_invA": 0.002523
+    },
+    {
+     "T_K": 400.0,
+     "fallback": false,
+     "inplane_rta": 3.375963,
+     "kappa_zz_total": 0.858336,
+     "kappa_zz_first_gamma_z_point": 0.138509,
+     "kappa_zz_rest": 0.719827,
+     "first_over_total": 0.1614,
+     "kappa_xy_stored": [
+      3.375963,
+      3.375963,
+      0.858336
+     ],
+     "first_qpoint_reduced": [
+      0.033333,
+      0.033333,
+      0.033333
+     ],
+     "first_q_cart_invA": 0.002523
+    },
+    {
+     "T_K": 500.0,
+     "fallback": false,
+     "inplane_rta": 2.697813,
+     "kappa_zz_total": 0.6864,
+     "kappa_zz_first_gamma_z_point": 0.110726,
+     "kappa_zz_rest": 0.575674,
+     "first_over_total": 0.1613,
+     "kappa_xy_stored": [
+      2.697813,
+      2.697813,
+      0.6864
+     ],
+     "first_qpoint_reduced": [
+      0.033333,
+      0.033333,
+      0.033333
+     ],
+     "first_q_cart_invA": 0.002523
+    },
+    {
+     "T_K": 700.0,
+     "fallback": false,
+     "inplane_rta": 1.926407,
+     "kappa_zz_total": 0.490252,
+     "kappa_zz_first_gamma_z_point": 0.07904,
+     "kappa_zz_rest": 0.411213,
+     "first_over_total": 0.1612,
+     "kappa_xy_stored": [
+      1.926407,
+      1.926407,
+      0.490252
+     ],
+     "first_qpoint_reduced": [
+      0.033333,
+      0.033333,
+      0.033333
+     ],
+     "first_q_cart_invA": 0.002523
+    }
+   ],
+   "expected_300K_inplane": 4.517,
+   "note": "kappa_zz rest = total - first Gamma-Z q-point (same definition as test/MnIn2Se4/kappa_zz_decompose.py); per-branch values = mode_kappa summed over q for each band, already weighted/n_bz.",
+   "dev_300K_pct": -0.0,
+   "pass_300K_0p5pct": true,
+   "300K_is_fallback": false,
+   "modes_csv": "test/fc3_rotfix/results/ordered_mesh/meshfix_modes_MnIn2Se4_m30.csv",
+   "modes_csv_md5": "022708ecca463d5d938c1f3e28e00c69"
+  },
+  "Mn2In2Se5": {
+   "material": "Mn2In2Se5",
+   "fc3_set": "new (rotfix)",
+   "method": "RTA, isotopes on",
+   "mesh": 32,
+   "fc3": "test/fc3_rotfix/mninse_fc3_rotfix/fc3_Mn2In2Se5_rotfix.hdf5",
+   "fc3_md5": "449055fd3ea8f99ddc5b0bc7f4be444a",
+   "fc2": "Mn2In2Se5/fc/fc2.hdf5",
+   "fc2_md5": "b611f13939c205627a1ba7ed45559150",
+   "structure": "Mn2In2Se5/POSCAR_relaxed",
+   "structure_md5": "6cb9be6fa196e36bf7c3f5ace8ce5c2a",
+   "run_fc3_recorded_by_run": "/fs0/home/wangcch/work/vca_rotfix_20261225/repo/test/fc3_rotfix/mninse_fc3_rotfix/fc3_Mn2In2Se5_rotfix.hdf5",
+   "run_fc2_recorded_by_run": "/fs0/home/wangcch/work/vca_rotfix_20261225/repo/Mn2In2Se5/fc/fc2.hdf5",
+   "T_K": [
+    100.0,
+    150.0,
+    200.0,
+    300.0,
+    400.0,
+    500.0,
+    700.0
+   ],
+   "hdf5": [
+    {
+     "path": "test/fc3_rotfix/results/ordered_mesh/run_Mn2In2Se5_new_m32/kappa-m323232.hdf5",
+     "size_bytes": 38397085,
+     "md5": "20486a376c1b9190c954c77264b51139",
+     "committed": true,
+     "T_K": [
+      100.0,
+      150.0,
+      200.0,
+      300.0,
+      400.0,
+      500.0,
+      700.0
+     ]
+    }
+   ],
+   "first_gamma_z_qpoint_reduced": [
+    0.0,
+    0.0,
+    0.03125
+   ],
+   "by_T": [
+    {
+     "T_K": 100.0,
+     "fallback": false,
+     "inplane_rta": 11.352856,
+     "kappa_zz_total": 5.860813,
+     "kappa_zz_first_gamma_z_point": 1.38629,
+     "kappa_zz_rest": 4.474524,
+     "first_over_total": 0.2365,
+     "kappa_xy_stored": [
+      11.352856,
+      11.352856,
+      5.860813
+     ],
+     "first_qpoint_reduced": [
+      0.0,
+      0.0,
+      0.03125
+     ],
+     "first_q_cart_invA": 0.001924
+    },
+    {
+     "T_K": 150.0,
+     "fallback": false,
+     "inplane_rta": 7.036501,
+     "kappa_zz_total": 3.641146,
+     "kappa_zz_first_gamma_z_point": 0.871294,
+     "kappa_zz_rest": 2.769851,
+     "first_over_total": 0.2393,
+     "kappa_xy_stored": [
+      7.036501,
+      7.036501,
+      3.641146
+     ],
+     "first_qpoint_reduced": [
+      0.0,
+      0.0,
+      0.03125
+     ],
+     "first_q_cart_invA": 0.001924
+    },
+    {
+     "T_K": 200.0,
+     "fallback": false,
+     "inplane_rta": 5.142574,
+     "kappa_zz_total": 2.659273,
+     "kappa_zz_first_gamma_z_point": 0.638507,
+     "kappa_zz_rest": 2.020767,
+     "first_over_total": 0.2401,
+     "kappa_xy_stored": [
+      5.142574,
+      5.142574,
+      2.659273
+     ],
+     "first_qpoint_reduced": [
+      0.0,
+      0.0,
+      0.03125
+     ],
+     "first_q_cart_invA": 0.001924
+    },
+    {
+     "T_K": 300.0,
+     "fallback": false,
+     "inplane_rta": 3.369109,
+     "kappa_zz_total": 1.738837,
+     "kappa_zz_first_gamma_z_point": 0.418294,
+     "kappa_zz_rest": 1.320543,
+     "first_over_total": 0.2406,
+     "kappa_xy_stored": [
+      3.369109,
+      3.369109,
+      1.738837
+     ],
+     "first_qpoint_reduced": [
+      0.0,
+      0.0,
+      0.03125
+     ],
+     "first_q_cart_invA": 0.001924
+    },
+    {
+     "T_K": 400.0,
+     "fallback": false,
+     "inplane_rta": 2.513364,
+     "kappa_zz_total": 1.29537,
+     "kappa_zz_first_gamma_z_point": 0.311746,
+     "kappa_zz_rest": 0.983624,
+     "first_over_total": 0.2407,
+     "kappa_xy_stored": [
+      2.513364,
+      2.513364,
+      1.29537
+     ],
+     "first_qpoint_reduced": [
+      0.0,
+      0.0,
+      0.03125
+     ],
+     "first_q_cart_invA": 0.001924
+    },
+    {
+     "T_K": 500.0,
+     "fallback": false,
+     "inplane_rta": 2.006487,
+     "kappa_zz_total": 1.033134,
+     "kappa_zz_first_gamma_z_point": 0.24866,
+     "kappa_zz_rest": 0.784474,
+     "first_over_total": 0.2407,
+     "kappa_xy_stored": [
+      2.006487,
+      2.006487,
+      1.033134
+     ],
+     "first_qpoint_reduced": [
+      0.0,
+      0.0,
+      0.03125
+     ],
+     "first_q_cart_invA": 0.001924
+    },
+    {
+     "T_K": 700.0,
+     "fallback": false,
+     "inplane_rta": 1.431262,
+     "kappa_zz_total": 0.73606,
+     "kappa_zz_first_gamma_z_point": 0.177154,
+     "kappa_zz_rest": 0.558907,
+     "first_over_total": 0.2407,
+     "kappa_xy_stored": [
+      1.431262,
+      1.431262,
+      0.73606
+     ],
+     "first_qpoint_reduced": [
+      0.0,
+      0.0,
+      0.03125
+     ],
+     "first_q_cart_invA": 0.001924
+    }
+   ],
+   "expected_300K_inplane": 3.369,
+   "note": "kappa_zz rest = total - first Gamma-Z q-point (same definition as test/MnIn2Se4/kappa_zz_decompose.py); per-branch values = mode_kappa summed over q for each band, already weighted/n_bz.",
+   "dev_300K_pct": 0.003,
+   "pass_300K_0p5pct": true,
+   "300K_is_fallback": false,
+   "modes_csv": "test/fc3_rotfix/results/ordered_mesh/meshfix_modes_Mn2In2Se5_m32.csv",
+   "modes_csv_md5": "772356dea8cce2c99e16910eddc5ffd4"
+  }
+ }
+}

@@ -41,8 +41,13 @@ CFG = {
                   "pmat": [1, 0, 0, 0, 1, 0, 0, 0, 1],
                   "fc2": "Mn2In2Se5/fc/fc2.hdf5",
                   "fc3": "test/fc3_rotfix/mninse_fc3_rotfix/fc3_Mn2In2Se5_rotfix.hdf5",
-                  "structure": "Mn2In2Se5/POSCAR_relaxed"},
+                  "structure": "Mn2In2Se5/POSCAR_relaxed",
+                  # agreed fallback if the 32^3 runs do not finish: T >= 200 K =
+                  # 16^3 RTA(T) x (32^3/16^3 at 300 K = 1.0426); 100 and 150 K blank
+                  "fallback": {"ratio": 1.0426,
+                               "rta16": "test/fc3_rotfix/results/kappa_inplane_Mn2In2Se5_new.json"}},
 }
+EXPECTED_T = [100.0, 150.0, 200.0, 300.0, 400.0, 500.0, 700.0]
 
 
 def md5(path):
@@ -114,7 +119,7 @@ def analyse(material):
             tot_zz = float(kzz.sum())
             first_zz = float(kzz[first].sum())
             rows_by_t[float(t)] = {
-                "T_K": float(t), "inplane_rta": round(tot_ip, 6),
+                "T_K": float(t), "fallback": False, "inplane_rta": round(tot_ip, 6),
                 "kappa_zz_total": round(tot_zz, 6),
                 "kappa_zz_first_gamma_z_point": round(first_zz, 6),
                 "kappa_zz_rest": round(tot_zz - first_zz, 6),
@@ -131,6 +136,30 @@ def analyse(material):
                     "mean_freq_THz": round(float(fmean[b]), 4),
                     "inplane": round(float(b_ip[b]), 6),
                     "kappa_zz": round(float(b_zz[b]), 6)}
+    # fill temperatures that the runs did not deliver (timeout) with the agreed fallback
+    if "fallback" in cfg:
+        fb = cfg["fallback"]
+        r16 = {}
+        if fb.get("rta16"):
+            j16 = json.load(open(os.path.join(ROOT, fb["rta16"])))
+            r16 = dict(zip(j16["T_K"], j16["RTA"]["inplane"]))
+        for t in EXPECTED_T:
+            if t in rows_by_t:
+                continue
+            if t >= 200.0 and t in r16:
+                rows_by_t[t] = {
+                    "T_K": t, "fallback": True, "fallback_rule": "16^3 RTA(T) x 1.0426 (32^3/16^3 at 300 K)",
+                    "inplane_rta": round(r16[t] * fb["ratio"], 6),
+                    "kappa_zz_total": None, "kappa_zz_first_gamma_z_point": None,
+                    "kappa_zz_rest": None, "first_over_total": None,
+                    "note": "fallback (32^3 run did not finish): in-plane from 16^3 RTA x 1.0426; "
+                            "32^3 per-mode data (and hence kappa_zz rest) not available"}
+            else:
+                rows_by_t[t] = {
+                    "T_K": t, "fallback": True, "fallback_rule": "left blank (T < 200 K, no fallback)",
+                    "inplane_rta": None, "kappa_zz_total": None,
+                    "kappa_zz_first_gamma_z_point": None, "kappa_zz_rest": None,
+                    "first_over_total": None, "note": "left blank: 32^3 run did not finish"}
     if not rows_by_t:
         raise SystemExit(f"{material}: no ordered-mesh runs found under {OUT}")
     T = sorted(rows_by_t)
@@ -157,6 +186,7 @@ def analyse(material):
     i300 = int(np.argmin(np.abs(np.array(T) - 300.0)))
     out["dev_300K_pct"] = round(100 * (rows[i300]["inplane_rta"] / cfg["expect300"] - 1), 3)
     out["pass_300K_0p5pct"] = abs(out["dev_300K_pct"]) <= 0.5
+    out["300K_is_fallback"] = bool(rows[i300].get("fallback"))
     csv = os.path.join(OUT, f"meshfix_modes_{material}_m{mesh}.csv")
     with open(csv, "w") as f:
         f.write("T_K,band,mean_freq_THz,inplane,kappa_zz\n")
@@ -185,24 +215,37 @@ def main():
     lines = ["# Ordered mesh correction (new rotfix FC3, RTA, isotopes on)", "",
              "MnIn2Se4 at 30^3, Mn2In2Se5 at 32^3. kappa_zz rest = total minus the first",
              "Gamma-Z q-point (kappa_zz_decompose.py definition). 300 K expected in-plane:",
-             "4.517 (MnIn2Se4) and 3.369 (Mn2In2Se5), tolerance 0.5 %.", ""]
+             "4.517 (MnIn2Se4) and 3.369 (Mn2In2Se5), tolerance 0.5 %.",
+             "Rows marked (f) are the agreed fallback if a 32^3 run did not finish:",
+             "T >= 200 K = 16^3 RTA(T) x 1.0426 (the 32^3/16^3 ratio at 300 K); 100 and 150 K",
+             "are left blank; kappa_zz rest is left blank for fallback rows (no 32^3 per-mode data).", ""]
     for mat in CFG:
         o = summary["materials"][mat]
         lines += [f"## {mat}, mesh {CFG[mat]['mesh']}^3", "",
                   "| T (K) | in-plane RTA | kappa_zz total | first Gamma-Z | kappa_zz rest | rest/total |",
                   "|---:|---:|---:|---:|---:|---:|"]
+        def f(v, n=4):
+            return "" if v is None else ("%.*f" % (n, v))
         for r in o["by_T"]:
-            lines.append("| %.0f | %.4f | %.4f | %.4f | %.4f | %.1f%% |" % (
-                r["T_K"], r["inplane_rta"], r["kappa_zz_total"],
-                r["kappa_zz_first_gamma_z_point"], r["kappa_zz_rest"],
-                100 * r["kappa_zz_rest"] / r["kappa_zz_total"]))
+            mark = " (f)" if r.get("fallback") else ""
+            rt = "" if r["kappa_zz_rest"] is None else "%.1f%%" % (
+                100 * r["kappa_zz_rest"] / r["kappa_zz_total"])
+            lines.append("| %.0f%s | %s | %s | %s | %s | %s |" % (
+                r["T_K"], mark, f(r["inplane_rta"]), f(r["kappa_zz_total"]),
+                f(r["kappa_zz_first_gamma_z_point"]), f(r["kappa_zz_rest"]), rt))
         r300 = [r for r in o["by_T"] if abs(r["T_K"] - 300) < 1e-6][0]
         h5txt = "; ".join(f"hdf5 MD5 `{h['md5']}` ({h['size_bytes']/1e6:.1f} MB, "
-                          f"{'committed' if h['committed'] else 'not committed'})" for h in o["hdf5"])
+                          f"{'committed' if h['committed'] else 'not committed'})" for h in o["hdf5"]) or "no per-mode hdf5"
+        fbrows = [r for r in o["by_T"] if r.get("fallback")]
+        extra = ""
+        if fbrows:
+            extra = (" Fallback rows (f): " + "; ".join(
+                f"{int(r['T_K'])} K {r['fallback_rule']}" for r in fbrows) + ".")
         lines += ["", f"300 K in-plane {r300['inplane_rta']:.4f} vs expected "
                       f"{o['expected_300K_inplane']} ({o['dev_300K_pct']:+.3f} %, "
-                      f"{'PASS' if o['pass_300K_0p5pct'] else 'FAIL'}); per-branch data: "
-                      f"`{os.path.basename(o['modes_csv'])}`; {h5txt}.",
+                      f"{'PASS' if o['pass_300K_0p5pct'] else 'FAIL'}"
+                      f"{'; fallback value, by construction' if o.get('300K_is_fallback') else ''}); "
+                      f"per-branch data: `{os.path.basename(o['modes_csv'])}`; {h5txt}.{extra}",
                   f"Inputs: FC3 `{o['fc3']}` MD5 `{o['fc3_md5']}`; FC2 `{o['fc2']}` MD5 "
                   f"`{o['fc2_md5']}`; structure `{o['structure']}` MD5 `{o['structure_md5']}`.", ""]
     open(os.path.join(OUT, "ordered_mesh_table.md"), "w").write("\n".join(lines) + "\n")
@@ -215,6 +258,7 @@ def main():
         for h in o["hdf5"]:
             md5lines.append(f"{h['md5']}  {os.path.basename(h['path'])}" +
                             ("" if h["committed"] else f"  # not committed (>50 MB, {h['size_bytes']/1e6:.1f} MB), kept at {os.path.dirname(h['path'])}"))
+    md5lines = list(dict.fromkeys(md5lines))
     open(os.path.join(OUT, "MD5SUMS.txt"), "w").write("\n".join(md5lines) + "\n")
 
 
