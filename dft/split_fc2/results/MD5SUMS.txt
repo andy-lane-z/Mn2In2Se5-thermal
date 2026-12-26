@@ -5,3 +5,10 @@ b2ea8b5bbc8bba2e5b9aad141be2d339  fc2_diff_l0.5.hdf5
 b8dd589d207749d03f2c714818975149  ref_checks.json
 2d532624088859e363581513538a0847  analyse_split_fc2.log
 6e8387d9e0c6cd7d3024d5972061360e  kappa_split_fc2.json
+fd902e5a2607a58b2c4deee14016448e  POSCAR_l0.0
+d073d8178c61551aa9464a80cc5e557c  fc2_l0.0.hdf5
+5ecc2e361af73d99b0847067ff67fe5b  fc2_diff_l0.0.hdf5
+552a4827bdfda57ddeeb8e6b1771c8a4  results_split_fc2_l0.0.json
+d8e3ceaea631c590a544b6f31a415dd9  ref_checks_l0.0.json
+76ee2df2f4682160d4d175de28880d08  analyse_split_fc2_l0.0.log
+eaf32cd0d7136099f30c52f110ae97b0  kappa_split_fc2_l0.0.json

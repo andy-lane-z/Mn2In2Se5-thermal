@@ -1,0 +1,13 @@
+[
+ {
+  "set": "l0.0",
+  "energy_eV": -726.992584,
+  "n_elec_steps": 26,
+  "total_magnetization": 159.7691127,
+  "min_mn_moment": 4.572,
+  "layer0_Fz_mean": -0.835845,
+  "layer1_Fz_mean": 0.835845,
+  "layer0_Fz_spread": 0.0,
+  "problems": []
+ }
+]

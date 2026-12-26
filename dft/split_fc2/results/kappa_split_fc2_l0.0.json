@@ -1,0 +1,131 @@
+{
+ "note": "split_fc2 l0.0 kappa check, mesh 16x16x4, FC3 = rotfix only (MD5 449055fd3ea8f99ddc5b0bc7f4be444a); kappa_zz numbers only; R_diff uses 3.2821 = new-FC3 prod 300 K kappa_xx from the l0.5 run",
+ "T": [
+  100.0,
+  200.0,
+  300.0,
+  400.0,
+  500.0,
+  600.0
+ ],
+ "T_K_decision": 300.0,
+ "fc3": "new",
+ "sets": {
+  "FM_ctl": {
+   "kappa_xx": [
+    11.187,
+    4.993,
+    3.2554,
+    2.4224,
+    1.9308,
+    1.6058
+   ],
+   "kappa_zz": [
+    4.5595,
+    2.0162,
+    1.3114,
+    0.9749,
+    0.7768,
+    0.6459
+   ]
+  },
+  "fit_l0.0": {
+   "kappa_xx": [
+    17.269,
+    7.5123,
+    4.8711,
+    3.6175,
+    2.8808,
+    2.3947
+   ],
+   "kappa_zz": [
+    5.7607,
+    2.5014,
+    1.6207,
+    1.2032,
+    0.958,
+    0.7963
+   ]
+  },
+  "diff_l0.0": {
+   "kappa_xx": [
+    17.1555,
+    7.4817,
+    4.8536,
+    3.6052,
+    2.8712,
+    2.3868
+   ],
+   "kappa_zz": [
+    4.5566,
+    1.9958,
+    1.2954,
+    0.9623,
+    0.7664,
+    0.6371
+   ]
+  }
+ },
+ "checks": {
+  "FM_ctl_kappa_xx_300K": {
+   "value": 3.255350380883315,
+   "expected": 3.255,
+   "rel_dev": 0.00010764389656370277,
+   "ok": true
+  }
+ },
+ "ratios": {
+  "300K": {
+   "R_direct": 1.4963482407316808,
+   "R_diff": 1.4788243373040901,
+   "rel_gap": 0.011711113062171876,
+   "FM_ctl_over_prod": 0.9918498464042276,
+   "fit_over_prod": 1.4841527727369537,
+   "diff_over_prod": 1.4788243373040901,
+   "gap_ok_5pct": true
+  },
+  "R_direct_by_T": {
+   "100": {
+    "R_direct": 1.543672529281653
+   },
+   "200": {
+    "R_direct": 1.504561355718247
+   },
+   "300": {
+    "R_direct": 1.4963482407316808
+   },
+   "400": {
+    "R_direct": 1.4933899619878683
+   },
+   "500": {
+    "R_direct": 1.4920053799519393
+   },
+   "600": {
+    "R_direct": 1.491249125757899
+   }
+  }
+ },
+ "l0.5_references": {
+  "FM_ctl_new_4piGamma_300K": 0.1018,
+  "fit_l0.5_new_4piGamma_300K": 0.0696,
+  "prod_new_kappa_xx_300K": 3.2821
+ },
+ "scattering_rate_1_2THz_300K": {
+  "FM_ctl_new": {
+   "mean_4piGamma_THz": 0.10175918022247746,
+   "kappa_xx_weighted_mean_freq_THz": 1.462615220799375,
+   "n_modes": 596
+  },
+  "fit_l0.0_new": {
+   "mean_4piGamma_THz": 0.06945442628847619,
+   "kappa_xx_weighted_mean_freq_THz": 1.4931671644561337,
+   "n_modes": 520
+  },
+  "diff_l0.0_new": {
+   "mean_4piGamma_THz": 0.07004761108567578,
+   "kappa_xx_weighted_mean_freq_THz": 1.495548616087926,
+   "n_modes": 516
+  }
+ },
+ "problems": []
+}

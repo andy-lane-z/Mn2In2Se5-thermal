@@ -1,0 +1,95 @@
+{
+ "sets": {
+  "l0.0": {
+   "energy_ref_eV": -726.992584,
+   "n_elec_steps": 26,
+   "total_magnetization": 159.7691127,
+   "min_mn_moment": 4.572,
+   "fit_residual": 0.018447489729909894,
+   "even_over_odd": 0.02213573722846827,
+   "gamma_optical_THz": [
+    0.6454,
+    0.6454,
+    0.7759,
+    0.7759,
+    1.7419,
+    1.7419,
+    1.8343,
+    2.9034,
+    2.9034,
+    3.2156,
+    4.5865,
+    4.5865,
+    4.6745,
+    4.6745,
+    4.7988,
+    5.0902,
+    5.0902,
+    5.0958,
+    5.2326,
+    5.2326,
+    5.7284,
+    5.916,
+    7.3399,
+    7.7227
+   ],
+   "low_modes_below_1THz": [
+    {
+     "step1_THz": 0.6687,
+     "fit_THz": 0.6454,
+     "rel_diff": -0.03479,
+     "overlap": 0.557
+    },
+    {
+     "step1_THz": 0.6688,
+     "fit_THz": 0.6454,
+     "rel_diff": -0.03498,
+     "overlap": 0.557
+    },
+    {
+     "step1_THz": 0.7312,
+     "fit_THz": 0.7759,
+     "rel_diff": 0.06103,
+     "overlap": 0.789
+    },
+    {
+     "step1_THz": 0.7339,
+     "fit_THz": 0.7759,
+     "rel_diff": 0.05717,
+     "overlap": 0.789
+    }
+   ],
+   "tracked": {
+    "Eg": {
+     "step1_THz": 1.7434,
+     "fit_THz": 1.7419,
+     "rel_diff": -0.00086,
+     "S": 0.9889,
+     "matched": true,
+     "branches_fit_THz": [
+      1.7419,
+      1.7419
+     ]
+    },
+    "Eu": {
+     "step1_THz": 2.8993,
+     "fit_THz": 2.9034,
+     "rel_diff": 0.00141,
+     "S": 0.9999,
+     "matched": true,
+     "branches_fit_THz": [
+      2.9034,
+      2.9034
+     ]
+    }
+   },
+   "lowest_optical_THz": 0.6454,
+   "steps_1_bonds_A": [
+    2.7369,
+    2.7369
+   ],
+   "problem_list": []
+  }
+ },
+ "problems": []
+}

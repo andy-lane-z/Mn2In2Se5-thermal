@@ -225,3 +225,81 @@ increase, 1–2 THz contributes about 55 %, 0–1 THz about 26 % and 2–3 THz a
 **κ_zz** (numbers only, no conclusion): 300 K, W/mK — old FC3 prod 0.841, FM_ctl 1.024, fit_l0.5 1.249,
 diff_l0.5 1.016; new FC3 prod 1.064, FM_ctl 1.311, fit_l0.5 1.586, diff_l0.5 1.290 (full T table in
 `results/kappa_split_fc2.json`). FM_ctl κ_zz is ~22 % above prod, so this method cannot resolve κ_zz.
+
+## 7. l0.0 recomputation (2026-12-26; user request)
+
+l0.0 (bond-length splitting = 0, 9-atom primitive cell, no relaxation) recomputed in a **new work dir**
+`~/work/split_fc2_l00_run` (the old `split_fc2_run` and its l0.5 results are untouched); inputs copied from
+`~/archive/jzzn_20261224/split_fc2_run/l0.0` after verifying all 41 MD5s against
+`archive/md5/jzzn_20261224_split_fc2_run.md5` and no old OUTCAR; cell/INCAR/KPOINTS/POTCAR identical to l0.5
+and FM_ctl. Bond check before running: 32 Mn × 6 Mn–Se = 192 bonds, all 2.73686 Å (2.7369 ± 0.0005; 7th Se at
+4.32 Å), six-fold coordination.
+
+**Jobs** (jzzn; job names exactly `spfc2_l0.0` / `spfc2d_l0.0_f01..f09`): ref **6336773** ran on cpu192
+(cu16, 48 cores) 2026-12-25 23:06:36 → 12-26 04:49:38 CST (5.72 h; 26 electronic steps). The first attempt
+was queued behind 19 pending jobs (StartTime 12-27); a trial on the `cpu192-mem-64G` partition failed in 12 s
+(`vasp_std` there lacks `libquadmath.so.0`; and all those nodes had < 135 GB free memory while the 144-atom
+job needs ~179 GB), so the ref was re-submitted on cpu192 (per the user decision to wait) and started
+earlier than estimated. 9 frames: **6347828** f01 (cu19), **6347829** f02 (cu44), **6347831** f03 (cu56),
+**6347835** f04 (cu16), **6347836** f05 (cu06), **6347839** f06 (cu44), **6347840** f07 (cu27),
+**6347843** f08 (cu06), **6347845** f09 (cu48); all COMPLETED (f01–f03 started 04:52, f04–f08 05:00–05:03,
+f09 05:41; 16–18 electronic steps each, ~4.0–5.0 h; all inside the 6 h frame limit; pipeline frame-time
+`06:00:00`, split forced with `--split-gap-hours=-999999`).
+
+**Ref gate** (check_refs.py, PASS): E = −726.992584 eV (gate −726.972 ± 0.03; −0.0206), n_el = 26, M_tot =
+159.7691 μB (≈ 159.8), min|m(Mn)| = 4.572 μB (> 4), Fz(layer0) = −0.835845 eV/Å (gate −0.836, −0.02 %),
+Fz(layer1) = +0.835845 (exactly opposite), spread 0.0.
+
+**Fit and checks** (analyse_split_fc2.py, problems = []): fit residual **1.84 %**, even/odd force ratio
+**2.21 %** (l0.5: 1.84 % / 2.20 %); Eg step 1 1.7434 → fit **1.7419 THz** (−0.09 %, S = 0.989);
+Eu 2.8993 → **2.9034 THz** (+0.14 %, S = 1.000), both ≤ 2 %; lowest optical Γ 0.6454 THz (modes below 1 THz
+reported only: 0.6687/0.6688 → 0.6454, 0.7312/0.7339 → 0.7759). FC2 files: `fc2_l0.0.hdf5` MD5
+`d073d8178c61551aa9464a80cc5e557c`, `fc2_diff_l0.0.hdf5` (production + fit_l0.0 − FM_ctl) MD5
+`5ecc2e361af73d99b0847067ff67fe5b`; `POSCAR_l0.0` = step-1 `215_l0.0_FM/ref/POSCAR` (9-atom primitive),
+MD5 `fd902e5a2607a58b2c4deee14016448e`.
+
+**16×16×16 minimum frequency** (`check_minfreq.py`, l0.0 structure, 1088 q-points, 27 bands):
+fc2_l0.0 min **0.0935 THz** at q = [−0.0312, 0.0312, 0.0938] (band 0); fc2_diff_l0.0 min **0.0919 THz**
+(same q, band 0); 0 modes below −0.001 THz in both → no imaginary mode, κ check proceeded. (l0.5 for
+comparison: 0.1107 / 0.1104 THz.)
+
+**κ check** (`run_kappa_split_fc2_l00.py` + `kappa_split_fc2_l00.py`; A800, new dir
+`work/split_fc2_l00_kappa`; only the rotfix FC3 `fc3_Mn2In2Se5_rotfix.hdf5`, MD5
+`449055fd3ea8f99ddc5b0bc7f4be444a` verified before running; `--dim 4 4 1 --mesh 16 16 4 --temps 100 200 300
+400 500 600`; 3 sets × 4 threads, ~8 min). l0.0 structure = `~/archive/jzzn_20261223/split_gamma_run/
+215_l0.0_FM/ref/POSCAR`; FM_ctl = POSCAR_relaxed + `fc2_FM_ctl.hdf5`.
+
+Intrinsic RTA κ (W/mK), κ_xx / κ_zz at 100/200/300/400/500/600 K:
+
+| set | κ_xx | κ_zz |
+|---|---|---|
+| FM_ctl | 11.187 4.993 **3.255** 2.422 1.931 1.606 | 4.560 2.016 **1.311** 0.975 0.777 0.646 |
+| fit_l0.0 | 17.269 7.512 **4.871** 3.618 2.881 2.395 | 5.761 2.501 **1.621** 1.203 0.958 0.796 |
+| diff_l0.0 | 17.155 7.482 **4.854** 3.605 2.871 2.387 | 4.557 1.996 **1.295** 0.962 0.766 0.637 |
+
+| check | value | gate | result |
+|---|---:|---|---|
+| FM_ctl κ_xx (300 K), new FC3 | 3.2554 | 3.255 ± 1 % | +0.01 % PASS |
+| R_direct(0) = fit_l0.0 / FM_ctl | **1.4963** | | |
+| R_diff(0) = diff_l0.0 / 3.2821 | **1.4788** | | |
+| |R_direct − R_diff| / R_direct | 1.17 % | ≤ 5 % | PASS |
+
+R_direct(T) = fit_l0.0/FM_ctl = 1.544 / 1.505 / **1.496** / 1.493 / 1.492 / 1.491 at 100–600 K. The 3.2821
+denominator is the new-FC3 production κ_xx at 300 K from the l0.5 run (prod_new basis). For comparison with
+l0.5 on the same new FC3: R_direct(0.5) = 1.442 → restoring the splitting from λ=0 to λ=0.5 lowers κ_xx by
+~3.6 % (1.496 → 1.442), consistent with the direction of the l0.5 result; the l0.5 FC3 extrapolation
+R(0) ≈ 1.46 / R(0.5) ≈ 1.40 is a reference only.
+
+**Scattering rate** (300 K, 1–2 THz, κ_xx-weighted mean 4πΓ, THz = ps⁻¹; same algorithm as
+`kappa_split_fc2.py`): FM_ctl **0.1018**, fit_l0.0 **0.0695**, diff_l0.0 **0.0700** (l0.5 references:
+FM_ctl 0.1018, fit_l0.5 0.0696); weighted ⟨ν⟩ = 1.463 / 1.493 / 1.496 THz (modes 596 / 520 / 516). The l0.0
+FC2 lowers the 1–2 THz scattering rate by ~32 % (fit_l0.0 vs FM_ctl), essentially the same as l0.5.
+
+**κ_zz** (numbers only, no conclusion): see table; FM_ctl κ_zz is ~23 % above production, so this method
+cannot resolve κ_zz.
+
+**Files** (committed 2026-12-26, new names, l0.5 files untouched): `POSCAR_l0.0`,
+`fc2_l0.0.hdf5`, `fc2_diff_l0.0.hdf5`, `results_split_fc2_l0.0.json`, `ref_checks_l0.0.json`,
+`analyse_split_fc2_l0.0.log`, `kappa_split_fc2_l0.0.json`; MD5 in `results/MD5SUMS.txt`. Scripts added:
+`run_kappa_split_fc2_l00.py`, `kappa_split_fc2_l00.py`, `check_minfreq.py`. Not committed: OUTCAR,
+WAVECAR, POTCAR, bases.npz.
